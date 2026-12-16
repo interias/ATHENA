@@ -5,6 +5,10 @@ und das passende ESLint-Plugin aktualisiert. Der Laufzeitaudit des Web-Lockfiles
 meldete danach keine Befunde. Der lokale Port ist mit `ATHENA_WEB_PORT`
 einstellbar und wird auch bei schreibenden Anfragen geprüft.
 
+Die [Spieloberfläche](../apps/web/public/asteria/) wird unter `/` ausgeliefert.
+Die Next.js-Bibliothek bleibt unter `/lesen` erreichbar. Der Web-Proxy `/api/game`
+bindet den [revisionierten Spielstand](../services/api/README.md) an.
+
 ## Ausgangsstand vom 5. September 2026
 
 Die folgende Tabelle dokumentiert die damalige Auswahl. Zur Laufzeit lädt die Kapitelübersicht keine

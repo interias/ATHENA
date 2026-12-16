@@ -12,7 +12,11 @@ _Vermeiden_: Produktplattform, M0 als Bezeichnung für das Labor.
 **Pilotlektion**: „Gleiche Aufgabe, andere Reaktion“, die erste von drei verfügbaren
 Produktlektionen und die gemeinsame Textgrundlage der Designentwürfe.
 
-**Prototyp**: eigenständiger, vorläufiger Entwurf. Asteria speichert
+**Asteria** bezeichnet die Spielwelt der Produkt-App. Die drei Lektionen im
+Hafenviertel teilen sich mit der Bibliothek die Versuche und den Lesestatus.
+Figur, Talente, Notizen und Erkundung gehören zum lokalen SQLite-Spielstand.
+
+**Prototyp**: eigenständiger, vorläufiger Entwurf. Die Offline-Datei speichert
 erkundete Regionen lokal im Browser. Notizen und Antworten bleiben in der
 offenen HTML-Datei. Der Produktlernstand ist davon unabhängig.
 

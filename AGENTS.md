@@ -62,7 +62,7 @@ Bei reinen Webänderungen `docker compose up -d --build --no-deps web`,
 für den gesamten beauftragten Stand `docker compose up -d --build`.
 Mit `docker compose ps` und einem Seitenaufruf prüfen. Auf diesem Rechner
 bleibt das Web auf `127.0.0.1:43117`. Niemals das Lernvolume zum Aktualisieren
-entfernen. Details zum [lokalen Betrieb](README.md#lokal-aktualisieren).
+entfernen. Details zum [lokalen Betrieb](docs/betrieb.md#lokal-aktualisieren).
 
 Bei Widersprüchen gilt: aktueller ausdrücklicher Nutzerauftrag > diese Regeln >
 aktuelle Spezifikation/ADRs > historische Detailplanung. Widersprüche im Bericht nennen.

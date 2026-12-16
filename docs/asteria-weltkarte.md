@@ -1,5 +1,9 @@
 # Asteria erweitern
 
+Die [Produktfassung](../apps/web/public/asteria/) nutzt denselben Atlas und die
+Motive des Entwurfs. Ihr [Spielstand](betrieb.md#spielstand) liegt in SQLite.
+Die folgenden Angaben zum Browserspeicher beziehen sich auf den Prototyp.
+
 Die [Offline-Datei](../prototypen/asteria-prototyp.html) enthält im JSON-Element
 `atlas-data` einen Stand des Lernatlas vom 16.12.2026. `source` ist der SHA-256
 der verwendeten Datei `docs/plans/lernatlas.md` aus dem parallelen Lehrplanstand.

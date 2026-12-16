@@ -9,6 +9,11 @@ M0 stellt Curriculum, Pilotlektion, versionsgebundenen Lesestatus, persistente
 Aufgabenversuche mit Selbstbewertung und idempotentes Pilotfeedback unter `/v1/`
 bereit. Nur die API schreibt in SQLite.
 
+`GET /v1/game` liefert die Revision, den persönlichen Spielstand und die IDs
+bisher geübter Aufgaben. `PUT /v1/game` ersetzt den Spielstand nur bei passender
+Revision. HTTP 409 signalisiert einen veralteten Stand. Die App speichert
+Antwortversuche und Lesemarkierungen weiterhin über ihre eigenen Endpunkte.
+
 Konfiguration:
 
 - `ATHENA_CONTENT_ROOT`: Wurzel des kanonischen `content/`-Verzeichnisses
