@@ -1,163 +1,287 @@
-# ATHENA · Der Lernatlas
+# ATHENA · Der Lernatlas von Asteria
 
-**Lehrplanentwurf für Stefan · 16. Dezember 2026**
+**Lehrplanentwurf · 16. Dezember 2026** · Zwölf Kapitel für dein eigenes Tempo. Du kannst einen Fall heute lösen, eine Region monatelang erkunden oder nach Jahren an derselben Frage weiterarbeiten.
 
-Zwölf Themen, eine Hauptgeschichte und freie Abstecher. In der App sind bisher die ersten drei Einheiten von Kapitel 1 zugänglich. Die Wochenaufgaben hier kannst du mit Papier und Stift bearbeiten.
-
-> **Fiktive Redaktionssitzung im Forum**
+> **Fiktive Szene am Hafen**
 >
-> „Die Schlagzeile ist fertig“, sagt Daria. „Der Lauf war schuld.“
+> Myra bringt der Redaktion zwei Zeilen aus Darias Trainingstagebuch. Gestern ein Lauf. Heute weniger Wiederholungen im Gym als beim letzten Mal.
+>
+> „Die Schlagzeile haben wir schon“, sagt Daria. „Der Lauf war schuld.“
 >
 > „Und der Artikel?“
 >
-> „Wir haben zwei Zeilen im Trainingstagebuch.“
->
-> „Dann haben wir ja noch Platz für Recherche.“
+> „Dafür haben wir noch erstaunlich viel Platz.“
 
-Am Abend war Daria laufen. Am nächsten Tag schafft sie im Gym weniger Wiederholungen als beim letzten Mal. Was würdest du drucken, wenn unter dem Artikel dein Name stünde?
+**Was würdest du unter deinem Namen drucken?** Heb deine erste Überschrift auf. In der Hafenstadt Asteria verfolgst du dieselbe Frage vom Protokoll über die Vorgänge im Körper bis ins Gespräch mit einer anderen Person. Manchmal führt eine Spur zu einer neuen Erklärung. Manchmal reicht sie gerade, um ein einziges Wort zu streichen.
 
-Das ist deine erste Aufgabe als Redakteur eines modernen Sportmagazins im Forum. Schreib die Überschrift jetzt auf. Heb sie auf, auch wenn sie dir morgen schon zu gewagt vorkommt. Am Ende des Lernwegs sitzt dir jemand gegenüber, der genau so eine Frage stellt. Dann hast du eine Minute, um verständlich zu antworten und eine gute Rückfrage zu stellen.
+Alle Orte, Figuren, Fälle und Beispielwerte sind fiktiv. Die Motive beschreiben eine mögliche Spielwelt. Für die Aufgaben brauchst du weder eigene Trainingsdaten noch zusätzliche Trainingseinheiten.
 
-**Schnelleinstieg** · [Die ersten Wochen](#die-ersten-wochen) · [Acht Einheiten](#kapitel-1--wie-training-wirkt) · [Alle zwölf Themen](#die-karte) · [Talentbaum](#der-talentbaum) · [Abschluss](#die-letzte-ausgabe)
+## Orientierung
 
-Alle Szenen, Personen, Protokolle und Fallzahlen in diesem Entwurf sind fiktiv. Die Orte im Atlas dienen der Orientierung. Du brauchst weder persönliche Trainingsdaten noch zusätzliche Trainingseinheiten.
+- **Jetzt einsteigen** · In der [lokalen App](http://127.0.0.1:3000) sind die ersten drei Einheiten von [Kapitel 1](#ch01) verfügbar. Die [Laufkarten](../../content/ch01/01_LOAD.md), der [Krafttest](../../content/ch01/02_ADAPTATION.md) und die [Progressionsfrage](../../content/ch01/05_PROGRESSION.md) stehen auch als Text im Repository. Die Interaktion gehört zur App.
+- **Am bisherigen Ende** · Schreib nach der dritten Einheit eine neue Schlagzeile. Ergänze eine Frage zur Zielgröße und eine zur Vergleichbarkeit. Lege die Notiz unter `ch01-l03` ab. Dort geht es nach Veröffentlichung weiter. Bis dahin kannst du im [Quellenregister](../../research/SOURCES.md) nachsehen, wie weit ein Beleg zu [C15 oder C17](../../research/CLAIM_MAP.md) deine Formulierung trägt.
+- **Unterbrechen** · Ein Lesezeichen passt auf eine Zeile. Beispiel „`ch05-l03` · Die Last kenne ich, die Anstrengung habe ich nur vermutet · weiter am Spiegelhof“. Notiere die ID, deinen letzten Gedanken und die nächste offene Frage. Nach einer Pause suchst du die ID im Dokument, versuchst die Rückkehrfrage des Kapitels ohne Hilfe und entscheidest selbst, ob du zurückblätterst.
+- **Abbiegen** · Der Hauptpfad empfiehlt eine Reihenfolge. Eine Nebenquest führt zum Abzweig zurück. Ein Querverweis bringt dich direkt zu einer verwandten Frage. Kein Abstecher ist Pflicht, kein früheres Ergebnis sperrt veröffentlichte Inhalte. Gelesen, geübt und nach einer Pause selbst erklärt bleiben getrennte Notizen. Es gibt keine Fristen und keine verlorenen Serien.
 
-## Die ersten Wochen
+## Die Reise
 
-Probier drei freie Lernfenster von je 15–20 Minuten aus. Ein kurzer Kern samt Hauptaufgabe zielt auf etwa fünf Minuten, die tatsächliche Dauer ist offen. Der Rest gehört deiner Frage, einer Vertiefung oder einfach dem Feierabend. Bei wenig Zeit reicht ein Fenster. Mach beim nächsten Mal dort weiter, wo du aufgehört hast.
+Die Zahlen bleiben die Themen-IDs aus dem [Curriculum](../03_CURRICULUM.md). Der [Ausbauplan](content-expansion.md) bestätigt die ersten vier Stationen. Die übrige Route ist ein Vorschlag.
 
-### Woche 1 · Drei Meldungen aus dem Gymnasion
+1. **Den Fall verstehen** · [1 Training](#ch01) → [4 Physiologie](#ch04) → [5 Kraft](#ch05) → [6 Laufen](#ch06). Die Zielgröße kommt vor der Erklärung. Anatomie und Hebel tauchen dort auf, wo du sie erstmals brauchst.
+2. **Erklärungen gegeneinander prüfen** · [7 Hybridtraining](#ch07) → [8 Ernährung](#ch08) → [9 Erholung](#ch09). Du verbindest beide Sportarten und prüfst dann, welche Fragen zur Versorgung offen sind. Der direkte Weg zu 8 steht schon ab 4 im Atlas.
+3. **Die Bewegung genauer ansehen** · [2 Anatomie](#ch02) → [3 Biomechanik](#ch03). Hier bekommen die bisherigen Bewegungsbeispiele ein gemeinsames Vokabular und ein mechanisches Modell.
+4. **Das Urteil vertreten** · [10 Wissenschaft](#ch10) → [11 Coaching](#ch11) → [12 Fallwerkstatt](#ch12). Quellenkritik und Sicherheit beginnen im Hafen. Hier musst du deine Begründung auch gegen Einwände verteidigen.
 
-1. **Zwei Läufe.** Öffne für die Interaktion die erste Lektion in der [lokalen App](http://127.0.0.1:3000). Die [Textfassung von Einheit 1](../../content/ch01/01_LOAD.md) dient zum Nachlesen. Halte vor dem Aufdecken fest, was an den Läufen gleich ist. Ergänze danach in einer anderen Farbe, was du erst jetzt weißt. Bearbeite auch den Wechsel ins Gym.
-2. **Ein besserer Test.** Erkläre ohne Nachlesen den Unterschied zwischen Aufgabe und Reaktion. Bearbeite [Einheit 2](../../content/ch01/02_ADAPTATION.md). Gib demselben Testergebnis zwei mögliche Überschriften, eine über Kraftleistung und eine über Muskelgröße. Welche würdest du zurück an die Redaktion geben? Warum?
-3. **Der ausgefallene Triumphzug.** Bearbeite [Einheit 3](../../content/ch01/05_PROGRESSION.md). Zeichne zwei Zeilen auf ein Blatt. Oben steht, was du über die geplante Änderung weißt, unten, wie der Testtag im Vergleich ausfiel. Welches Detail zur Veränderung der Aufgabe bleibt der Text schuldig? Was bräuchtest du, um den Erfolg des Plans zu beurteilen?
+### Der Talentbaum
 
-**Wochenaufgabe** · Überarbeite Darias Schlagzeile mit höchstens zwölf Wörtern. Darunter darf eine Frage stehen. Prüfe, ob jedes Wort der Meldung in den beiden Tagebuchzeilen eine Grundlage hat. Wenn du „weil“ brauchst, markiere die Stelle für die Recherche.
+**Beobachten** beginnt bei zwei verschieden markierten Protokollzeilen und reicht bis zur Rückfrage im Gespräch. **Vergleichen** führt von zwei Läufen über konkurrierende Ziele bis zur Vergleichsgruppe einer Studie. **Begründen** verbindet beide Äste. Sammle dafür eine alte und eine verbesserte Aussage samt Anlass der Änderung. Ein Fall, bei dem du deine Meinung gut begründet beibehältst, zählt genauso.
 
-### Woche 2 · Der Fall wechselt die Sportart
+Die Formen dürfen wechseln. Eine Bildfolge braucht vielleicht drei Bildunterschriften, ein Streitgespräch mehrere Anläufe, eine Reportage Platz für einen Umweg. Die ungefähr fünf Minuten für den Kern samt Aufgabe in Kapitel 1 sind ein Gestaltungsziel. Für spätere Stücke entscheidet die Frage über die Länge.
 
-**Fiktiver Leserbrief** · „Für meinen Lauf auf derselben Runde habe ich heute länger gebraucht. Gestern war ich im Gym. Seit vier Wochen werden die schnellen Abschnitte im Laufprogramm planmäßig länger. Offenbar funktioniert das Ganze überhaupt nicht.“
+## Regionen und Einheiten
 
-- **Erstes Fenster, ohne Unterlagen.** Unterstreiche die geplante Änderung und kreise die Tagesleistung ein. Welcher Satz enthält bereits ein Urteil? Was fehlt über das Erleben beim Lauf?
-- **Zweites Fenster.** Spiel zwei Versionen durch. Der Leser möchte die Runde schneller laufen. Oder er möchte sie bei gleichem Tempo als weniger anstrengend erleben. Welche Angaben würdest du jeweils über mehrere Termine vergleichen? Nenne für jede Version eine Bedingung, die den Vergleich erschwert.
-- **Drittes Fenster.** Sprich eine Antwort als kurze Sprachnotiz oder schreib sie auf. Tausche gedanklich „gestern im Gym“ gegen „gestern frei“. Welchen Teil deiner Antwort musst du ändern? Welcher bleibt bestehen?
+Jede Zeile ist ein Ort mit einer Lernaufgabe. **Weg** gehört zur Hauptgeschichte, **Transfer** schließt einen Fall ab, **Extra** ist eine optionale Nebenquest. **Quer** nennt ein verwandtes Ziel. Die [Leseregeln für Karten](#kartenformat) stehen am Ende. Alle Zeilen sind Planung, außer den ausdrücklich als verfügbar markierten Einheiten. Die neuen IDs dienen der Planung und schalten keine Inhalte frei.
 
-**Wochenaufgabe** · Gib eine Antwort in drei Sätzen ab. Vergleiche sie erst danach mit den Merksätzen der ersten drei Einheiten. Kann der Leser erkennen, welches Ziel du angenommen hast, was du aus dem einen Lauf ableitest und welche Beobachtung dein Urteil ändern würde? Fehlt etwas, ändere nur den betreffenden Satz.
+### ch01
 
-### Woche 3 · Eine Ausgabe mit offenem Ende
+**Wie Training wirkt · Hafenviertel · Pompejanisch rote Markisen, zwei parallele Kaiwege, Wachstafeln und ein Leuchtturm**
 
-**Schon heute möglich.** Nimm Darias erste Überschrift aus dem Gedächtnis wieder auf. Such im zweiten Fenster in der [Aussagenkarte](../../research/CLAIM_MAP.md) zu C15 oder C17 eine passende Quellen-ID und lies den Eintrag im [Quellenregister](../../research/SOURCES.md). Streiche im dritten Fenster eine Behauptung, für die der Eintrag zu wenig hergibt. Falls deine Überschrift schon vorsichtig war, ergänze stattdessen eine prüfbare Frage. Halte fest, was du am Original der Studie noch prüfen müsstest.
+Wie viel gibt Darias Protokoll her? Der [Acht-Einheiten-Plan](ch01-five-minute-lessons.md) führt von der ersten Meldung zum freien Fallbericht. Die älteren Entwürfe an Position vier und sechs behalten ihre Identität.
 
-**Wochenaufgabe** · Lege die erste und die neue Fassung nebeneinander. Schreib an den Rand, welche Information dir bei der Überarbeitung am meisten gefehlt hat. Das ist der Einstieg ins nächste Paket.
+| ID | Ort | Einheit | Lernziel und Aufgabe | Pfad | Quer | Status |
+|---|---|---|---|---|---|---|
+| ch01-l01 | Laufbahn am Kai | Gleiche Aufgabe, andere Reaktion | Erst Distanz und Dauer vergleichen, dann die Reaktionen aufdecken. Im Kraftfall den Unterschied zwischen akutem Erleben und langfristiger Aussage erklären. | Weg | ch06-l02 | verfügbar |
+| ch01-l02 | Forum | Anpassung braucht eine Zielgröße | Ziel, Testaufgabe und Beobachtung verbinden. Zwei Schlagzeilen über Kraftleistung und Muskelgröße am selben Testergebnis prüfen. | Weg | ch05-l01 | verfügbar |
+| ch01-l05 | Hafenarchiv | Progression ohne Tagesrekord | Plan und Tageswert getrennt notieren. Benennen, welche konkrete Änderung und welcher Zielverlauf im Text offenbleiben. | Weg | ch05-l05 | verfügbar |
+| ch01-l03 | Palästra | Tagesleistung ist keine Trendlinie | Acht statt zehn Wiederholungen als Tagesbefund beschreiben, Erleben getrennt erfragen und zwei Fragen zu Ausführung und Kontext stellen. | Weg | ch07-l03 | geplant |
+| ch01-l06 | Badehaus | Muskelkater ist kein Wachstumszertifikat | Beide Meldungen redigieren, Wachstum sei bei Muskelkater sicher und ohne ihn ausgeschlossen. Eine passendere Beobachtung benennen. | Weg | ch05-l01 | geplant |
+| ch01-l04 | Gerichtshof | Beobachtung, Hypothese, Behauptung | Drei Aussagen nach ihrem Anspruch sortieren. Aus der behaupteten Ursache eine prüfbare Vermutung machen. | Weg | ch10-l04 | geplant |
+| ch01-l07 | Waage am Zoll | Vergleichbarkeit und Verlauf | Bedingungen wiederholter Messungen vergleichen und einen zu starken Vorher-nachher-Schluss korrigieren. | Weg | ch10-l03 | geplant |
+| ch01-l08 | Leuchtturm | Kapiteltransfer | Im Fall `t-ch01-01` die einmalige Minderleistung einordnen, zwei Klärungsfragen stellen und den Schluss zum Muskelaufbau begrenzen, ohne das Laufen pauschal zu verurteilen oder zu entlasten. | Transfer | ch07-l01 | geplant |
+| ch01-x01 | Druckerei | Hermes hat nur eine Zeile Platz | Darias Meldung auf zwölf Wörter kürzen. Welche Unsicherheit muss auch in der Kurzfassung erkennbar bleiben? | Extra ch01-l05 | ch11-l02 | geplant |
 
-### Sobald weitere Einheiten erscheinen
+**Wiedereinstieg** · Welche Angabe hast du im Tagebuch gelesen, welche nur ergänzt? Hol die beiden Fassungen der Schlagzeile hervor. Für den Transfer helfen nach dem eigenen Versuch die Kriterien der [Aufgabenbank](../../content/ch01/05_QUESTIONS.md).
 
-Jede Zeile kann eine weitere Lernwoche füllen. Es gibt keinen Veröffentlichungskalender. Du kannst einen Fall liegen lassen und später ohne Nachholprogramm wieder einsteigen.
+### ch04
 
-| Paket | Erstes und zweites Fenster | Wochenaufgabe im dritten Fenster |
-|---|---|---|
-| 4 und 5 | Befrage das Protokoll aus Einheit 4. Prüfe anschließend die zwei gegenläufigen Muskelkater-Schlagzeilen aus Einheit 5. | Schreib eine Korrekturspalte für beide Meldungen. Welche Zielgröße fehlt jeweils? |
-| 6 und 7 | Sortiere die Aussagen aus Einheit 6. Tausche dann in Einheit 7 eine Vergleichsbedingung aus. | Verfasse zwei Fassungen derselben Meldung, vor und nach der Zusatzinformation. Begründe, welches Wort du geändert hast. |
-| 8 | Bearbeite den Transfer allein. Vergleiche erst im zweiten Fenster mit den Kriterien und überarbeite die schwächste Stelle. | Erkläre den Fall nach einer Pause aus Sicht der laufenden Person. Was würdest du sie zuerst fragen? |
+**Physiologie und Energie · Aquädukt der Quellen · Terrakottarohre, übereinanderliegende Wasserläufe, türkisfarbene Becken**
 
-## Kapitel 1 · Wie Training wirkt
+Was verbindet das Ende eines Satzes mit der Schlussrunde im Stadion? Nimm aus dem Hafen die Unterscheidung zwischen äußerer Aufgabe und innerer Reaktion mit. Der Aquädukt ist Kulisse, kein Modell des Stoffwechsels.
 
-**Warum bedeutet anstrengender nicht automatisch besser?** Zuerst klärst du, was im Protokoll steht. Dann entscheidest du, woran Erfolg zu erkennen wäre. Erst damit lohnt sich der Streit über einen schlechten Tag. Die Aufgaben unten beschreiben den Lernweg. Die verlinkten Texte bleiben maßgeblich.
+| ID | Ort | Einheit | Lernziel und Aufgabe | Pfad | Quer | Status |
+|---|---|---|---|---|---|---|
+| ch04-l01 | Signalposten | Vom Signal zur Bewegung | An einer Armbewegung Nerv, Muskel und Gelenkaktion in eine Funktionskette einordnen. | Weg | ch02-l03 | geplant |
+| ch04-l02 | Münzhof | Wofür ATP steht | In einem kommentierten Ablauf Energiebedarf der Muskelarbeit und Wiederbereitstellung von ATP unterscheiden. | Weg | ch08-l03 | geplant |
+| ch04-l03 | Drei Bögen | Gleichzeitig statt nacheinander | Überlappende Beiträge zur Energiebereitstellung für unterschiedliche Belastungsverläufe qualitativ skizzieren. Die Grenzen schematischer Kurven markieren. | Weg | ch06-l03 | geplant |
+| ch04-l04 | Pumpenhaus | Der Weg des Sauerstoffs | Atmung, Transport durch den Kreislauf und Nutzung im Muskel an einer Wegskizze verbinden. | Weg | ch06-l02 | geplant |
+| ch04-l05 | Aussichtsterrasse | Ein Atemzug, zwei Zeitskalen | Akute Kreislaufreaktionen von Fragen zu längerfristigen Anpassungen trennen und die jeweils nötigen Beobachtungen wählen. | Weg | ch01-l02 | geplant |
+| ch04-l06 | Überlauf | Satz und Schlussrunde | Zwei Belastungsprofile als zweiteilige Bildreportage erklären. Intensität, Dauer und beteiligte Prozesse verknüpfen, individuelle Anteile offenlassen. | Transfer | ch05-l02 | geplant |
+| ch04-x01 | Mosaikbrunnen | Das falsche Schaubild | Bei einer Darstellung mit drei nacheinander geleerten Tanks die irreführende Stelle markieren und eine bessere Bildlegende verfassen. | Extra ch04-l03 | ch08-l01 | geplant |
 
-| Einheit und Stand | Was du hier lernst | Woran du es im Fall zeigst |
-|---|---|---|
-| 1 · Gleiche Aufgabe, andere Reaktion · verfügbar | Dokumentierte äußere Aufgabe, innere Reaktion und längerfristige Aussage trennen. | Entscheide bei den Laufkarten, was belegt ist. Erkläre im Kraftfall, was bei gleichen äußeren Angaben offenbleibt. |
-| 2 · Anpassung braucht eine Zielgröße · verfügbar | Aus „besser“ eine konkrete Frage machen und ihr eine passende Beobachtung zuordnen. | Beurteile, wie weit ein verbesserter Krafttest eine Aussage über Muskelgröße trägt. |
-| 3 · Progression ohne Tagesrekord · verfügbar | Geplante Weiterentwicklung der Anforderung, heutige Leistung und Verlauf der Zielgröße auseinanderhalten. | Begründe anhand des Protokolls, ob ein ausbleibender Rekord die Aussage zur Progression widerlegt. |
-| 4 · Tagesleistung ist keine Trendlinie · geplant, gesperrt | Die Reichweite eines einzelnen Ergebnisses erkennen und Leistung vom Erleben unterscheiden. | Aus acht statt zehn Wiederholungen entsteht eine kurze Meldung. Stelle zwei Rückfragen zu Ausführung und Kontext. |
-| 5 · Muskelkater ist kein Wachstumszertifikat · geplant, gesperrt | Die Grenzen eines einzelnen Hinweises in beide Richtungen prüfen. | Redigiere „Muskelkater beweist Wachstum“ und „Ohne Muskelkater kein Wachstum“. Welche Beobachtung würde besser zur Frage passen? |
-| 6 · Beobachtung, Hypothese, Behauptung · geplant, gesperrt | Eine mögliche Erklärung sprachlich von einer fest behaupteten Ursache abgrenzen. | Sortiere drei Sätze nach ihrem Aussageanspruch. Formuliere den stärksten als prüfbare Vermutung um. |
-| 7 · Vergleichbarkeit und Verlauf · geplant, gesperrt | Wiederholte Beobachtungen auf vergleichbare Bedingungen prüfen und Kausalschlüsse begrenzen. | Markiere Unterschiede etwa bei Aufgabe und Messverfahren. Korrigiere einen zu starken Vorher-nachher-Schluss. |
-| 8 · Kapiteltransfer · geplant, gesperrt | Die bisherigen Unterscheidungen ohne vorgegebene Kategorien selbst auswählen. | Schreibe einen freien Mini-Fallbericht zum vorhandenen Fall `t-ch01-01`. Lies die Prüffragen unten erst nach dem Versuch. |
+**Wiedereinstieg** · Welche zwei Vorgänge würdest du im Profil gleichzeitig einzeichnen? Nimm die letzte Skizze und ergänze die fehlende Verbindung.
 
-**Prüffragen für den Fallbericht** · Ist die einmalige Minderleistung benannt? Bleiben Tagesleistung und langfristiges Muskelwachstum getrennt? Fragst du einmal nach Vergleichbarkeit und einmal nach weiterem Kontext? Vermeidest du beide Pauschalurteile, Laufen müsse weg oder könne garantiert keinen Einfluss haben?
+### ch05
 
-**Gegenprobe nach einer Pause** · Fiktiver Fall aus dem Schwimmbad. Eine Schwimmerin braucht heute weniger Zeit für dieselbe Strecke. Gestern hat sie zum ersten Mal ein neues Getränk probiert. „Das kommt auf jeden Fall in die Werbung.“ Was dürftest du über den Versuch schreiben? Welche Gegenfrage wäre für eine Werbeaussage besonders wichtig? Vergleiche erst danach mit deinem Fallbericht. Welche Denkregel hast du in die neue Sportart mitgenommen?
+**Kraft und Hypertrophie · Palästren am Südhang · Bronzescheiben, roter Sand, Schattenlinien auf weißem Stein**
 
-## Die Karte
+Zwei Programme haben gleich viele Sätze. Reicht das für ein Urteil? Der Krafttest aus dem Forum und die Funktionskette aus dem Aquädukt liefern zwei verschiedene Blickwinkel.
 
-Die Zahlen sind die bisherigen **Themen-IDs**. Bestätigt ist die Veröffentlichungsfolge **1 → 4 → 5 → 6**. Mein Vorschlag für die anschließende Hauptgeschichte ist **7 → 8 → 9 → 2 → 3 → 10 → 11 → 12**. So kannst du Gym und Laufen früh zusammenführen. Danach prüfst du eine zweite Erklärung für Darias Tag, bevor du die Bewegung selbst genauer untersuchst.
+| ID | Ort | Einheit | Lernziel und Aufgabe | Pfad | Quer | Status |
+|---|---|---|---|---|---|---|
+| ch05-l01 | Wettkampfportal | Stärker oder größer | Für Testleistung und Muskelgröße getrennte Zielgrößen und passende Beobachtungen auswählen. | Weg | ch01-l02 | geplant |
+| ch05-l02 | Gewichthalle | Schwer im Verhältnis wozu | Absolute und relative Last an zwei Protokollen unterscheiden und die Bezugsgröße angeben. | Weg | ch04-l01 | geplant |
+| ch05-l03 | Spiegelhof | Wie viel wäre noch gegangen | Anstrengungsbewertung und geschätzte Wiederholungen in Reserve lesen. Messwert, Selbstauskunft und Unsicherheit kennzeichnen. | Weg | ch06-l02 | geplant |
+| ch05-l04 | Satzarchiv | Was als Volumen zählt | Sätze, Wiederholungen und bewegte Last in zwei Zählweisen vergleichen. Zeigen, welche Information über Pausen dabei fehlt. | Weg | ch10-l03 | geplant |
+| ch05-l05 | Stufenbau | Zwei Arten der Progression | In zwei vorgegebenen Verläufen Laständerung und Wiederholungsänderung erkennen und vom erreichten Ergebnis trennen. | Weg | ch01-l05 | geplant |
+| ch05-l06 | Gerätehof | Welche Bewegung wird geprüft | Gelenkaktion, Bewegungsumfang und Lage der Last bei zwei Übungsvarianten beschreiben. Eine offene Hebelfrage formulieren. | Weg | ch03-l02 | geplant |
+| ch05-l07 | Schiedsrichterloge | Zwei Gutachten für denselben Vergleich | Zwei fiktive Programme je nach Ziel beurteilen. Je eine relevante Differenz, eine unbekannte Größe und eine Grenze des Urteils nennen. | Transfer | ch07-l01 | geplant |
+| ch05-x01 | Bildhauerbank | Das fehlende Gelenk | Eine Bewegungsbeschreibung ohne Übungsnamen verfassen und an einer zweiten Ansicht überprüfen. | Extra ch05-l06 | ch02-l01 | geplant |
 
-Die Wege zeigen, welches Vorwissen hilft. Alle veröffentlichten Inhalte bleiben frei zugänglich. Ernährung kannst du bereits nach 4 beginnen. Anatomie und Hebel kommen bei der ersten passenden Bewegung in kleiner Dosis vor. Messkritik, Quellen und die Grenzen der eigenen Zuständigkeit gehören ab dem ersten Fall dazu.
+**Wiedereinstieg** · Worauf bezog sich das Wort „schwer“ in deinem letzten Vergleich? Such die Bezugsgröße im Protokoll.
 
-### I · Vom Gymnasion ins Stadion
+### ch06
 
-**1 · Wie Training wirkt** — Dein erster Fallbericht lässt eine Lücke. Wenn zwei Menschen dieselbe Aufgabe verschieden erleben, wie lässt sich überhaupt über die Vorgänge im Körper sprechen? Diese Frage führt ins nächste Ressort.
+**Ausdauer und Laufen · Stadion und Küstenweg · Ockerfarbene Bahnen, Pinien, Messsteine, blaues Meer**
 
-**4 · Physiologie und Energie** — *Was verbindet den letzten Teil eines Satzes mit der Schlussrunde im Stadion?* Aus 1 bringst du die Trennung von Aufgabe und Reaktion mit. Verfolge die Kette von Nerv und Muskel bis zur Energiebereitstellung. Zeichne für Satz und Lauf je ein qualitatives Profil der überlappenden Beiträge zur ATP-Bereitstellung. Erkläre daran die Rolle von Atmung und Kreislauf. Markiere, wo dein Modell ohne Messung keine individuellen Anteile angeben kann.
+Die Uhr meldet etwas anderes als die Läuferin. Übersetze zunächst beide Aussagen. Die Begriffe aus dem Aquädukt helfen dir dabei.
 
-**5 · Kraft und Hypertrophie** — *Zwei Programme haben gleich viele Sätze. Ist damit der Vergleich erledigt?* Nutze Zielgrößen aus 1 und die Muskelarbeit aus 4. Vergleiche relative Last, Wiederholungen, Pausen, geschätzte verbleibende Wiederholungen und Progression. Benenne an einer Bewegung die beteiligte Gelenkaktion. Schreib zwei kurze Gutachten über dieselben Programme, einmal für Krafttestleistung und einmal für Muskelgröße. Welche Information ist jeweils entscheidend, welche nur geschätzt?
+| ID | Ort | Einheit | Lernziel und Aufgabe | Pfad | Quer | Status |
+|---|---|---|---|---|---|---|
+| ch06-l01 | Starttor | Eine Strecke, mehrere Fragen | Tempo, Dauer und Umfang aus zwei Laufprotokollen rekonstruieren und die Vergleichsfrage festlegen. | Weg | ch01-l01 | geplant |
+| ch06-l02 | Sprechtribüne | Puls, Tempo und Erleben | Äußere Leistung, physiologische Reaktion und subjektive Intensität nebeneinanderstellen. Eine Abweichung als Rückfrage formulieren. | Weg | ch04-l04 | geplant |
+| ch06-l03 | Grenzsteine | Wo beginnt eine Zone | Für zwei Schwellen- und Zonenmodelle die jeweilige Bezugsgröße ermitteln und Grenzen der Übertragung benennen. | Weg | ch10-l03 | geplant |
+| ch06-l04 | Wendepunkt | Was der Durchschnitt verdeckt | Dauerlauf, Tempolauf und Intervalle aus Verläufen unterscheiden. Belastungsabschnitte und Pausen im Mittelwert wiederfinden oder als fehlend markieren. | Weg | ch04-l03 | geplant |
+| ch06-l05 | Windhalle | Schneller und ökonomischer | Leistung und Laufökonomie als getrennte Fragen formulieren. Benötigte Vergleichsbedingungen und Messungen benennen. | Weg | ch10-l01 | geplant |
+| ch06-l06 | Zielkurve | Zwei Laufprotokolle im Kommentar | Umfang und Intensitätsverteilung zweier Trainingsabschnitte vergleichen. Eine Aussage der Uhr mit den verfügbaren Angaben abgleichen. | Transfer | ch07-l02 | geplant |
+| ch06-x01 | Uhrmacher | Die verschwundenen Etiketten | Zonennamen abdecken, die verbleibenden Angaben neu ordnen und die wichtigste Frage zum verwendeten Modell stellen. | Extra ch06-l03 | ch05-l03 | geplant |
 
-**6 · Ausdauer und Laufen** — *Warum streiten sich die Uhr und der Läufer?* Nimm aus 4 den Zusammenhang von Leistung und körperlicher Reaktion mit. Kommentiere zwei fiktive Laufwochen mit Dauerläufen und Intervallen. Vergleiche Umfang, Intensitätsverteilung, subjektive Angaben und Uhrwerte. Prüfe, welches Schwellen- oder Zonenmodell vorausgesetzt wird und welche Daten eine Aussage zur Laufökonomie bräuchte. Jetzt kannst du Darias „ich war laufen“ präziser hinterfragen.
+**Wiedereinstieg** · Welche Zeile beschreibt das Tempo und welche das Erleben? Erkläre den Unterschied zuerst ohne die Uhr.
 
-### II · Auf dem Markt der Erklärungen
+### ch07
 
-**7 · Trainingsplanung und Hybridtraining** — *Die Redaktion druckt dieselbe Woche zweimal.* Für die erste Leserin zählt Kraft, für die zweite die Laufleistung. Lege die Vergleiche aus 5 und 6 nebeneinander. Kommentiere zwei vorgegebene Wochenentwürfe hinsichtlich Reihenfolge, Zeitbudget, kurzfristiger Ermüdung und längerfristiger Zielkonflikte. Dreht sich dein Urteil mit der Priorität? Halte fest, welche offene Frage sich nur mit weiteren Daten untersuchen ließe.
+**Trainingsplanung und Hybridtraining · Isthmus der beiden Häfen · Zwei farblich getrennte Straßen, eine schmale Landbrücke und Fähren**
 
-**8 · Ernährung, Energie und Makronährstoffe** — *Was fehlt auf einem Foto vom Mittagessen?* Ab 4 möglich. Versuch vorab, Energiebilanz und Energieverfügbarkeit in eigenen Worten zu unterscheiden und Protein, Kohlenhydraten und Fett Funktionen zuzuordnen. Steig bei der ersten unklaren Stelle ein. Kommentiere anschließend zwei fiktive Tagesprotokolle mit unterschiedlichen Aufgaben. Kennzeichne fehlende Angaben, bevor du Aussagen zur Versorgung beurteilst. Das Ergebnis ist eine Gegenüberstellung ohne persönliche Mengenberechnung.
+Darias Geschichte kehrt zurück. Die Gutachten aus Palästra und Stadion beziehen sich auf dieselbe Person. Was ändert sich, wenn sie ihre Priorität wechselt?
 
-**9 · Ernährung in der Praxis und Erholung** — *Anzeige oder redaktioneller Beitrag?* Nimm den Getränkefall aus Kapitel 1 und die Begriffe aus 8 wieder auf. Zerlege das Versprechen „besser erholt“ in Zielgröße, Vergleich und Zeitraum. Ordne Flüssigkeit, Verträglichkeit, Zeitpunkt und weitere Erholungsbedingungen ein. Schreib eine Randnotiz zu offenen Nutzen- und Risikofragen bei Nahrungsergänzung. Leg die Anzeige für Thema 10 zurück.
+| ID | Ort | Einheit | Lernziel und Aufgabe | Pfad | Quer | Status |
+|---|---|---|---|---|---|---|
+| ch07-l01 | Zolltor | Zwei Ziele, begrenzte Zeit | Hauptziel, zweites Ziel und feste Rahmenbedingungen aus einem Gespräch heraushören. Für beide Ziele ein Erfolgskriterium festlegen. | Weg | ch05-l07 | geplant |
+| ch07-l02 | Brückenmitte | Wo sich die Wege kreuzen | In zwei vorgegebenen Zeitplänen Laufbelastung, Beinarbeit, Pausen und Reihenfolge markieren. Vergleichbare Abschnitte finden. | Weg | ch06-l06 | geplant |
+| ch07-l03 | Fährhaus | Gestern gelaufen, heute weniger geschafft | Akute Ermüdung als mögliche Erklärung prüfen. Formulieren, welche Beobachtungen für eine längerfristige Aussage fehlen. | Weg | ch01-l03 | geplant |
+| ch07-l04 | Ratssaal | Zwei Studien, zwei Urteile | Zielgrößen, Personengruppen und Belastungsformen zweier später zu prüfender Arbeiten vergleichen, bevor du einen Widerspruch behauptest. | Weg | ch10-l02 | geplant |
+| ch07-l05 | Doppelkai | Die umgedrehte Priorität | Zwei bestehende Entwürfe erst mit Kraft-, dann mit Laufziel kommentieren. Einen Zielkonflikt und die entscheidende Restunsicherheit begründen. | Transfer | ch12-l01 | geplant |
+| ch07-x01 | Schreibstube | Die Gegenrede | Den stärksten alternativen Erklärungsversuch zu Darias Schlagzeile vertreten. Welche Zusatzinformation würde die Erklärungen trennen? | Extra ch07-l03 | ch09-l04 | geplant |
 
-### III · Die Werkstatt unter den Säulen
+**Wiedereinstieg** · Welche Priorität stand zuletzt oben auf deiner Notiz? Vertausche die Ziele und prüfe einen Satz deines Urteils.
 
-**2 · Funktionelle Anatomie** — *Zwei Standbilder, drei durchsichtige Folien.* Hol die Bewegung aus 5 zurück. Beschrifte an einer geprüften Vorlage zuerst Knochen und Gelenke, dann Muskeln und Sehnen. Auf die letzte Folie kommen Richtung und Bewegungsebene im Vergleich zweier Positionen. Erkläre einer zweiten Person eine Gelenkaktion in Alltagssprache. Was lassen die Bilder über den tatsächlichen Bewegungsablauf offen?
+### ch08
 
-**3 · Biomechanik und Technik** — *Die Hantel bleibt gleich. Was ändert sich in der Skizze?* Nutze die Gelenkmarkierungen aus 2. Zeichne für zwei Positionen die Wirkungslinie der äußeren Kraft und den senkrechten Hebelarm ein. Vergleiche die äußeren Drehmomente unter benannten Modellannahmen und mit Einheiten. Kommentiere, wie Gerätegeometrie, Proportionen und Bewegungsumfang den Vergleich begrenzen. Überarbeite damit dein Gutachten aus 5, ohne aus einer Pose eine Diagnose abzuleiten.
+**Ernährung, Energie und Makronährstoffe · Agora der Vorräte · Gestreifte Sonnensegel, Amphoren, Olivenzweige, beschriftete Marktstände**
 
-### IV · Zurück ins Forum
+Was fehlt auf einem Foto vom Mittagessen? Vom Aquädukt führt ein direkter Weg hierher. Wer Vorkenntnisse hat, kann mit dem Marktquiz beginnen und nur offene Fragen vertiefen.
 
-**10 · Wissenschaft und Messkompetenz** — *Was würde die Redaktion als Beleg akzeptieren?* Wähle die offene Frage aus 7 oder die Anzeige aus 9. Prüfe an einer dafür ausgewählten Veröffentlichung Population, Intervention, Vergleich und Zielgröße. Unterscheide Studientyp, Messzuverlässigkeit, mögliche Verzerrung, Effektgröße und Unsicherheit. Schreib neben die Zusammenfassung, wie weit das Ergebnis praktisch übertragbar ist. Nenne eine Schlussfolgerung, die auch ein statistisch auffälliger Befund offenließe.
+| ID | Ort | Einheit | Lernziel und Aufgabe | Pfad | Quer | Status |
+|---|---|---|---|---|---|---|
+| ch08-l01 | Markttor | Welcher Bedarf ist gemeint | Bestandteile des Energiebedarfs in zwei fiktiven Tagesbeschreibungen zuordnen und fehlende Angaben kennzeichnen. | Weg | ch04-l02 | geplant |
+| ch08-l02 | Waaghaus | Bilanz und Verfügbarkeit | Die beiden Konzepte in eigenen Worten abgrenzen und erläutern, warum ein einzelnes Mahlzeitenfoto die Fragen offenlässt. | Weg | ch10-l01 | geplant |
+| ch08-l03 | Getreidehalle | Kohlenhydrate und Belastung | Funktionen von Kohlenhydraten mit zwei unterschiedlichen Belastungsprofilen in Beziehung setzen. Annahmen zur Versorgung markieren. | Weg | ch04-l03 | geplant |
+| ch08-l04 | Hof der Hülsenfrüchte | Protein im Kontext | Die Frage nach Proteinfunktionen von einer Aussage über gemessenen Muskelzuwachs unterscheiden. | Weg | ch05-l01 | geplant |
+| ch08-l05 | Ölpresse | Fett und das Ganze | Funktionen von Nahrungsfetten einordnen und eine einseitige Beschreibung des Tages um fehlende Perspektiven ergänzen. | Weg | ch09-l02 | geplant |
+| ch08-l06 | Markttafel | Zwei Tage auf einem Blatt | Einen Lauf- und einen Krafttrainingstag hinsichtlich Aufgaben und Versorgung kommentieren. Offene Angaben benennen, ohne persönliche Mengen zu berechnen. | Transfer | ch09-l01 | geplant |
+| ch08-x01 | Rätselstand | Marktquiz | Aus dem Gedächtnis Bilanz und Verfügbarkeit trennen und jedem Makronährstoff eine Funktion zuordnen. Die erste Lücke als Einstieg wählen. | Extra ch08-l01 | ch04-l02 | geplant |
 
-**11 · Coaching, Lernen und Sicherheit** — *Wie klingt dein Gutachten, wenn jemand vor dir steht?* Nutze eine Bewegung aus 2 und 3 und die Aussagegrenzen aus 10. Entwirf ein Rollenspiel mit Zielklärung, einer verständlichen Erklärung, einer Rückfrage zum Verständnis und einer konkreten Rückmeldung auf eine beschriebene Beobachtung. Spiele eine Variante, in der du an eine qualifizierte Fachperson weiterverweist. Halte fest, welche praktische Fähigkeit du nur mit beobachteter Praxis und Rückmeldung überprüfen könntest.
+**Wiedereinstieg** · Welche Frage lässt das Mahlzeitenfoto unbeantwortet? Nimm deine Gegenüberstellung und markiere eine vermutete Angabe.
 
-**12 · Fallwerkstatt und Abschluss** — Die letzte Ausgabe verbindet die Ressorts. Hier bekommst du die Fälle ohne Kapitelüberschrift als Hinweis auf die gesuchte Antwort.
+### ch09
 
-## Der Talentbaum
+**Ernährung in der Praxis und Erholung · Thermen am Markt · Grünes Glas, Wasserbecken, Schrifttafeln und Dampf**
 
-Das Rollenspiel steckt in dem, was du mit einem Fall tun kannst. Sammle in deinem Notizbuch pro Ast eine Stelle, an der dein Urteil besser geworden ist. Ein besonders guter Fund ist ein Satz, den du heute anders schreiben würdest.
+Eine Schwimmerin war heute schneller und hat gestern ein neues Getränk probiert. Die Anzeige dafür ist schon gebucht. Du übernimmst die Schlussredaktion mit den Begriffen aus der Agora.
 
-| Ast | Erster Fund | Vertiefung | Neue Situation |
-|---|---|---|---|
-| Beobachten | Aufgabe und Reaktion in zwei Farben markieren | Messung und Schätzung im Laufprotokoll trennen | In einem Gespräch die fehlende Beobachtung erfragen |
-| Vergleichen | Zwei passende Testbedingungen nennen | Dieselbe Woche unter zwei Zielen lesen | Die Vergleichsgruppe einer Studie auf den Fall beziehen |
-| Begründen | Eine Überschrift mit einem Protokolleintrag stützen | Eine alternative Erklärung und eine prüfbare Erwartung nennen | Das eigene Urteil nach neuer Information ändern oder begründet beibehalten |
+| ID | Ort | Einheit | Lernziel und Aufgabe | Pfad | Quer | Status |
+|---|---|---|---|---|---|---|
+| ch09-l01 | Trinkbrunnen | Was wurde getrunken | Angaben zu Flüssigkeit, Belastungsdauer und Umgebungsbedingungen in einem Bericht ordnen. Fehlende Informationen für einen Vergleich erfragen. | Weg | ch06-l01 | geplant |
+| ch09-l02 | Speisesaal | Vorher, unterwegs, danach | Zeitpunkt, Zusammensetzung und Gesamtversorgung in einer Fallchronik trennen. Welche Frage betrifft wirklich das Timing? | Weg | ch08-l03 | geplant |
+| ch09-l03 | Wandelgang | Verträglichkeit als eigene Frage | In zwei Erfahrungsberichten individuelle Verträglichkeit von einer allgemeinen Wirkaussage unterscheiden. | Weg | ch01-l04 | geplant |
+| ch09-l04 | Ruhehof | Was heißt erholt | Erleben, Schlafkontext und beobachtete Leistung als unterschiedliche Angaben lesen. Zwei alternative Erklärungen zur Anzeige formulieren. | Weg | ch07-l03 | geplant |
+| ch09-l05 | Händlerloge | Versprechen auf dem Etikett | Bei einer Supplementbehauptung Zielgruppe, behaupteten Nutzen, Risiken und Anlass für fachliche Rücksprache benennen. | Weg | ch11-l05 | geplant |
+| ch09-l06 | Anschlagsäule | Darf diese Anzeige so erscheinen | Das Getränkeversprechen auf Vergleich, Zielgröße und Zeitraum prüfen. Eine belegbare Fassung und eine offene Recherchefrage an das Archiv schicken. | Transfer | ch10-l01 | geplant |
+| ch09-x01 | Mosaikbad | Die Geschichte rückwärts | Vom Zieleinlauf zurück zum Getränk erzählen und markieren, wo die zeitliche Reihenfolge zur Ursache umgedeutet wird. | Extra ch09-l04 | ch01-l07 | geplant |
 
-**Nebenquests zur freien Wahl**
+**Wiedereinstieg** · Was war die konkrete Behauptung der Anzeige? Finde das Wort, für das du den stärksten Beleg brauchst.
 
-- **Hermes hat nur eine Zeile Platz.** Kürze eine lange Erklärung auf eine Pushmeldung. Gib sie zurück, sobald beim Kürzen die Unsicherheit verschwindet.
-- **Das verschwundene Etikett.** Entferne aus zwei fiktiven Laufberichten die Zonenbezeichnungen. Welche Angaben erlauben dir noch einen Vergleich? Was musst du zum Modell nachfragen?
-- **Die Gegenrede.** Verteidige im Forum die stärkste plausible Alternative zu deiner eigenen Erklärung. Welche einzelne Zusatzinformation könnte zwischen beiden unterscheiden?
-- **Trainerbank.** Lass eine fiktive Leserin deine Erklärung absichtlich missverstehen. Antworte mit einem Beispiel aus einer anderen Sportart. Welches Wort war mehrdeutig?
+### ch02
 
-Eine Nebenquest darf einen Abend füllen oder ganz entfallen. Ein Dialog endet mit der treffenden Gegenfrage, eine Reportage darf länger dauern, eine Bildstrecke kommt vielleicht mit drei Bildunterschriften aus. Der kurze Kern von Kapitel 1 bleibt der Einstieg. Kein Pflichtumfang für jedes spätere Stück.
+**Funktionelle Anatomie · Säulenviertel der Bildhauer · Heller Marmor, transparente Zeichenschichten, drehbare Sockel**
 
-**Dein Lesezeichen** · Halte getrennt fest, was du gelesen, was du geübt und was du nach einer Pause ohne Hilfe noch erklären konntest. Datiere den Versuch und markiere eigene Einschätzungen. Ein gelungener Versuch ist eine Momentaufnahme. Bei einer Lücke wähle den passenden Ast und probiere einen anderen Fall. Dafür brauchst du weder Punkte noch eine tägliche Serie.
+Im Gerätehof blieb eine Bewegung unbeschriftet. Jetzt legst du zwei Ansichten nebeneinander. An geprüften Vorlagen entsteht ein kleiner Bewegungsatlas.
 
-## Die letzte Ausgabe
+| ID | Ort | Einheit | Lernziel und Aufgabe | Pfad | Quer | Status |
+|---|---|---|---|---|---|---|
+| ch02-l01 | Kompassplatz | Von wo schauen wir | Körperseiten, Richtungsbegriffe und Bewegungsebenen an zwei Ansichten konsistent zuordnen. | Weg | ch05-l06 | geplant |
+| ch02-l02 | Steinlager | Knochen und Gelenke | An einer Arm- und einer Beinbewegung beteiligte Knochen und Gelenke lokalisieren und Gelenkaktionen benennen. | Weg | ch03-l01 | geplant |
+| ch02-l03 | Seilerei | Muskel, Sehne und Ansatz | Aktive und passive Strukturen funktionell einordnen und den Verlauf einer Muskel-Sehnen-Einheit beschreiben. | Weg | ch04-l01 | geplant |
+| ch02-l04 | Obere Galerie | Drücken und Ziehen | Schulter- und Ellenbogenbewegungen getrennt beschreiben. Große beteiligte Muskelgruppen an der Vorlage zuordnen. | Weg | ch05-l06 | geplant |
+| ch02-l07 | Schulterhof | Der obere Rücken im Detail | Am Schulterblatt oberen, mittleren und unteren Trapezmuskelanteil, großen und kleinen Rautenmuskel sowie Schulterblattheber verorten. Zugrichtungen und mögliche Beiträge zu Retraktion, Elevation und Aufwärtsrotation des Schulterblatts vergleichen. | Weg | ch03-l01 | geplant |
+| ch02-l08 | Säulengang | Schulterblatt oder Oberarm | Beim Rudern und beim Latzug Schulterblattbewegungen von Aktionen im Schulter- und Ellenbogengelenk trennen. Breiten Rückenmuskel, hinteren Deltamuskel und Ellenbogenbeuger funktionell zuordnen. | Weg | ch05-l06 | geplant |
+| ch02-l09 | Zughalle | Ein Zug in drei Phasen | Am Modell die Begriffe konzentrisch, isometrisch und exzentrisch über die Längenänderung bei aktiver Kraftentwicklung erschließen. Beim Kabelrudern für Zug, Halten und kontrollierte Rückführung mögliche Arbeitsweisen ausgewählter Muskeln begründen. Stabilisierung gesondert prüfen. | Weg | ch03-l03 | geplant |
+| ch02-l10 | Lastenhof | Welche Rolle ändert sich unter Last | Die Wirkungslinie der äußeren Kraft am gespannten Kabel einführen und einzeichnen. Zwei Zugrichtungen und eine abgestützte Variante vergleichen. Für jede Phase mögliche Hauptakteure, Mitspieler und Stabilisatoren begründet zuordnen. Unsichere Zuschreibungen markieren. | Weg | ch03-l04 | geplant |
+| ch02-l11 | Atelier | Kann ich genau diesen Muskel treffen | Eine Griff- oder Ellenbogenänderung beim Rudern prüfen. Bewegungsabsicht, wahrgenommene Spannung, gemessene Aktivität und langfristigen Zuwachs unterscheiden. Grenzen einer behaupteten Isolation erklären. | Weg | ch10-l03 | geplant |
+| ch02-l05 | Untere Galerie | Schritt und Kniebeuge | Hüfte, Knie und Sprunggelenk in zwei Positionen vergleichen. Sichtbare Stellung und vermutete Muskelaktivität auseinanderhalten. | Weg | ch06-l05 | geplant |
+| ch02-l12 | Torsohof | Rumpf und Becken unter Last | Rückenstrecker, Bauchwand und Gesäßmuskulatur an zwei Übungsvarianten lokalisieren. Bewegung und Haltearbeit bei veränderter Abstützung auseinanderhalten. | Weg | ch03-l04 | geplant |
+| ch02-l13 | Läuferfries | Vom Oberschenkel zum Fuß | Quadrizeps, hintere Oberschenkelgruppe und Wadenmuskulatur nach Gelenkbezug ordnen. Am Beispiel von geradem Oberschenkelmuskel und zweiköpfigem Wadenmuskel die Bedeutung zweier Gelenke untersuchen. | Weg | ch06-l05 | geplant |
+| ch02-l06 | Drehbühne | Die kommentierte Bewegung | Eine neue Zugvariante in zwei Ansichten beschriften. Pro Phase Gelenkaktion, äußere Last und mögliche Muskelrolle erklären. Eine Behauptung zur gezielten Ansteuerung für ein Trainergespräch korrigieren. | Transfer | ch03-l02 | geplant |
+| ch02-x01 | Kopistenbank | Was die Statue verschweigt | Eine fehlende Tiefeninformation benennen und die Ansicht wählen, mit der sie besser zu prüfen wäre. | Extra ch02-l04 | ch10-l03 | geplant |
 
-**Drei neue fiktive Fälle** stellen unterschiedliche Anforderungen an deine Begründung.
+**Wiedereinstieg** · Welche Körperseite betrachtest du? Richte die Vorlage aus und benenne eine Gelenkaktion ohne Muskelbegriff.
 
-1. **Kraft im Vordergrund.** Jemand trainiert auch für einen Stadtlauf. Der Krafttest verbessert sich, die Person fragt nach Muskelwachstum. Welche zwei Ziele werden im Gespräch vermischt? Welche Beobachtung fehlt?
-2. **Laufen im Vordergrund.** Eine Läuferin mit ergänzendem Krafttraining berichtet von gleichbleibenden Laufzeiten bei geringerem Anstrengungsempfinden. Die Uhr wurde gewechselt. Welche Vergleiche würdest du getrennt prüfen, bevor du einen Fortschritt beschreibst?
-3. **Einstieg ohne klares Ziel.** Ein Anfänger bringt eine Supplementanzeige mit und möchte „endlich fitter“ werden. Welche Frage stellst du vor jeder Produktdiskussion? Was gehört in deine Erklärung, was übersteigt deine Rolle?
+### ch03
 
-Schreib für jeden Fall eine kurze Aktennotiz. Wähle einen für ein ausführliches schriftliches Urteil und erkläre es anschließend in einer Minute frei. Zieh dann eine neue Information hinzu, etwa eine geänderte Testaufgabe. Ergänze als Selbstreflexion den Satz „Mein Urteil ändert sich hier, weil …“ oder begründe, warum es standhält.
+**Biomechanik und Technik · Werften der Mechaniker · Bronzekräne, gespannte Seile, Kreidebögen auf dunklem Holz**
 
-**Eigene Schlussredaktion** · Kann jemand aus deinem Text das Ziel, die Beobachtungen und die Vergleichsbasis rekonstruieren? Hast du eine ernsthafte Alternative abgewogen? Kannst du für eine zentrale Aussage den Beleg und seine Grenze zeigen? Versteht dein Gegenüber, was offen ist und bei wem die nächste Frage gut aufgehoben wäre?
+Eine Hantel, zwei Positionen. Mit den Gelenkmarkierungen aus dem Säulenviertel kannst du beschreiben, was sich im Modell ändert und welche Frage zur Technik noch offen ist.
 
-Hol zum Schluss die erste Überschrift aus dem Forum zurück. Was würdest du Daria heute sagen, das dir damals noch nicht eingefallen ist?
+| ID | Ort | Einheit | Lernziel und Aufgabe | Pfad | Quer | Status |
+|---|---|---|---|---|---|---|
+| ch03-l01 | Lastenkai | Wohin wirkt die Kraft | Angriffspunkt, Richtung und Betrag einer äußeren Kraft in einer vereinfachten Skizze kennzeichnen. | Weg | ch02-l02 | geplant |
+| ch03-l02 | Kranausleger | Der kürzeste Abstand | Die Wirkungslinie einzeichnen und den senkrechten Hebelarm von der Länge eines Körpersegments unterscheiden. | Weg | ch05-l06 | geplant |
+| ch03-l03 | Drehkran | Was sich um die Achse ändert | Äußere Drehmomente zweier statischer Modellpositionen mit Einheiten vergleichen und die Annahmen nennen. | Weg | ch02-l06 | geplant |
+| ch03-l04 | Maßwerkstatt | Ein Gerät, zwei Personen | Gerätegeometrie, Körperproportionen und Bewegungsumfang als Vergleichsbedingungen an zwei Zugvarianten herausarbeiten. | Weg | ch02-l10 | geplant |
+| ch03-l05 | Prüfstand | Was heißt gute Technik | Ein zielbezogenes Beobachtungskriterium formulieren. Die Reichweite einer einzelnen Ansicht für ein Technikurteil begrenzen. | Weg | ch11-l03 | geplant |
+| ch03-l06 | Stapellauf | Revision im Gerätehof | Das Gutachten aus dem Südhang mit einem Hebelvergleich ergänzen. Mechanisches Ergebnis, technische Wertung und offene Frage getrennt vortragen. | Transfer | ch05-l07 | geplant |
+| ch03-x01 | Schattenwand | Der verschwundene Hebel | Eine Skizze mit falsch markiertem Abstand korrigieren und den Fehler ohne Formel erklären. | Extra ch03-l02 | ch11-l02 | geplant |
 
-Wer die Trainerperspektive weiterverfolgen möchte, kann danach die eigenen Fallberichte mit den Anforderungen eines konkreten Ausbildungswegs abgleichen. Reale angeleitete Praxis und eine Lizenzprüfung bleiben eigene Schritte.
+**Wiedereinstieg** · Wo ist die Achse in deiner Skizze? Zeichne die Wirkungslinie nach, bevor du die frühere Rechnung ansiehst.
 
-## Grundlage und Grenzen
+### ch10
 
-Der [Produktbrief](../01_PRODUCT_BRIEF.md) liefert Ziele und Lernfenster, das [Curriculum](../03_CURRICULUM.md) die zwölf Themen. Für Kapitel 1 gelten der neuere [Acht-Einheiten-Plan](ch01-five-minute-lessons.md) und die [bestätigte Ausbaufolge](content-expansion.md) anstelle der ursprünglichen vier Pilotlektionen. Die [Kapitelziele](../../content/ch01/00_CHAPTER.md) und die [Aufgabenbank mit Lösungen](../../content/ch01/05_QUESTIONS.md) bleiben unverändert.
+**Wissenschaft und Messkompetenz · Bibliothek der Winde · Leseterrassen, Papyrusrollen, blaue Glasfenster, Windrose**
 
-Die späteren Stationen beschreiben Lernziele und Arbeitsaufträge. Vor dem Ausarbeiten braucht jedes Thema eine eigene Quellenprüfung und getrennte Reviews. Der Atlas ist ein persönlicher Lernvorschlag ohne Trainingsvorgaben, fachliche Freigabe oder Auftrag zur Umsetzung weiterer Kapitel.
+Im Archiv liegen die Anzeige aus den Thermen und der Streit um Hybridtraining. Wähle eine Frage, zu der du dein Urteil mit einem überprüfbaren Beleg vertreten möchtest.
 
-**Agentenreview** · Ein separater Reviewer hat Lernziele, Reihenfolge, Quellenverweise und Verständlichkeit abgeglichen. Nach der Erstprüfung wurden App und Lesetext getrennt verlinkt, die fehlende Angabe zur Progression ausdrücklich erfragt und zwei Standbilder für den Positionsvergleich vorgesehen. Die Nachprüfung ergab keine offenen Befunde.
+| ID | Ort | Einheit | Lernziel und Aufgabe | Pfad | Quer | Status |
+|---|---|---|---|---|---|---|
+| ch10-l01 | Katalog | Die Frage vor der Suche | Population, Intervention, Vergleich und Zielgröße aus einer Behauptung ableiten. Die offene Frage präzise aufschreiben. | Weg | ch09-l06 | geplant |
+| ch10-l02 | Lesesaal | Was für ein Text ist das | Primärstudie, systematische Übersicht, Konsens und Meinung nach ihrer Funktion unterscheiden. Den zur Frage passenden Text begründet auswählen. | Weg | ch07-l04 | geplant |
+| ch10-l03 | Messkammer | Misst das Verfahren die richtige Größe | Passung und Wiederholbarkeit eines Messverfahrens getrennt prüfen. Am Beispiel der Muskelaktivität die Grenze der Aussage über Wachstum benennen. | Weg | ch02-l11 | geplant |
+| ch10-l04 | Gegenarchiv | Der fehlende Vergleich | Vergleichsgruppen, mögliche Störfaktoren, systematische Verzerrung und Zufall auseinanderhalten. Eine alternative Erklärung formulieren. | Weg | ch01-l07 | geplant |
+| ch10-l05 | Fensternische | Wie groß ist der Unterschied | Effektgröße und Unsicherheitsintervall einer geprüften Darstellung in Worten lesen. Statistische und praktische Relevanz getrennt diskutieren. | Weg | ch07-l05 | geplant |
+| ch10-l06 | Redaktionstisch | Die belegte Randnotiz | Eine Studienzusammenfassung kritisch kommentieren. Fundstelle, tatsächlichen Leseumfang, Übertragbarkeit und verbleibende Unsicherheit an die Redaktion melden. | Transfer | ch11-l01 | geplant |
+| ch10-x01 | Rollenlager | Die Quelle hinter der Quelle | Einen Verweis aus der Aussagenkarte bis zum Register verfolgen und markieren, welche Prüfung noch aussteht. | Extra ch10-l02 | ch01-l02 | geplant |
+
+**Wiedereinstieg** · Welche genaue Aussage wolltest du prüfen? Lies zuerst deine Frage und erst danach den Titel der Arbeit.
+
+### ch11
+
+**Coaching, Lernen und Sicherheit · Schule am Theater · Halbrunde Sitzreihen, Masken, Kreideflächen, offene Seitentore**
+
+Aus der Redaktionsnotiz wird ein Gespräch. Nimm eine Bewegung aus dem Säulenviertel und ein begrenztes Urteil aus der Bibliothek mit. Die Rollen sind fiktiv.
+
+| ID | Ort | Einheit | Lernziel und Aufgabe | Pfad | Quer | Status |
+|---|---|---|---|---|---|---|
+| ch11-l01 | Vorhalle | Zuhören vor dem Erklären | Ein unscharfes Anliegen in Ziel, Erfahrung und offene Fragen gliedern. Den eigenen Auftrag und seine Grenzen klären. | Weg | ch12-l03 | geplant |
+| ch11-l02 | Probebühne | Ein Hinweis genügt fürs Erste | Eine Zugbewegung in Alltagssprache erklären und mit einer Rückfrage prüfen, wie der Hinweis verstanden wurde. | Weg | ch02-l08 | geplant |
+| ch11-l03 | Rang | Was hast du gesehen | Zu einer beschriebenen Bewegungsphase beim Rudern eine beobachtbare Rückmeldung geben. Eine unbelegte Aussage über den aktiven Muskel ersetzen. | Weg | ch02-l09 | geplant |
+| ch11-l04 | Kulissenlager | Varianten erklären | Zwei vorgegebene Vereinfachungen oder Erschwerungen anhand von Ziel, Abstützung und Bewegungsanforderung begründen. Die Grenzen der Übertragung nennen. | Weg | ch03-l04 | geplant |
+| ch11-l05 | Seitentor | Wann endet meine Rolle | In Gesprächsfällen Wissenslücke, fehlende Zuständigkeit und Anlass zur Weiterverweisung erkennen. Einen respektvollen Übergabesatz formulieren. | Weg | ch09-l05 | geplant |
+| ch11-l06 | Freilichtbühne | Das Gespräch mit Rückfrage | Ein Rollenspiel von Zielklärung bis Feedback führen. Auf ein Missverständnis reagieren und eine Grenze markieren. Dokumentieren, was nur in beaufsichtigter Praxis prüfbar wäre. | Transfer | ch12-l04 | geplant |
+| ch11-x01 | Maskenkammer | Das Missverständnis | Die Behauptung, eine Variante isoliere den oberen Rücken, aus Sicht der lernenden Person hinterfragen. Eine genauere Antwort ausprobieren. | Extra ch11-l03 | ch02-l11 | geplant |
+
+**Wiedereinstieg** · Was wollte dein Gegenüber erreichen? Sag die letzte Erklärung noch einmal, diesmal ohne Fachwort.
+
+### ch12
+
+**Fallwerkstatt und Abschluss · Forum am Kap · Drei Portiken, dunkle Druckerschwärze, Blick zurück zum Leuchtturm**
+
+Drei neue Fallakten liegen auf dem Tisch. Die Namen der früheren Kapitel fehlen auf den Umschlägen. Wähle selbst, welches Werkzeug du brauchst.
+
+| ID | Ort | Einheit | Lernziel und Aufgabe | Pfad | Quer | Status |
+|---|---|---|---|---|---|---|
+| ch12-l01 | Westportikus | Kraft im Vordergrund | Eine Person trainiert auch für einen Stadtlauf. Der Krafttest steigt. Die Frage nach Muskelwachstum in Ziel, Messung und offene Alternative zerlegen. | Weg | ch07-l05 | geplant |
+| ch12-l02 | Ostportikus | Laufen im Vordergrund | Eine Läuferin mit Krafttraining meldet gleiche Zeiten, geringere Anstrengung und eine neue Uhr. Vergleichbarkeit und mögliche Veränderungen getrennt beurteilen. | Weg | ch06-l06 | geplant |
+| ch12-l03 | Nordportikus | Ein Einstieg ohne klares Ziel | Ein Anfänger möchte fitter werden und bringt eine Supplementanzeige mit. Erst das Ziel erfragen, dann die Aussage und die eigene Zuständigkeit prüfen. | Weg | ch09-l06 | geplant |
+| ch12-l04 | Schreibpult | Das schriftliche Urteil | Zu allen Fällen kurze Notizen anlegen. Für einen Fall zwei Deutungen abwägen, eine Quelle mit Geltungsgrenze nennen und die wichtigste Rückfrage begründen. | Weg | ch10-l06 | geplant |
+| ch12-l05 | Rednerstein | Die mündliche Erklärung | Das Urteil in eigenen Worten vortragen. Auf eine geänderte Testaufgabe oder eine andere Priorität reagieren und die Folgerung gegebenenfalls revidieren. | Weg | ch11-l06 | geplant |
+| ch12-l06 | Zeitungshaus | Die letzte Ausgabe | Darias erste Schlagzeile neu schreiben. An einem früheren Irrtum und einer bleibenden Unsicherheit erklären, wie sich das eigene Urteil verändert hat. | Transfer | ch01-l08 | geplant |
+| ch12-x01 | Gästeloge | Blick zur Trainerlizenz | Eigene Fallbelege nach Theorie, Gespräch und noch unbeobachteter Praxis sortieren. Offene Punkte für den späteren Abgleich mit einem konkreten Ausbildungsweg sammeln. | Extra ch12-l05 | ch11-l05 | geplant |
+
+**Wiedereinstieg** · Welcher Einwand würde dein Urteil verändern? Öffne die betreffende Fallakte und sag, welche Information du dafür brauchst.
+
+## Kartenformat
+
+**Atlas v1** · Diese Markdown-Datei ist die gemeinsame Planungsquelle. Nur die zwölf Abschnitte mit einer Überschrift der Form `### chNN` gehören zu den Kartendaten. Jeder Abschnitt endet an der nächsten Überschrift. Die erste nicht leere Zeile nach der Überschrift enthält in fester Reihenfolge **Kapiteltitel · Region · Motive**. Der folgende Absatz ist der Einstieg. Nach der Tabelle steht die Rückkehrfrage. Die Reihenfolge der Abschnitte ergibt die empfohlene Reiseroute.
+
+- **Knoten** · Pro Tabellenzeile ein Knoten. Die ID ist zugleich der stabile Schlüssel für Ort und Lesezeichen. Das Präfix bestimmt die Region. Ortsnamen, Titel und Position dürfen sich ändern. Vergebene IDs bleiben erhalten. `l` bezeichnet eine Einheit, `x` eine Nebenquest. Der Typ steht in der Spalte Pfad. Der Status gilt pro Zeile. Nur „verfügbar“ bezeichnet einen bereits nutzbaren Inhalt.
+- **Hauptpfad** · Verbinde in Dokumentreihenfolge alle Zeilen mit Pfad „Weg“ oder „Transfer“ jeweils vorwärts mit der nächsten solchen Zeile, auch über Kapitelgrenzen hinweg. Die erste ist der Start, die letzte hat keinen Nachfolger. Diese Kanten sind Empfehlungen. Die Reihenfolge ergibt sich nie durch Sortieren der IDs.
+- **Nebenweg** · Bei „Extra“ steht hinter dem Leerzeichen die ID des Ausgangsortes. Erzeuge eine Hin- und eine Rückkante. Die Nebenquest verändert den Hauptpfad nicht.
+- **Quer** · Jede Ziel-ID ergibt eine gerichtete Querverbindung. Sie zeigt eine fachliche Beziehung, keine Zugangsvoraussetzung. Für die Übersichtskarte die Knoten nach Kapitel gruppieren, interne Wege ausblenden und gleichartige Verbindungen zwischen denselben Regionen zusammenfassen. Die Detailkarte behält alle Orte und zeigt fremde Ziele als Wegweiser.
+
+Die Tabellen verwenden keine eingebetteten Spaltentrenner. Positionsdaten, endgültige Kartenbilder und Laufzeitlogik bleiben der Gestaltung und Umsetzung überlassen. Die Planungs-IDs späterer Stationen sind keine bereits registrierten Produktinhalte.
+
+## Grundlagen und Grenzen
+
+Der [Produktbrief](../01_PRODUCT_BRIEF.md) bestimmt die Lernziele. Der neuere Kapitelzuschnitt ersetzt die ursprünglichen vier Pilotlektionen. Die [kanonischen Kapitelziele](../../content/ch01/00_CHAPTER.md), Quellenmarker und Aufgaben bleiben unverändert. Spätere Einheiten sind redaktionelle Aufträge. Vor dem Schreiben und Illustrieren stehen Quellenprüfung und getrennte Reviews an, insbesondere für Muskelrollen, Bewegungsphasen und Grenzen von Messverfahren.
+
+Der Atlas macht keine persönlichen Trainingsvorgaben. Er bereitet Fragen für eine mögliche Trainerausbildung vor. Umfang, Praxisnachweise und Prüfungsanforderungen eines konkreten Lizenzwegs sind nicht abgeglichen. Der Entwurf hat keine unabhängige Fachfreigabe.
+
+**Agentenreview** · Ein separater Reviewer prüfte Kapitelabdeckung, Lernfolge, Anatomieziele und Quellenstatus. Auf seinen Hinweis führen die Zughalle und der Lastenhof die Arbeitsweisen des Muskels und die Wirkungslinie der Last vor ihrer Anwendung ein. Die Nachprüfung bestätigte die Korrektur.
