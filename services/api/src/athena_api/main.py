@@ -35,6 +35,8 @@ from .models import (
     CurriculumLesson,
     CurriculumResponse,
     FreeTextAnswer,
+    GameOverview,
+    GameSave,
     LessonResponse,
     LessonProgress,
     PilotFeedbackRequest,
@@ -103,6 +105,27 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         if response.status == "not_ready":
             return JSONResponse(status_code=503, content=response.model_dump())
         return response
+
+    @application.get("/v1/game", response_model=GameOverview)
+    def get_game(request: Request) -> GameOverview | JSONResponse:
+        response = _readiness(request)
+        if response.status == "not_ready":
+            return JSONResponse(status_code=503, content=response.model_dump())
+        database: Database = request.app.state.database
+        revision, state, practiced = database.get_game()
+        return GameOverview(revision=revision, state=state, practiced=practiced)
+
+    @application.put("/v1/game", response_model=GameSave)
+    def save_game(payload: GameSave, request: Request) -> GameSave | JSONResponse:
+        response = _readiness(request)
+        if response.status == "not_ready":
+            return JSONResponse(status_code=503, content=response.model_dump())
+        database: Database = request.app.state.database
+        if not database.save_game(revision=payload.revision, state=payload.state):
+            raise HTTPException(
+                status_code=409, detail="Der Spielstand wurde inzwischen geändert."
+            )
+        return GameSave(revision=payload.revision + 1, state=payload.state)
 
     @application.get(
         "/v1/curriculum",

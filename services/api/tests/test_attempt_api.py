@@ -73,6 +73,17 @@ def free_text_payload(
     }
 
 
+def test_game_reports_only_unique_practiced_ids(content_root: Path, tmp_path: Path) -> None:
+    with TestClient(make_app(content_root, tmp_path / "athena.db")) as client:
+        for payload in [attempt_payload(), attempt_payload(), free_text_payload()]:
+            assert client.post("/v1/attempts", json=payload).status_code == 201
+        assert client.get("/v1/game").json() == {
+            "revision": 0,
+            "state": {},
+            "practiced": ["q-ch01-01", "q-ch01-02"],
+        }
+
+
 @pytest.mark.parametrize(
     ("option_id", "objective_result", "feedback"),
     [

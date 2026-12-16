@@ -12,6 +12,15 @@ class StrictModel(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
 
 
+class GameSave(StrictModel):
+    revision: int = Field(ge=0, le=9_007_199_254_740_991)
+    state: dict[str, str] = Field(max_length=128)
+
+
+class GameOverview(GameSave):
+    practiced: list[str]
+
+
 class ContentIssue(StrictModel):
     code: str
     location: str

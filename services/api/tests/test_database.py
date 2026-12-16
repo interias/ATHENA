@@ -24,7 +24,7 @@ def test_migration_is_versioned_and_connection_enables_foreign_keys(
         assert connection.execute("PRAGMA busy_timeout").fetchone() == (
             BUSY_TIMEOUT_MS,
         )
-        assert connection.execute("PRAGMA user_version").fetchone() == (5,)
+        assert connection.execute("PRAGMA user_version").fetchone() == (6,)
         assert connection.execute(
             "SELECT version, name FROM schema_migrations"
         ).fetchall() == [
@@ -33,6 +33,7 @@ def test_migration_is_versioned_and_connection_enables_foreign_keys(
             (3, "003_free_text_attempts.sql"),
             (4, "004_lesson_progress.sql"),
             (5, "005_pilot_feedback.sql"),
+            (6, "006_game_save.sql"),
         ]
 
     with sqlite3.connect(database_path) as connection:
@@ -44,6 +45,7 @@ def test_migration_is_versioned_and_connection_enables_foreign_keys(
         }
     assert tables == {
         "attempts",
+        "game_save",
         "lesson_progress",
         "pilot_feedback",
         "schema_migrations",

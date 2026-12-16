@@ -20,6 +20,24 @@ def make_app(content_root: Path, database_path: Path):
     )
 
 
+def test_game_survives_restart_and_rejects_stale_or_invalid_writes(
+    content_root: Path, tmp_path: Path
+) -> None:
+    database_path = tmp_path / "athena.db"
+    initial = {"revision": 0, "state": {}}
+    state = {"notes": "Übertragung", "quests": '["ch01-l01"]'}
+    saved = {"revision": 1, "state": state}
+    with TestClient(make_app(content_root, database_path)) as client:
+        assert client.get("/v1/game").json() == {**initial, "practiced": []}
+        assert client.put("/v1/game", json={**initial, "state": state}).json() == saved
+        assert client.put("/v1/game", json=initial).status_code == 409
+        invalid = {"revision": 1, "state": {"notes": None}}
+        assert client.put("/v1/game", json=invalid).status_code == 422
+    with TestClient(make_app(content_root, database_path)) as client:
+        assert client.get("/v1/game").json() == {**saved, "practiced": []}
+        assert client.put("/v1/game", json=saved).json() == {**saved, "revision": 2}
+
+
 def test_default_content_paths_resolve_to_repository(monkeypatch) -> None:
     monkeypatch.delenv("ATHENA_CONTENT_ROOT", raising=False)
     monkeypatch.delenv("ATHENA_SOURCES_PATH", raising=False)

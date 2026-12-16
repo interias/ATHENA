@@ -163,6 +163,29 @@ class Database:
                 raise DatabaseError("SQLite-Fremdschlüssel sind nicht aktiviert.")
             connection.execute("SELECT 1 FROM schema_migrations LIMIT 1").fetchall()
 
+    def get_game(self) -> tuple[int, dict[str, str], list[str]]:
+        with self.connect() as connection:
+            revision, state_json = connection.execute(
+                "SELECT revision, state_json FROM game_save WHERE id = 1"
+            ).fetchone()
+            practiced = [
+                row[0] for row in connection.execute(
+                    "SELECT DISTINCT item_id FROM attempts ORDER BY item_id"
+                )
+            ]
+        return revision, json.loads(state_json), practiced
+
+    def save_game(self, *, revision: int, state: dict[str, str]) -> bool:
+        with self.connect() as connection, connection:
+            result = connection.execute(
+                """
+                UPDATE game_save SET revision = revision + 1, state_json = ?
+                WHERE id = 1 AND revision = ?
+                """,
+                (json.dumps(state, ensure_ascii=False), revision),
+            )
+            return result.rowcount == 1
+
     def get_lesson_progress(
         self, *, lesson_id: str, content_version: str
     ) -> LessonProgressRecord | None:
