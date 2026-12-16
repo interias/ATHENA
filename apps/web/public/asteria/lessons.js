@@ -214,7 +214,14 @@ window.mountLessonActions = function () {
   const next = document.createElement("button");
   next.textContent = lesson.next ? "Nächste Lektion →" : "Zur Palästra →";
   next.onclick = () => (lesson.next ? travel(lesson.next) : openView("practice"));
-  actions.append(mark, next);
+  actions.append(mark);
+  if (id === "ch01-l05") {
+    const onward = document.createElement("button");
+    onward.textContent = "Weiter zur Palästra · Tagesleistung →";
+    onward.onclick = () => travel("ch01-l03");
+    actions.append(onward);
+  }
+  actions.append(next);
   copy.append(actions);
   updateReadingMark();
   if (view === "lesson" || step === 4 || step === 5) {

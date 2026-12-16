@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import atlas from "../public/asteria/atlas.json";
 import Image from "next/image";
 import { Fragment, useCallback, useEffect, useId, useRef, useState } from "react";
 import { PilotFeedback } from "./PilotFeedback";
@@ -290,14 +291,14 @@ function LessonNavigation({ curriculum, lessonId }: { curriculum: CurriculumResp
           <p className="navigation-label">Kapitel {chapter.order}</p>
           <p className="navigation-chapter-title">{chapter.title}</p>
           <ol>
-            {chapter.lessons.map((item) => {
+            {atlas.units.filter(unit => unit.id.startsWith(chapter.id)).map((item, index) => {
               const current = item.id === lessonId;
-              const label = <><span>{String(item.order).padStart(2, "0")}</span><strong>{item.title}</strong></>;
+              const label = <><span>{item.path.startsWith("Extra") ? "✦" : String(index+1).padStart(2, "0")}</span><strong>{item.title}</strong></>;
               return (
                 <li key={item.id} className={current ? "active" : undefined}>
-                  {item.availability === "available"
+                  {chapter.lessons.some(l => l.id === item.id && l.availability === "available")
                     ? <Link href={`/lessons/${item.id}`} aria-current={current ? "page" : undefined}>{label}</Link>
-                    : <span className="planned-lesson" aria-disabled="true">{label}<small>Geplant</small></span>}
+                    : <a href={`/#${item.id}`}>{label}</a>}
                 </li>
               );
             })}

@@ -9,7 +9,7 @@ test("opens Asteria and the available harbor lessons on a narrow screen", async 
   await expect(page.locator(".player")).toBeVisible();
   await page.getByRole("button", { name: "Atlas", exact: true }).click();
   await expect(page.getByRole("button", { name: /Myra/ })).toBeVisible();
-  await expect(page.locator(".ready")).toHaveCount(3);
+  await expect(page.locator(".ready")).toHaveCount(31);
   await expect(page.getByRole("link", { name: /Bibliothek/ })).toHaveAttribute("href", "/lesen");
   await page.locator(".exit").click();
   await page.getByRole("button", { name: "Quellen", exact: true }).click();

@@ -1,0 +1,537 @@
+/* Act I · wayfinding */
+.wayfinder .district {
+  margin: 5px 0;
+  background: #112829e8;
+  border-left: 3px solid #deb96a;
+  padding: 0 12px;
+}
+.district summary {
+  padding: 16px 5px;
+  font: 22px Georgia;
+  color: #ffe9b8;
+}
+.district summary small {
+  display: block;
+  font: 14px system-ui;
+  letter-spacing: 0;
+  text-transform: none;
+  padding-top: 5px;
+}
+.district button {
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+.district button b {
+  flex: none;
+}
+.wayfinder .oracleLink,
+.ring .oracleLink,
+.caseLinks .oracleLink {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(115deg, #78291f, #42151b);
+  color: #fff3dc;
+  border: 1px solid #d5ab61;
+}
+.oracleLink b {
+  font-size: 30px;
+}
+.oracleLink small {
+  display: block;
+  color: #ffdc95;
+}
+body.lesson:has(.field) main:before {
+  background:
+    linear-gradient(0deg, #102324ad, transparent 58%),
+    var(--place) left center/cover;
+}
+.field aside {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 7vh;
+}
+.field .location {
+  background: #102e2df5;
+  color: #fff4d8;
+  border: 4px double #e5bf74;
+  padding: 17px 30px;
+  text-align: center;
+  box-shadow: 0 5px 30px #121a18a6;
+}
+.location small {
+  font: 600 12px system-ui;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: #f5ce85;
+}
+.location strong {
+  display: block;
+  font: italic clamp(25px, 3vw, 48px) Georgia;
+  margin: 4px 0 12px;
+}
+.location button {
+  border-color: #b7935c;
+}
+.field .scrollcase {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.field .scrollcase h1 {
+  font-size: clamp(34px, 3.8vw, 63px);
+}
+.field .lead {
+  font: italic 1.17em/1.5 Georgia;
+  color: #64331f;
+}
+.field .copy a {
+  color: #145450;
+  text-underline-offset: 0.18em;
+}
+.field .copy summary {
+  padding: 12px 0;
+  min-height: 44px;
+  font: 600 16px/1.4 system-ui;
+  color: #164c48;
+}
+.field .references ul {
+  padding-left: 1.2em;
+}
+.field .references {
+  font-size: 16px;
+}
+.field .evidence {
+  margin: 1.6em 0;
+  padding: clamp(12px, 2vw, 24px);
+  background: #f1dfb8;
+  border-block: 3px double #ad8448;
+}
+.field .evidence h2 {
+  color: #5c2f19;
+  font-size: 1.35em;
+  margin: 0 0 18px;
+}
+.field figcaption,
+.field output {
+  display: block;
+  font: 15px/1.5 system-ui;
+  margin-top: 12px;
+}
+.field output {
+  font-weight: 600;
+  color: #1b5350;
+}
+.folds details {
+  border-top: 1px solid #ae8e57;
+  background: #fffae9;
+  padding: 0 12px;
+}
+.field .folds details {
+  margin: 0;
+}
+.folds details[open] {
+  border-left: 4px solid #207069;
+}
+.folds p {
+  font-size: 0.92em;
+  padding-bottom: 10px;
+}
+.folds.ch04-l06 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+.folds.ch04-l06 details:last-child {
+  grid-column: span 2;
+}
+.bars button,
+.decision button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: #fff8e6;
+  border: 1px solid #a68b60;
+  color: #33251f;
+  line-height: 1.45;
+  margin: 6px 0;
+}
+.bars button {
+  padding: 8px 10px;
+}
+.bars button b {
+  display: block;
+  position: relative;
+  font-size: 16px;
+  isolation: isolate;
+  padding: 4px 6px;
+}
+.bars button b:before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--width);
+  background: #92c9bb;
+  z-index: -1;
+}
+.bars button[aria-pressed="true"] b:before {
+  background: #ffcb78;
+}
+.field .copy button:hover:enabled,
+.field button[aria-pressed="true"],
+.caseLinks button,
+.writing .compareCase {
+  background: #134744;
+  color: #fff6dd;
+}
+.field .decision,
+.field .writing {
+  border-top: 1px solid #a38057;
+  margin: 28px 0;
+  padding-top: 22px;
+}
+.field [role="status"]:not(:empty),
+.field .model {
+  margin: 16px 0;
+  padding: 16px;
+  background: #fffaf0;
+  border-left: 4px solid #976329;
+}
+.writing textarea {
+  display: block;
+  width: 100%;
+  margin: 12px 0 6px;
+}
+.writing small {
+  display: block;
+  margin-bottom: 12px;
+}
+.writing label {
+  display: block;
+  padding: 8px;
+}
+.caseLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.arm svg {
+  display: block;
+  width: 100%;
+  max-height: 340px;
+  font: 14px system-ui;
+  fill: #362b18;
+}
+.field .arm input[type="range"] {
+  width: 100%;
+  height: 32px;
+  accent-color: #154f4b;
+}
+.arm label {
+  display: block;
+  padding: 8px;
+  margin: 6px 0;
+}
+.arm select {
+  font: inherit;
+  background: #fcf1d7;
+  padding: 6px;
+}
+.arm button {
+  background: #fffaf0;
+  margin-right: 6px;
+}
+.mosaic {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  margin-bottom: 18px;
+}
+.mosaic b,
+.mosaic button:first-child {
+  width: 20%;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  font: bold 20px Georgia;
+  background: linear-gradient(#fff3ce 20%, #2a766f 20%);
+  color: white;
+  border: 2px solid #735336;
+  border-radius: 4px 4px 22px 22px;
+}
+.mosaic button:first-child {
+  background: #fff8e8;
+  color: #5e381b;
+}
+.mosaic button {
+  font: 24px Georgia;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+}
+@media (max-width: 850px) {
+  .field aside {
+    position: relative;
+    height: auto;
+    padding: 168px 0 0;
+  }
+  .field .location {
+    padding: 12px 18px;
+  }
+  .field .location strong {
+    margin-bottom: 5px;
+  }
+  body.lesson:has(.field) main:before {
+    background:
+      linear-gradient(transparent, #172e2c 60%),
+      var(--place) center top/100% auto no-repeat,
+      #172e2c;
+  }
+  .field .scrollcase {
+    margin-top: 24px;
+  }
+  .field .copy {
+    font-size: 18px;
+  }
+  .field .folds.ch04-l06 details {
+    padding: 0 7px;
+  }
+}
+/* Oracle encounter */
+.oracle main:before {
+  background: #0b2022;
+}
+.oracleStage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(48vw, 740px);
+  background: #0b2022;
+  color: #fff0d1;
+  min-height: 100dvh;
+}
+.oracleStage aside {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  display: grid;
+  align-items: end;
+  isolation: isolate;
+}
+.oracleSky {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg, #0b2022 0%, transparent 40%),
+    url(/asteria/act1/orakel.webp) center top/cover;
+  z-index: -1;
+}
+.oracleStage article {
+  padding: clamp(40px, 7vh, 94px) clamp(28px, 4vw, 82px);
+  align-self: center;
+  font: 20px/1.5 Georgia;
+  overflow-wrap: anywhere;
+}
+.oracleStage h1 {
+  font: italic clamp(43px, 4.3vw, 76px)/1.04 Georgia;
+  letter-spacing: -0.03em;
+  color: #ffdb8d;
+  margin: 18px 0;
+  outline: none;
+}
+.oracleStage h2 {
+  font: normal 1.3em/1.2 Georgia;
+}
+.oracleStage blockquote {
+  margin: 1.2em 0;
+  padding: 0.6em 1em;
+  color: #ffd691;
+  font-style: italic;
+  border-left: 3px solid #d6a64d;
+  background: #42292366;
+}
+.oracleStage button {
+  display: block;
+  padding: 14px 18px;
+  width: 100%;
+  text-align: left;
+  font: 600 16px/1.42 system-ui;
+  margin: 9px 0;
+  border: 1px solid #dbb66a8c;
+  color: #fff5da;
+  background: #163736;
+  border-radius: 5px;
+}
+.oracleStage .primary,
+.oracleStage button:hover {
+  background: #ffda8b;
+  color: #2e1d12;
+}
+.oracleStage .fine,
+.oracleStage .fine button {
+  font: 14px/1.5 system-ui;
+  color: #e3c899;
+}
+.oracleStage .fine button {
+  background: transparent;
+  text-align: center;
+}
+.oracleStage .fine button:hover {
+  color: white;
+}
+.oracleStage .kicker {
+  color: #ecc583;
+}
+.courage {
+  font: 16px system-ui;
+  margin-top: 14px;
+}
+.courage span {
+  color: #ff9870;
+  letter-spacing: 3px;
+}
+.seals {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 0 0 9vh;
+}
+.seals span {
+  font: 24px Georgia;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  color: #ffda86;
+  border: 4px double #f4cb70;
+  border-radius: 50%;
+  background: #291e17;
+  box-shadow: 0 0 25px #ffae4044;
+}
+.seals .broken {
+  color: #b4ffed;
+  border-color: #76dfcc;
+  background: #0e4946;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .oracleStage article {
+    animation: oracleArrival 0.4s ease-out;
+  }
+  .seals .broken {
+    animation: release 0.55s ease-out;
+  }
+  @keyframes oracleArrival {
+    from {
+      opacity: 0.55;
+      transform: translateY(8px);
+    }
+  }
+  @keyframes release {
+    from {
+      box-shadow: 0 0 45px #75ffdf;
+      transform: scale(1.13);
+    }
+  }
+}
+@media (max-width: 850px) {
+  .lesson:has(.field) .exit,
+  .oracle .exit {
+    position: absolute;
+  }
+  .oracleStage {
+    display: block;
+  }
+  .oracleStage aside {
+    height: clamp(210px, 54vw, 360px);
+    position: relative;
+  }
+  .oracleStage article {
+    font-size: 18px;
+    padding: 20px 6vw 48px;
+  }
+  .seals {
+    margin-bottom: 5px;
+  }
+  .seals span {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+  }
+  .oracleStage h1 {
+    font-size: 38px;
+  }
+}
+
+.evidence .report {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 0 5px;
+}
+.instrument,
+.routeSteps {
+  padding: 10px 0 16px;
+}
+.routeSteps {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.instrument button,
+.routeSteps button {
+  padding: 10px 12px;
+  min-height: 44px;
+  background: #fff9ea;
+  margin-bottom: 4px;
+}
+.instrument output span {
+  display: block;
+  color: #193e37;
+  margin-top: 8px;
+  padding: 8px 10px;
+  background: linear-gradient(to right, #99cdb8 var(--extent), #fff6df var(--extent));
+}
+.instrument label {
+  display: block;
+  padding: 10px;
+  font: 16px system-ui;
+}
+.field .instrument input[type="range"] {
+  width: 100%;
+  height: 34px;
+  accent-color: #1b5853;
+}
+.oracleStage[data-phase="won"] .oracleSky {
+  filter: sepia(0.4) brightness(1.16);
+}
+.oracleStage[data-phase="lost"] .oracleSky {
+  filter: grayscale(0.85) brightness(0.65);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .oracleStage[data-hit="oracle"] .oracleSky:after,
+  .oracleStage[data-hit="player"] .oracleSky:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    animation: thunder 0.65s ease-out both;
+    background: radial-gradient(ellipse at 50% 25%, #fff5b4 0%, #ffb64799 25%, transparent 70%);
+  }
+  .oracleStage[data-hit="player"] .oracleSky:after {
+    background: radial-gradient(ellipse, transparent 30%, #bb3116e6);
+  }
+  @keyframes thunder {
+    0%,
+    30%,
+    100% {
+      opacity: 0;
+    }
+    15% {
+      opacity: 0.55;
+    }
+    46% {
+      opacity: 0.26;
+    }
+  }
+}

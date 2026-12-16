@@ -17,3 +17,18 @@ Schauplätze tragen ihre Motive links, die Maske sitzt oben mittig.
 Die Stadionbahn endet perspektivisch an einer Klippe. Sie dient nur der
 Orientierung in der fiktiven Welt. Den Geräten lassen sich keine Lasten
 oder Techniken entnehmen. Keine unabhängige Rechte- oder Fachprüfung.
+
+## Bildreportage und Eule
+
+`report.webp` ist eine weitere Generierung vom 16.12.2026 für ch04-l06
+(`6b9c85d9-5ac0-49db-8d12-16d2eda90878`, eigene Beschreibung, Sharp WebP).
+Das separate Agentenreview bestätigte die Lesbarkeit der zwei Szenen.
+Die Standbilder zeigen die fiktive Athletin links beim Kraftsatz und rechts
+auf der Bahn. Dauer und Beschleunigung liefert der Falltext. Die Darstellung
+dient weder als Technikvorlage noch als Nachweis eines Stoffwechselvorgangs.
+
+Die Eule in `apps/web/app/icon.svg` wurde direkt aus Vektorformen gezeichnet.
+Die Varianten für Browser, Startbildschirm und allgemeine Verwendung sind
+Ableitungen davon. Ein separater Reviewer-Agent erkannte die Silhouette und
+getrennten Augen auch bei 16 und 32 Pixeln. Bei 16 Pixeln geht ein Detail am
+Kinn teilweise in den Schnabel über.

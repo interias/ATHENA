@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("shows the available pilot lesson and planned lessons", async ({ page, baseURL }) => {
+test("shows the four stations and all Act I destinations", async ({ page, baseURL }) => {
   const expectedOrigin = new URL(baseURL!).origin;
   const responses: string[] = [];
   const externalRequests: string[] = [];
@@ -18,8 +18,8 @@ test("shows the available pilot lesson and planned lessons", async ({ page, base
   await expect(page.getByRole("heading", { name: "Kapitelübersicht" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Training verstehen. Klarer beobachten." })).toBeVisible();
   await expect(page.getByText("Gleiche Aufgabe, andere Reaktion")).toBeVisible();
-  await expect(page.locator(".lesson.available")).toHaveCount(3);
-  await expect(page.getByText("Geplant", { exact: true })).toHaveCount(2);
+  await expect(page.locator(".lesson.available")).toHaveCount(31);
+  await expect(page.getByText("Geplant", { exact: true })).toHaveCount(0);
   await expect(page.locator(".lesson.planned a, .lesson.planned button")).toHaveCount(0);
   expect(responses.length).toBeGreaterThanOrEqual(1);
   expect([...new Set(responses.map((url) => new URL(url).pathname))]).toEqual(["/api/curriculum"]);

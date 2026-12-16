@@ -1,4 +1,4 @@
-/* global gameStore, learned, equipped, restoreSkills, memo:writable, talent:writable, notes, drafts, done, insights, records, attempts, picks, shown, answer:writable, checks, moreLesson, render, cam, picked:writable, selectedChapter:writable, unitById, available, focusUnit, visit, travel, homeScale, maximum, clamp, lessonStatus, places, regions */
+/* global field, gameStore, learned, equipped, restoreSkills, memo:writable, talent:writable, notes, drafts, done, insights, records, attempts, picks, shown, answer:writable, checks, moreLesson, render, cam, picked:writable, selectedChapter:writable, unitById, available, focusUnit, visit, travel, homeScale, maximum, clamp, lessonStatus, places, regions */
 /* exported restoreMap, rememberPlace, journeyLabel, resumeJourney, rememberPractice, rememberRecall, progressLabel */
 const journeyKey = "athena.asteria.journey.v1";
 const journey = JSON.parse(gameStore.getItem(journeyKey) || "{}");
@@ -46,7 +46,8 @@ function rememberRecall(id) {
 
 function progressLabel(id) {
   const ids = id === "ch01-l01" ? ["int-ch01-load", "q-ch01-01"] : id === "ch01-l02" ? ["q-ch01-04"] : [];
-  const labels = [lessonStatus(id)];
+  const labels = [gameStore.cases[id] ? field.status(id) : lessonStatus(id)];
+  if (gameStore.cases[id]) ids.push(id);
   if (ids.some((key) => recalled[key])) labels.push("später abgerufen");
   const status = labels.filter(Boolean).join(" · ");
   return status ? " · " + status : "";
@@ -58,7 +59,11 @@ gameStore.restore = () => {
     talent = journey.talent;
     memo = journey.memo;
     for (const i of journey.done) {
-      if ((Number.isInteger(i) && places[i]) || i === "ch01-l02" || i === "ch01-l05") done.add(i);
+      if (
+        (Number.isInteger(i) && places[i]) ||
+        (typeof i === "string" && unitById.has(i) && available(unitById.get(i)))
+      )
+        done.add(i);
     }
     for (const i of journey.checks) checks.add(i);
     answer = journey.answer;

@@ -79,7 +79,16 @@ const gameStore = (() => {
       state = save.state;
       committed = JSON.stringify(state);
       store.practiced = save.practiced;
-      for (const file of ["game", "lessons", "resume"]) {
+      const [atlas, ...chapters] = await Promise.all(
+        ["atlas", "act1/ch01", "act1/ch04", "act1/ch05", "act1/ch06"].map(async (path) => {
+          const data = await fetch("/asteria/" + path + ".json");
+          if (!data.ok) throw new Error();
+          return data.json();
+        }),
+      );
+      store.atlas = atlas;
+      store.cases = Object.fromEntries(chapters.flat().map((c) => [c.id, c]));
+      for (const file of ["game", "lessons", "resume", "oracle", "cases"]) {
         await new Promise((resolve, reject) => {
           const script = document.createElement("script");
           script.src = "/asteria/" + file + ".js";
@@ -89,6 +98,10 @@ const gameStore = (() => {
         });
       }
       store.restore();
+      const id = location.hash.slice(1);
+      if (id === "orakel") window.openView("oracle");
+      else if (atlas.units.some((u) => u.id === id && u.status === "verfügbar")) window.travel(id);
+      if (id) history.replaceState(null, "", location.pathname);
       status.replaceChildren();
       for (const event of ["click", "change", "input", "pointerup", "keydown"]) {
         window.addEventListener(event, () => store.capture());

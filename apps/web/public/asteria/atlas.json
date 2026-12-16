@@ -1,0 +1,1459 @@
+{
+  "acts": [
+    "Den Fall verstehen",
+    "Erklärungen gegeneinander prüfen",
+    "Die Bewegung genauer ansehen",
+    "Das Urteil vertreten"
+  ],
+  "regions": [
+    {
+      "id": "ch01",
+      "act": 1,
+      "title": "Wie Training wirkt",
+      "name": "Hafenviertel",
+      "motif": "Pompejanisch rote Markisen, zwei parallele Kaiwege, Wachstafeln und ein Leuchtturm",
+      "x": 320,
+      "y": 550,
+      "ports": [
+        {
+          "id": "ch01-N",
+          "x": 320,
+          "y": 420,
+          "direction": "N",
+          "kind": "Pass",
+          "target": null
+        },
+        {
+          "id": "ch01-E",
+          "x": 495,
+          "y": 550,
+          "direction": "E",
+          "kind": "Straße",
+          "target": null
+        },
+        {
+          "id": "ch01-S",
+          "x": 320,
+          "y": 680,
+          "direction": "S",
+          "kind": "Fluss",
+          "target": null
+        },
+        {
+          "id": "ch01-W",
+          "x": 145,
+          "y": 550,
+          "direction": "W",
+          "kind": "Fähre",
+          "target": null
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "act": 1,
+      "title": "Physiologie und Energie",
+      "name": "Aquädukt der Quellen",
+      "motif": "Terrakottarohre, übereinanderliegende Wasserläufe, türkisfarbene Becken",
+      "x": 440,
+      "y": 250,
+      "ports": [
+        {
+          "id": "ch04-N",
+          "x": 440,
+          "y": 120,
+          "direction": "N",
+          "kind": "Pass",
+          "target": null
+        },
+        {
+          "id": "ch04-E",
+          "x": 615,
+          "y": 250,
+          "direction": "E",
+          "kind": "Straße",
+          "target": null
+        },
+        {
+          "id": "ch04-S",
+          "x": 440,
+          "y": 380,
+          "direction": "S",
+          "kind": "Fluss",
+          "target": null
+        },
+        {
+          "id": "ch04-W",
+          "x": 265,
+          "y": 250,
+          "direction": "W",
+          "kind": "Straße",
+          "target": null
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "act": 1,
+      "title": "Kraft und Hypertrophie",
+      "name": "Palästren am Südhang",
+      "motif": "Bronzescheiben, roter Sand, Schattenlinien auf weißem Stein",
+      "x": 820,
+      "y": 260,
+      "ports": [
+        {
+          "id": "ch05-N",
+          "x": 820,
+          "y": 130,
+          "direction": "N",
+          "kind": "Pass",
+          "target": null
+        },
+        {
+          "id": "ch05-E",
+          "x": 995,
+          "y": 260,
+          "direction": "E",
+          "kind": "Straße",
+          "target": null
+        },
+        {
+          "id": "ch05-S",
+          "x": 820,
+          "y": 390,
+          "direction": "S",
+          "kind": "Fluss",
+          "target": null
+        },
+        {
+          "id": "ch05-W",
+          "x": 645,
+          "y": 260,
+          "direction": "W",
+          "kind": "Straße",
+          "target": null
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "act": 1,
+      "title": "Ausdauer und Laufen",
+      "name": "Stadion und Küstenweg",
+      "motif": "Ockerfarbene Bahnen, Pinien, Messsteine, blaues Meer",
+      "x": 890,
+      "y": 590,
+      "ports": [
+        {
+          "id": "ch06-N",
+          "x": 890,
+          "y": 460,
+          "direction": "N",
+          "kind": "Pass",
+          "target": null
+        },
+        {
+          "id": "ch06-E",
+          "x": 1065,
+          "y": 590,
+          "direction": "E",
+          "kind": "Straße",
+          "target": null
+        },
+        {
+          "id": "ch06-S",
+          "x": 890,
+          "y": 720,
+          "direction": "S",
+          "kind": "Fluss",
+          "target": null
+        },
+        {
+          "id": "ch06-W",
+          "x": 715,
+          "y": 590,
+          "direction": "W",
+          "kind": "Fähre",
+          "target": null
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "act": 2,
+      "title": "Trainingsplanung und Hybridtraining",
+      "name": "Isthmus der beiden Häfen",
+      "motif": "Zwei farblich getrennte Straßen, eine schmale Landbrücke und Fähren",
+      "x": 1430,
+      "y": 510,
+      "ports": [
+        {
+          "id": "ch07-N",
+          "x": 1430,
+          "y": 380,
+          "direction": "N",
+          "kind": "Pass",
+          "target": null
+        },
+        {
+          "id": "ch07-E",
+          "x": 1605,
+          "y": 510,
+          "direction": "E",
+          "kind": "Straße",
+          "target": null
+        },
+        {
+          "id": "ch07-S",
+          "x": 1430,
+          "y": 640,
+          "direction": "S",
+          "kind": "Fluss",
+          "target": null
+        },
+        {
+          "id": "ch07-W",
+          "x": 1255,
+          "y": 510,
+          "direction": "W",
+          "kind": "Fähre",
+          "target": null
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "act": 2,
+      "title": "Ernährung, Energie und Makronährstoffe",
+      "name": "Agora der Vorräte",
+      "motif": "Gestreifte Sonnensegel, Amphoren, Olivenzweige, beschriftete Marktstände",
+      "x": 1680,
+      "y": 210,
+      "ports": [
+        {
+          "id": "ch08-N",
+          "x": 1680,
+          "y": 80,
+          "direction": "N",
+          "kind": "Pass",
+          "target": null
+        },
+        {
+          "id": "ch08-E",
+          "x": 1855,
+          "y": 210,
+          "direction": "E",
+          "kind": "Straße",
+          "target": null
+        },
+        {
+          "id": "ch08-S",
+          "x": 1680,
+          "y": 340,
+          "direction": "S",
+          "kind": "Fluss",
+          "target": null
+        },
+        {
+          "id": "ch08-W",
+          "x": 1505,
+          "y": 210,
+          "direction": "W",
+          "kind": "Straße",
+          "target": null
+        }
+      ]
+    },
+    {
+      "id": "ch09",
+      "act": 2,
+      "title": "Ernährung in der Praxis und Erholung",
+      "name": "Thermen am Markt",
+      "motif": "Grünes Glas, Wasserbecken, Schrifttafeln und Dampf",
+      "x": 2070,
+      "y": 440,
+      "ports": [
+        {
+          "id": "ch09-N",
+          "x": 2070,
+          "y": 310,
+          "direction": "N",
+          "kind": "Pass",
+          "target": null
+        },
+        {
+          "id": "ch09-E",
+          "x": 2245,
+          "y": 440,
+          "direction": "E",
+          "kind": "Straße",
+          "target": null
+        },
+        {
+          "id": "ch09-S",
+          "x": 2070,
+          "y": 570,
+          "direction": "S",
+          "kind": "Fluss",
+          "target": null
+        },
+        {
+          "id": "ch09-W",
+          "x": 1895,
+          "y": 440,
+          "direction": "W",
+          "kind": "Straße",
+          "target": null
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "act": 3,
+      "title": "Funktionelle Anatomie",
+      "name": "Säulenviertel der Bildhauer",
+      "motif": "Heller Marmor, transparente Zeichenschichten, drehbare Sockel",
+      "x": 1890,
+      "y": 930,
+      "ports": [
+        {
+          "id": "ch02-N",
+          "x": 1890,
+          "y": 800,
+          "direction": "N",
+          "kind": "Pass",
+          "target": null
+        },
+        {
+          "id": "ch02-E",
+          "x": 2065,
+          "y": 930,
+          "direction": "E",
+          "kind": "Straße",
+          "target": null
+        },
+        {
+          "id": "ch02-S",
+          "x": 1890,
+          "y": 1060,
+          "direction": "S",
+          "kind": "Fluss",
+          "target": null
+        },
+        {
+          "id": "ch02-W",
+          "x": 1715,
+          "y": 930,
+          "direction": "W",
+          "kind": "Straße",
+          "target": null
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "act": 3,
+      "title": "Biomechanik und Technik",
+      "name": "Werften der Mechaniker",
+      "motif": "Bronzekräne, gespannte Seile, Kreidebögen auf dunklem Holz",
+      "x": 1570,
+      "y": 1220,
+      "ports": [
+        {
+          "id": "ch03-N",
+          "x": 1570,
+          "y": 1090,
+          "direction": "N",
+          "kind": "Pass",
+          "target": null
+        },
+        {
+          "id": "ch03-E",
+          "x": 1745,
+          "y": 1220,
+          "direction": "E",
+          "kind": "Straße",
+          "target": null
+        },
+        {
+          "id": "ch03-S",
+          "x": 1570,
+          "y": 1350,
+          "direction": "S",
+          "kind": "Fluss",
+          "target": null
+        },
+        {
+          "id": "ch03-W",
+          "x": 1395,
+          "y": 1220,
+          "direction": "W",
+          "kind": "Fähre",
+          "target": null
+        }
+      ]
+    },
+    {
+      "id": "ch10",
+      "act": 4,
+      "title": "Wissenschaft und Messkompetenz",
+      "name": "Bibliothek der Winde",
+      "motif": "Leseterrassen, Papyrusrollen, blaue Glasfenster, Windrose",
+      "x": 1110,
+      "y": 1030,
+      "ports": [
+        {
+          "id": "ch10-N",
+          "x": 1110,
+          "y": 900,
+          "direction": "N",
+          "kind": "Pass",
+          "target": null
+        },
+        {
+          "id": "ch10-E",
+          "x": 1285,
+          "y": 1030,
+          "direction": "E",
+          "kind": "Straße",
+          "target": null
+        },
+        {
+          "id": "ch10-S",
+          "x": 1110,
+          "y": 1160,
+          "direction": "S",
+          "kind": "Fluss",
+          "target": null
+        },
+        {
+          "id": "ch10-W",
+          "x": 935,
+          "y": 1030,
+          "direction": "W",
+          "kind": "Straße",
+          "target": null
+        }
+      ]
+    },
+    {
+      "id": "ch11",
+      "act": 4,
+      "title": "Coaching, Lernen und Sicherheit",
+      "name": "Schule am Theater",
+      "motif": "Halbrunde Sitzreihen, Masken, Kreideflächen, offene Seitentore",
+      "x": 700,
+      "y": 1210,
+      "ports": [
+        {
+          "id": "ch11-N",
+          "x": 700,
+          "y": 1080,
+          "direction": "N",
+          "kind": "Pass",
+          "target": null
+        },
+        {
+          "id": "ch11-E",
+          "x": 875,
+          "y": 1210,
+          "direction": "E",
+          "kind": "Straße",
+          "target": null
+        },
+        {
+          "id": "ch11-S",
+          "x": 700,
+          "y": 1340,
+          "direction": "S",
+          "kind": "Fluss",
+          "target": null
+        },
+        {
+          "id": "ch11-W",
+          "x": 525,
+          "y": 1210,
+          "direction": "W",
+          "kind": "Straße",
+          "target": null
+        }
+      ]
+    },
+    {
+      "id": "ch12",
+      "act": 4,
+      "title": "Fallwerkstatt und Abschluss",
+      "name": "Forum am Kap",
+      "motif": "Drei Portiken, dunkle Druckerschwärze, Blick zurück zum Leuchtturm",
+      "x": 320,
+      "y": 1040,
+      "ports": [
+        {
+          "id": "ch12-N",
+          "x": 320,
+          "y": 910,
+          "direction": "N",
+          "kind": "Pass",
+          "target": null
+        },
+        {
+          "id": "ch12-E",
+          "x": 495,
+          "y": 1040,
+          "direction": "E",
+          "kind": "Straße",
+          "target": null
+        },
+        {
+          "id": "ch12-S",
+          "x": 320,
+          "y": 1170,
+          "direction": "S",
+          "kind": "Fluss",
+          "target": null
+        },
+        {
+          "id": "ch12-W",
+          "x": 145,
+          "y": 1040,
+          "direction": "W",
+          "kind": "Fähre",
+          "target": null
+        }
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "ch01-l01",
+      "place": "Laufbahn am Kai",
+      "title": "Gleiche Aufgabe, andere Reaktion",
+      "path": "Weg",
+      "cross": "ch06-l02",
+      "status": "verfügbar",
+      "x": 212,
+      "y": 475
+    },
+    {
+      "id": "ch01-l02",
+      "place": "Forum",
+      "title": "Anpassung braucht eine Zielgröße",
+      "path": "Weg",
+      "cross": "ch05-l01",
+      "status": "verfügbar",
+      "x": 328,
+      "y": 535
+    },
+    {
+      "id": "ch01-l05",
+      "place": "Hafenarchiv",
+      "title": "Progression ohne Tagesrekord",
+      "path": "Weg",
+      "cross": "ch05-l05",
+      "status": "verfügbar",
+      "x": 440,
+      "y": 473
+    },
+    {
+      "id": "ch01-l03",
+      "place": "Palästra",
+      "title": "Tagesleistung ist keine Trendlinie",
+      "path": "Weg",
+      "cross": "ch07-l03",
+      "status": "verfügbar",
+      "x": 441,
+      "y": 598
+    },
+    {
+      "id": "ch01-l06",
+      "place": "Badehaus",
+      "title": "Muskelkater ist kein Wachstumszertifikat",
+      "path": "Weg",
+      "cross": "ch05-l01",
+      "status": "verfügbar",
+      "x": 350,
+      "y": 450
+    },
+    {
+      "id": "ch01-l04",
+      "place": "Gerichtshof",
+      "title": "Beobachtung, Hypothese, Behauptung",
+      "path": "Weg",
+      "cross": "ch10-l04",
+      "status": "verfügbar",
+      "x": 330,
+      "y": 628
+    },
+    {
+      "id": "ch01-l07",
+      "place": "Waage am Zoll",
+      "title": "Vergleichbarkeit und Verlauf",
+      "path": "Weg",
+      "cross": "ch10-l03",
+      "status": "verfügbar",
+      "x": 245,
+      "y": 576
+    },
+    {
+      "id": "ch01-l08",
+      "place": "Leuchtturm",
+      "title": "Kapiteltransfer",
+      "path": "Transfer",
+      "cross": "ch07-l01",
+      "status": "verfügbar",
+      "x": 178,
+      "y": 613
+    },
+    {
+      "id": "ch01-x01",
+      "place": "Druckerei",
+      "title": "Hermes hat nur eine Zeile Platz",
+      "path": "Extra ch01-l05",
+      "cross": "ch11-l02",
+      "status": "verfügbar",
+      "x": 390,
+      "y": 565
+    },
+    {
+      "id": "ch04-l01",
+      "place": "Signalposten",
+      "title": "Vom Signal zur Bewegung",
+      "path": "Weg",
+      "cross": "ch02-l03",
+      "status": "verfügbar",
+      "x": 327,
+      "y": 228
+    },
+    {
+      "id": "ch04-l02",
+      "place": "Münzhof",
+      "title": "Wofür ATP steht",
+      "path": "Weg",
+      "cross": "ch08-l03",
+      "status": "verfügbar",
+      "x": 402,
+      "y": 210
+    },
+    {
+      "id": "ch04-l03",
+      "place": "Drei Bögen",
+      "title": "Gleichzeitig statt nacheinander",
+      "path": "Weg",
+      "cross": "ch06-l03",
+      "status": "verfügbar",
+      "x": 477,
+      "y": 228
+    },
+    {
+      "id": "ch04-l04",
+      "place": "Pumpenhaus",
+      "title": "Der Weg des Sauerstoffs",
+      "path": "Weg",
+      "cross": "ch06-l02",
+      "status": "verfügbar",
+      "x": 552,
+      "y": 210
+    },
+    {
+      "id": "ch04-l05",
+      "place": "Aussichtsterrasse",
+      "title": "Ein Atemzug, zwei Zeitskalen",
+      "path": "Weg",
+      "cross": "ch01-l02",
+      "status": "verfügbar",
+      "x": 552,
+      "y": 290
+    },
+    {
+      "id": "ch04-l06",
+      "place": "Überlauf",
+      "title": "Satz und Schlussrunde",
+      "path": "Transfer",
+      "cross": "ch05-l02",
+      "status": "verfügbar",
+      "x": 477,
+      "y": 272
+    },
+    {
+      "id": "ch04-x01",
+      "place": "Mosaikbrunnen",
+      "title": "Das falsche Schaubild",
+      "path": "Extra ch04-l03",
+      "cross": "ch08-l01",
+      "status": "verfügbar",
+      "x": 402,
+      "y": 290
+    },
+    {
+      "id": "ch05-l01",
+      "place": "Wettkampfportal",
+      "title": "Stärker oder größer",
+      "path": "Weg",
+      "cross": "ch01-l02",
+      "status": "verfügbar",
+      "x": 707,
+      "y": 238
+    },
+    {
+      "id": "ch05-l02",
+      "place": "Gewichthalle",
+      "title": "Schwer im Verhältnis wozu",
+      "path": "Weg",
+      "cross": "ch04-l01",
+      "status": "verfügbar",
+      "x": 782,
+      "y": 220
+    },
+    {
+      "id": "ch05-l03",
+      "place": "Spiegelhof",
+      "title": "Wie viel wäre noch gegangen",
+      "path": "Weg",
+      "cross": "ch06-l02",
+      "status": "verfügbar",
+      "x": 857,
+      "y": 238
+    },
+    {
+      "id": "ch05-l04",
+      "place": "Satzarchiv",
+      "title": "Was als Volumen zählt",
+      "path": "Weg",
+      "cross": "ch10-l03",
+      "status": "verfügbar",
+      "x": 932,
+      "y": 220
+    },
+    {
+      "id": "ch05-l05",
+      "place": "Stufenbau",
+      "title": "Zwei Arten der Progression",
+      "path": "Weg",
+      "cross": "ch01-l05",
+      "status": "verfügbar",
+      "x": 932,
+      "y": 300
+    },
+    {
+      "id": "ch05-l06",
+      "place": "Gerätehof",
+      "title": "Welche Bewegung wird geprüft",
+      "path": "Weg",
+      "cross": "ch03-l02",
+      "status": "verfügbar",
+      "x": 857,
+      "y": 282
+    },
+    {
+      "id": "ch05-l07",
+      "place": "Schiedsrichterloge",
+      "title": "Zwei Gutachten für denselben Vergleich",
+      "path": "Transfer",
+      "cross": "ch07-l01",
+      "status": "verfügbar",
+      "x": 782,
+      "y": 300
+    },
+    {
+      "id": "ch05-x01",
+      "place": "Bildhauerbank",
+      "title": "Das fehlende Gelenk",
+      "path": "Extra ch05-l06",
+      "cross": "ch02-l01",
+      "status": "verfügbar",
+      "x": 707,
+      "y": 282
+    },
+    {
+      "id": "ch06-l01",
+      "place": "Starttor",
+      "title": "Eine Strecke, mehrere Fragen",
+      "path": "Weg",
+      "cross": "ch01-l01",
+      "status": "verfügbar",
+      "x": 777,
+      "y": 568
+    },
+    {
+      "id": "ch06-l02",
+      "place": "Sprechtribüne",
+      "title": "Puls, Tempo und Erleben",
+      "path": "Weg",
+      "cross": "ch04-l04",
+      "status": "verfügbar",
+      "x": 852,
+      "y": 550
+    },
+    {
+      "id": "ch06-l03",
+      "place": "Grenzsteine",
+      "title": "Wo beginnt eine Zone",
+      "path": "Weg",
+      "cross": "ch10-l03",
+      "status": "verfügbar",
+      "x": 927,
+      "y": 568
+    },
+    {
+      "id": "ch06-l04",
+      "place": "Wendepunkt",
+      "title": "Was der Durchschnitt verdeckt",
+      "path": "Weg",
+      "cross": "ch04-l03",
+      "status": "verfügbar",
+      "x": 1002,
+      "y": 550
+    },
+    {
+      "id": "ch06-l05",
+      "place": "Windhalle",
+      "title": "Schneller und ökonomischer",
+      "path": "Weg",
+      "cross": "ch10-l01",
+      "status": "verfügbar",
+      "x": 1002,
+      "y": 630
+    },
+    {
+      "id": "ch06-l06",
+      "place": "Zielkurve",
+      "title": "Zwei Laufprotokolle im Kommentar",
+      "path": "Transfer",
+      "cross": "ch07-l02",
+      "status": "verfügbar",
+      "x": 927,
+      "y": 612
+    },
+    {
+      "id": "ch06-x01",
+      "place": "Uhrmacher",
+      "title": "Die verschwundenen Etiketten",
+      "path": "Extra ch06-l03",
+      "cross": "ch05-l03",
+      "status": "verfügbar",
+      "x": 852,
+      "y": 630
+    },
+    {
+      "id": "ch07-l01",
+      "place": "Zolltor",
+      "title": "Zwei Ziele, begrenzte Zeit",
+      "path": "Weg",
+      "cross": "ch05-l07",
+      "status": "geplant",
+      "x": 1317,
+      "y": 488
+    },
+    {
+      "id": "ch07-l02",
+      "place": "Brückenmitte",
+      "title": "Wo sich die Wege kreuzen",
+      "path": "Weg",
+      "cross": "ch06-l06",
+      "status": "geplant",
+      "x": 1392,
+      "y": 470
+    },
+    {
+      "id": "ch07-l03",
+      "place": "Fährhaus",
+      "title": "Gestern gelaufen, heute weniger geschafft",
+      "path": "Weg",
+      "cross": "ch01-l03",
+      "status": "geplant",
+      "x": 1467,
+      "y": 488
+    },
+    {
+      "id": "ch07-l04",
+      "place": "Ratssaal",
+      "title": "Zwei Studien, zwei Urteile",
+      "path": "Weg",
+      "cross": "ch10-l02",
+      "status": "geplant",
+      "x": 1542,
+      "y": 470
+    },
+    {
+      "id": "ch07-l05",
+      "place": "Doppelkai",
+      "title": "Die umgedrehte Priorität",
+      "path": "Transfer",
+      "cross": "ch12-l01",
+      "status": "geplant",
+      "x": 1542,
+      "y": 550
+    },
+    {
+      "id": "ch07-x01",
+      "place": "Schreibstube",
+      "title": "Die Gegenrede",
+      "path": "Extra ch07-l03",
+      "cross": "ch09-l04",
+      "status": "geplant",
+      "x": 1467,
+      "y": 532
+    },
+    {
+      "id": "ch08-l01",
+      "place": "Markttor",
+      "title": "Welcher Bedarf ist gemeint",
+      "path": "Weg",
+      "cross": "ch04-l02",
+      "status": "geplant",
+      "x": 1567,
+      "y": 188
+    },
+    {
+      "id": "ch08-l02",
+      "place": "Waaghaus",
+      "title": "Bilanz und Verfügbarkeit",
+      "path": "Weg",
+      "cross": "ch10-l01",
+      "status": "geplant",
+      "x": 1642,
+      "y": 170
+    },
+    {
+      "id": "ch08-l03",
+      "place": "Getreidehalle",
+      "title": "Kohlenhydrate und Belastung",
+      "path": "Weg",
+      "cross": "ch04-l03",
+      "status": "geplant",
+      "x": 1717,
+      "y": 188
+    },
+    {
+      "id": "ch08-l04",
+      "place": "Hof der Hülsenfrüchte",
+      "title": "Protein im Kontext",
+      "path": "Weg",
+      "cross": "ch05-l01",
+      "status": "geplant",
+      "x": 1792,
+      "y": 170
+    },
+    {
+      "id": "ch08-l05",
+      "place": "Ölpresse",
+      "title": "Fett und das Ganze",
+      "path": "Weg",
+      "cross": "ch09-l02",
+      "status": "geplant",
+      "x": 1792,
+      "y": 250
+    },
+    {
+      "id": "ch08-l06",
+      "place": "Markttafel",
+      "title": "Zwei Tage auf einem Blatt",
+      "path": "Transfer",
+      "cross": "ch09-l01",
+      "status": "geplant",
+      "x": 1717,
+      "y": 232
+    },
+    {
+      "id": "ch08-x01",
+      "place": "Rätselstand",
+      "title": "Marktquiz",
+      "path": "Extra ch08-l01",
+      "cross": "ch04-l02",
+      "status": "geplant",
+      "x": 1642,
+      "y": 250
+    },
+    {
+      "id": "ch09-l01",
+      "place": "Trinkbrunnen",
+      "title": "Was wurde getrunken",
+      "path": "Weg",
+      "cross": "ch06-l01",
+      "status": "geplant",
+      "x": 1957,
+      "y": 418
+    },
+    {
+      "id": "ch09-l02",
+      "place": "Speisesaal",
+      "title": "Vorher, unterwegs, danach",
+      "path": "Weg",
+      "cross": "ch08-l03",
+      "status": "geplant",
+      "x": 2032,
+      "y": 400
+    },
+    {
+      "id": "ch09-l03",
+      "place": "Wandelgang",
+      "title": "Verträglichkeit als eigene Frage",
+      "path": "Weg",
+      "cross": "ch01-l04",
+      "status": "geplant",
+      "x": 2107,
+      "y": 418
+    },
+    {
+      "id": "ch09-l04",
+      "place": "Ruhehof",
+      "title": "Was heißt erholt",
+      "path": "Weg",
+      "cross": "ch07-l03",
+      "status": "geplant",
+      "x": 2182,
+      "y": 400
+    },
+    {
+      "id": "ch09-l05",
+      "place": "Händlerloge",
+      "title": "Versprechen auf dem Etikett",
+      "path": "Weg",
+      "cross": "ch11-l05",
+      "status": "geplant",
+      "x": 2182,
+      "y": 480
+    },
+    {
+      "id": "ch09-l06",
+      "place": "Anschlagsäule",
+      "title": "Darf diese Anzeige so erscheinen",
+      "path": "Transfer",
+      "cross": "ch10-l01",
+      "status": "geplant",
+      "x": 2107,
+      "y": 462
+    },
+    {
+      "id": "ch09-x01",
+      "place": "Mosaikbad",
+      "title": "Die Geschichte rückwärts",
+      "path": "Extra ch09-l04",
+      "cross": "ch01-l07",
+      "status": "geplant",
+      "x": 2032,
+      "y": 480
+    },
+    {
+      "id": "ch02-l01",
+      "place": "Kompassplatz",
+      "title": "Von wo schauen wir",
+      "path": "Weg",
+      "cross": "ch05-l06",
+      "status": "geplant",
+      "x": 1777,
+      "y": 846
+    },
+    {
+      "id": "ch02-l02",
+      "place": "Steinlager",
+      "title": "Knochen und Gelenke",
+      "path": "Weg",
+      "cross": "ch03-l01",
+      "status": "geplant",
+      "x": 1852,
+      "y": 828
+    },
+    {
+      "id": "ch02-l03",
+      "place": "Seilerei",
+      "title": "Muskel, Sehne und Ansatz",
+      "path": "Weg",
+      "cross": "ch04-l01",
+      "status": "geplant",
+      "x": 1927,
+      "y": 846
+    },
+    {
+      "id": "ch02-l04",
+      "place": "Obere Galerie",
+      "title": "Drücken und Ziehen",
+      "path": "Weg",
+      "cross": "ch05-l06",
+      "status": "geplant",
+      "x": 2002,
+      "y": 828
+    },
+    {
+      "id": "ch02-l07",
+      "place": "Schulterhof",
+      "title": "Der obere Rücken im Detail",
+      "path": "Weg",
+      "cross": "ch03-l01",
+      "status": "geplant",
+      "x": 2002,
+      "y": 908
+    },
+    {
+      "id": "ch02-l08",
+      "place": "Säulengang",
+      "title": "Schulterblatt oder Oberarm",
+      "path": "Weg",
+      "cross": "ch05-l06",
+      "status": "geplant",
+      "x": 1927,
+      "y": 890
+    },
+    {
+      "id": "ch02-l09",
+      "place": "Zughalle",
+      "title": "Ein Zug in drei Phasen",
+      "path": "Weg",
+      "cross": "ch03-l03",
+      "status": "geplant",
+      "x": 1852,
+      "y": 908
+    },
+    {
+      "id": "ch02-l10",
+      "place": "Lastenhof",
+      "title": "Welche Rolle ändert sich unter Last",
+      "path": "Weg",
+      "cross": "ch03-l04",
+      "status": "geplant",
+      "x": 1777,
+      "y": 890
+    },
+    {
+      "id": "ch02-l11",
+      "place": "Atelier",
+      "title": "Kann ich genau diesen Muskel treffen",
+      "path": "Weg",
+      "cross": "ch10-l03",
+      "status": "geplant",
+      "x": 1777,
+      "y": 970
+    },
+    {
+      "id": "ch02-l05",
+      "place": "Untere Galerie",
+      "title": "Schritt und Kniebeuge",
+      "path": "Weg",
+      "cross": "ch06-l05",
+      "status": "geplant",
+      "x": 1852,
+      "y": 952
+    },
+    {
+      "id": "ch02-l12",
+      "place": "Torsohof",
+      "title": "Rumpf und Becken unter Last",
+      "path": "Weg",
+      "cross": "ch03-l04",
+      "status": "geplant",
+      "x": 1927,
+      "y": 970
+    },
+    {
+      "id": "ch02-l13",
+      "place": "Läuferfries",
+      "title": "Vom Oberschenkel zum Fuß",
+      "path": "Weg",
+      "cross": "ch06-l05",
+      "status": "geplant",
+      "x": 2002,
+      "y": 952
+    },
+    {
+      "id": "ch02-l06",
+      "place": "Drehbühne",
+      "title": "Die kommentierte Bewegung",
+      "path": "Transfer",
+      "cross": "ch03-l02",
+      "status": "geplant",
+      "x": 2002,
+      "y": 1032
+    },
+    {
+      "id": "ch02-x01",
+      "place": "Kopistenbank",
+      "title": "Was die Statue verschweigt",
+      "path": "Extra ch02-l04",
+      "cross": "ch10-l03",
+      "status": "geplant",
+      "x": 1927,
+      "y": 1014
+    },
+    {
+      "id": "ch03-l01",
+      "place": "Lastenkai",
+      "title": "Wohin wirkt die Kraft",
+      "path": "Weg",
+      "cross": "ch02-l02",
+      "status": "geplant",
+      "x": 1457,
+      "y": 1198
+    },
+    {
+      "id": "ch03-l02",
+      "place": "Kranausleger",
+      "title": "Der kürzeste Abstand",
+      "path": "Weg",
+      "cross": "ch05-l06",
+      "status": "geplant",
+      "x": 1532,
+      "y": 1180
+    },
+    {
+      "id": "ch03-l03",
+      "place": "Drehkran",
+      "title": "Was sich um die Achse ändert",
+      "path": "Weg",
+      "cross": "ch02-l06",
+      "status": "geplant",
+      "x": 1607,
+      "y": 1198
+    },
+    {
+      "id": "ch03-l04",
+      "place": "Maßwerkstatt",
+      "title": "Ein Gerät, zwei Personen",
+      "path": "Weg",
+      "cross": "ch02-l10",
+      "status": "geplant",
+      "x": 1682,
+      "y": 1180
+    },
+    {
+      "id": "ch03-l05",
+      "place": "Prüfstand",
+      "title": "Was heißt gute Technik",
+      "path": "Weg",
+      "cross": "ch11-l03",
+      "status": "geplant",
+      "x": 1682,
+      "y": 1260
+    },
+    {
+      "id": "ch03-l06",
+      "place": "Stapellauf",
+      "title": "Revision im Gerätehof",
+      "path": "Transfer",
+      "cross": "ch05-l07",
+      "status": "geplant",
+      "x": 1607,
+      "y": 1242
+    },
+    {
+      "id": "ch03-x01",
+      "place": "Schattenwand",
+      "title": "Der verschwundene Hebel",
+      "path": "Extra ch03-l02",
+      "cross": "ch11-l02",
+      "status": "geplant",
+      "x": 1532,
+      "y": 1260
+    },
+    {
+      "id": "ch10-l01",
+      "place": "Katalog",
+      "title": "Die Frage vor der Suche",
+      "path": "Weg",
+      "cross": "ch09-l06",
+      "status": "geplant",
+      "x": 997,
+      "y": 1008
+    },
+    {
+      "id": "ch10-l02",
+      "place": "Lesesaal",
+      "title": "Was für ein Text ist das",
+      "path": "Weg",
+      "cross": "ch07-l04",
+      "status": "geplant",
+      "x": 1072,
+      "y": 990
+    },
+    {
+      "id": "ch10-l03",
+      "place": "Messkammer",
+      "title": "Misst das Verfahren die richtige Größe",
+      "path": "Weg",
+      "cross": "ch02-l11",
+      "status": "geplant",
+      "x": 1147,
+      "y": 1008
+    },
+    {
+      "id": "ch10-l04",
+      "place": "Gegenarchiv",
+      "title": "Der fehlende Vergleich",
+      "path": "Weg",
+      "cross": "ch01-l07",
+      "status": "geplant",
+      "x": 1222,
+      "y": 990
+    },
+    {
+      "id": "ch10-l05",
+      "place": "Fensternische",
+      "title": "Wie groß ist der Unterschied",
+      "path": "Weg",
+      "cross": "ch07-l05",
+      "status": "geplant",
+      "x": 1222,
+      "y": 1070
+    },
+    {
+      "id": "ch10-l06",
+      "place": "Redaktionstisch",
+      "title": "Die belegte Randnotiz",
+      "path": "Transfer",
+      "cross": "ch11-l01",
+      "status": "geplant",
+      "x": 1147,
+      "y": 1052
+    },
+    {
+      "id": "ch10-x01",
+      "place": "Rollenlager",
+      "title": "Die Quelle hinter der Quelle",
+      "path": "Extra ch10-l02",
+      "cross": "ch01-l02",
+      "status": "geplant",
+      "x": 1072,
+      "y": 1070
+    },
+    {
+      "id": "ch11-l01",
+      "place": "Vorhalle",
+      "title": "Zuhören vor dem Erklären",
+      "path": "Weg",
+      "cross": "ch12-l03",
+      "status": "geplant",
+      "x": 587,
+      "y": 1188
+    },
+    {
+      "id": "ch11-l02",
+      "place": "Probebühne",
+      "title": "Ein Hinweis genügt fürs Erste",
+      "path": "Weg",
+      "cross": "ch02-l08",
+      "status": "geplant",
+      "x": 662,
+      "y": 1170
+    },
+    {
+      "id": "ch11-l03",
+      "place": "Rang",
+      "title": "Was hast du gesehen",
+      "path": "Weg",
+      "cross": "ch02-l09",
+      "status": "geplant",
+      "x": 737,
+      "y": 1188
+    },
+    {
+      "id": "ch11-l04",
+      "place": "Kulissenlager",
+      "title": "Varianten erklären",
+      "path": "Weg",
+      "cross": "ch03-l04",
+      "status": "geplant",
+      "x": 812,
+      "y": 1170
+    },
+    {
+      "id": "ch11-l05",
+      "place": "Seitentor",
+      "title": "Wann endet meine Rolle",
+      "path": "Weg",
+      "cross": "ch09-l05",
+      "status": "geplant",
+      "x": 812,
+      "y": 1250
+    },
+    {
+      "id": "ch11-l06",
+      "place": "Freilichtbühne",
+      "title": "Das Gespräch mit Rückfrage",
+      "path": "Transfer",
+      "cross": "ch12-l04",
+      "status": "geplant",
+      "x": 737,
+      "y": 1232
+    },
+    {
+      "id": "ch11-x01",
+      "place": "Maskenkammer",
+      "title": "Das Missverständnis",
+      "path": "Extra ch11-l03",
+      "cross": "ch02-l11",
+      "status": "geplant",
+      "x": 662,
+      "y": 1250
+    },
+    {
+      "id": "ch12-l01",
+      "place": "Westportikus",
+      "title": "Kraft im Vordergrund",
+      "path": "Weg",
+      "cross": "ch07-l05",
+      "status": "geplant",
+      "x": 207,
+      "y": 1018
+    },
+    {
+      "id": "ch12-l02",
+      "place": "Ostportikus",
+      "title": "Laufen im Vordergrund",
+      "path": "Weg",
+      "cross": "ch06-l06",
+      "status": "geplant",
+      "x": 282,
+      "y": 1000
+    },
+    {
+      "id": "ch12-l03",
+      "place": "Nordportikus",
+      "title": "Ein Einstieg ohne klares Ziel",
+      "path": "Weg",
+      "cross": "ch09-l06",
+      "status": "geplant",
+      "x": 357,
+      "y": 1018
+    },
+    {
+      "id": "ch12-l04",
+      "place": "Schreibpult",
+      "title": "Das schriftliche Urteil",
+      "path": "Weg",
+      "cross": "ch10-l06",
+      "status": "geplant",
+      "x": 432,
+      "y": 1000
+    },
+    {
+      "id": "ch12-l05",
+      "place": "Rednerstein",
+      "title": "Die mündliche Erklärung",
+      "path": "Weg",
+      "cross": "ch11-l06",
+      "status": "geplant",
+      "x": 432,
+      "y": 1080
+    },
+    {
+      "id": "ch12-l06",
+      "place": "Zeitungshaus",
+      "title": "Die letzte Ausgabe",
+      "path": "Transfer",
+      "cross": "ch01-l08",
+      "status": "geplant",
+      "x": 357,
+      "y": 1062
+    },
+    {
+      "id": "ch12-x01",
+      "place": "Gästeloge",
+      "title": "Blick zur Trainerlizenz",
+      "path": "Extra ch12-l05",
+      "cross": "ch11-l05",
+      "status": "geplant",
+      "x": 282,
+      "y": 1080
+    }
+  ],
+  "source": "5aed3aaf4ff5500f2b350795b55e72daacbb4f121335b046d4e44a218599d6b5"
+}

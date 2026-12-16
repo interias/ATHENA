@@ -36,7 +36,7 @@ test("keeps the reading mark through reload and navigation and allows a targeted
   await page.reload();
   await expect(page.getByRole("heading", { name: "Als gelesen markiert" })).toBeVisible();
   await page.getByRole("link", { name: "Kapitelübersicht" }).first().click();
-  await expect(page.getByText("1 von 3 verfügbaren Lektionen gelesen")).toBeVisible();
+  await expect(page.getByText("1 von 27 verfügbaren Lektionen gelesen")).toBeVisible();
   await expect(page.getByText("Gelesen", { exact: true })).toBeVisible();
 
   await page.getByRole("link", { name: "Gleiche Aufgabe, andere Reaktion" }).click();
@@ -45,7 +45,7 @@ test("keeps the reading mark through reload and navigation and allows a targeted
   await page.keyboard.press("Enter");
   await expect(page.getByRole("heading", { name: "Lektion gelesen?" })).toBeVisible();
   await page.getByRole("link", { name: "Kapitelübersicht" }).first().click();
-  await expect(page.getByText("0 von 3 verfügbaren Lektionen gelesen")).toBeVisible();
+  await expect(page.getByText("0 von 27 verfügbaren Lektionen gelesen")).toBeVisible();
 });
 
 

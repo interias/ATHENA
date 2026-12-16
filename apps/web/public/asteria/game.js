@@ -1,4 +1,4 @@
-/* global gameStore, calendarWeek, restoreMap, rememberPractice, rememberPlace, progressLabel, journeyLabel, rememberRecall, mountLessonActions */
+/* global field, drawArm, oracle, gameStore, calendarWeek, restoreMap, rememberPractice, rememberPlace, journeyLabel, rememberRecall, mountLessonActions */
 /* exported restoreSkills, overview, travel, follow, party, toggleSkill, resetSkills, setSpeed, shadePortrait, profile, orb, switchAid, resetStep, record, saveWeek */
 const world = document.querySelector("#world"),
   sheet = world.firstElementChild;
@@ -683,7 +683,7 @@ function landscape() {
   );
 }
 
-const { acts, regions, units } = JSON.parse(document.querySelector("#atlas-data").textContent);
+const { acts, regions, units } = gameStore.atlas;
 const unitById = new Map(units.map((u) => [u.id, u]));
 const chapterOf = (u) => regions.find((r) => u.id.startsWith(r.id));
 const available = (u) => u.status === "verfügbar";
@@ -749,6 +749,13 @@ function mountChart() {
  <mask id="softY"><rect x="120" y="416.67" width="400" height="266.66" fill="url(#coastY)"/></mask>
  </defs>
  ${landscape()}
+ ${regions
+   .filter((r) => r.act === 1 && r.id !== "ch01")
+   .map(
+     (r) =>
+       `<g transform="translate(${r.x - 320} ${r.y - 550})" mask="url(#softX)"><image href="/asteria/act1/${r.id}.webp" x="120" y="416.67" width="400" height="266.66" mask="url(#softY)"/></g>`,
+   )
+   .join("")}
  <g mask="url(#softX)"><image href="${art("map")}" x="120" y="416.67" width="400" height="266.66" mask="url(#softY)"/></g>
  <g transform="translate(178 613)" stroke="#603b21" stroke-width=".8" stroke-linejoin="round"><ellipse rx="15" ry="5" fill="#806649"/><path d="M-8 0L-4 -28H4L8 0Z" fill="#ffebba"/><path d="M-6 -9H6L5 -14H-5Z" fill="#b74120"/><path d="M0 -28H4L8 0H2Z" fill="#754334" opacity=".46"/><path d="M-6 -28H6V-31H-6Z" fill="#c59a4c"/><path d="M-4 -31V-38H4V-31Z" fill="#ffdf6e"/><path d="M-6 -38L0 -43L6 -38Z" fill="#903420"/><circle cy="-34" r="3" fill="#fff5a8" stroke="none"/></g>
  <g mask="url(#mist)"><rect x="-5000" y="-5000" width="12400" height="11500" fill="url(#seaMist)"/>
@@ -774,6 +781,7 @@ function nearest() {
 const questXP = (() => {
   const key = "athena.asteria.quest-xp.v1";
   const tasks = {
+    ...Object.fromEntries(Object.keys(gameStore.cases).map((id) => [id, [id]])),
     probe: ["scapula-direction"],
     "ch01-l01": ["int-ch01-load", "q-ch01-01"],
     "ch01-l02": ["q-ch01-04"],
@@ -809,7 +817,10 @@ const questXP = (() => {
     note.setAttribute("role", "status");
     document.querySelector(".xp-gain")?.remove();
     document.body.append(note);
-    note.textContent = "+10 XP · +10 Gold · Fund im Beutel" + (local ? "" : " · nur diese Sitzung");
+    note.textContent =
+      "+10 XP · +10 Gold" +
+      (gameStore.cases[id] ? "" : " · Fund im Beutel") +
+      (local ? "" : " · nur diese Sitzung");
     setTimeout(() => note.remove(), 3200);
   }
   function answer(step, index) {
@@ -820,7 +831,8 @@ const questXP = (() => {
     const side = u.path.startsWith("Extra"),
       ids = tasks[u.id] || [];
     const solved = ids.filter((id) => earned.has(id)).length;
-    const completed = solved > 0 && solved === ids.length;
+    const completed =
+      (solved > 0 && solved === ids.length) || (u.id === "ch01-l05" && !!moreLesson.states[u.id]?.seen);
     const label =
       (side ? "Nebenquest" : "Hauptquest") +
       (completed
@@ -839,7 +851,7 @@ const questXP = (() => {
       completed,
     };
   }
-  const total = () => earned.size * 10 + exams.total();
+  const total = () => earned.size * 10 + exams.total() + oracle.xp();
   return {
     win,
     answer,
@@ -889,6 +901,7 @@ function updateMarkers(level) {
         u.place + " · " + quest.label + " · " + u.status + " · " + u.id,
       );
     });
+    marker(1030, 695, "oracle", "Orakel · Aktfinale", "♛", "site", picked === "oracle");
     marker(284, 490, "arena", "Kolosseum", "Ω", "site", picked === "arena");
     const demo = questXP.quest({ id: "probe", path: "Extra" });
     marker(358, 598, "probe", "Schulterprobe", demo.icon, "site", picked === "probe");
@@ -1129,7 +1142,11 @@ function activate(key) {
     return;
   }
   if (key.startsWith("act")) toAct(Number(key.slice(-1)));
-  else if (key === "arena") {
+  else if (key === "oracle") {
+    picked = key;
+    layer = "";
+    openView("oracle");
+  } else if (key === "arena") {
     picked = key;
     layer = "";
     openView("arena");
@@ -1185,7 +1202,7 @@ function city() {
  <nav class="atlasbar" aria-label="Kartenebenen"><button onclick="overview()">Welt</button><button onclick="toAct(nearest().act-1)">Akte</button><button onclick="toRegion(nearest().id)">Region</button><button onclick="toRegion('ch01')">Hafen</button></nav>
  <div class="zoom">${questXP.badge()}<button aria-label="Vergrößern" onclick="zoomAt(innerWidth/2,innerHeight/2,cam.z*1.35)">+</button><button aria-label="Verkleinern" onclick="zoomAt(innerWidth/2,innerHeight/2,cam.z/1.35)">−</button></div>
  <div class="readout"></div>
- <button class="voice" onclick="resumeJourney()"><img alt="" src="${art("myra")}"><div><small>Myra · Hafenviertel</small>${journeyLabel()} →</div></button>
+ <button class="voice" onclick="resumeJourney()"><img alt="" src="${art("myra")}"><div><small>Myra · Akt I</small>${journeyLabel()} →</div></button>
  <nav class="dock">${["Atlas", "Talente", 'Logbuch<span class="long"> · ' + (done.size + Object.keys(records).length) + "</span>", "Quellen"].map((t, i) => `<button onclick="openView('${["places", "talents", "book", "sources"][i]}')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[i]}"/></svg>${t}</button>`).join("")}
  <span class="gearDock">
  <button class="pouch" onclick="openView('inventory')" aria-label="Beutel und Ausrüstung · ${loot().gold} Gold">${relicIcon("pouch")}<span>Beutel<span class="long"> · ${loot().gold} G</span></span></button>
@@ -1199,14 +1216,9 @@ function wayfinder() {
   const list = units.filter((u) => u.id.startsWith(selectedChapter)),
     r = chapterOf(list[0]);
   return `<nav class="wayfinder"><div class="kicker">Direktreise · frei durch den Nebel</div><h1>Lernatlas</h1>
- <button onclick="resumeJourney()"><b>✦</b><span><small>Myra · Hafenviertel</small>${journeyLabel()} →</span></button>
- ${units
-   .filter(available)
-   .map(
-     (u, i) =>
-       `<button class="ready" onclick="travel('${u.id}')"><b>${i + 1}</b><span><small>${u.id} · ${u.place} · verfügbar <span data-status="${u.id}">${progressLabel(u.id)}</span></small>${u.title}</span></button>`,
-   )
-   .join("")}
+ <button onclick="resumeJourney()"><b>✦</b><span><small>Myra · Akt I</small>${journeyLabel()} →</span></button>
+ ${oracle.link()}
+ ${field.directory()}
  <button onclick="openView('daily')"><b>${sunMark}</b><span><small>Freiwillig · Einmal am Tag</small>Tagesquest</span></button>
  <button onclick="openView('inventory')"><b>◈</b><span><small>Beutel und Gold</small>Ausrüstung</span></button>
  <button onclick="openView('practice')"><b>▤</b><span><small>Palästra · Freies Üben</small>Deine Lernkarten</span></button>
@@ -1854,7 +1866,7 @@ function journal() {
  <section class="leaf left"><div class="jr-heading">✦ &nbsp; Asteria &nbsp; ✦</div><div class="jr-scroll">
  <h1>${src ? "Quellen" : "Mein Logbuch"}</h1><img class="jr-art" alt="" src="${art("map")}">
  <nav class="jr-list" aria-label="Verzeichnis">${pages.map((item, i) => `<button onclick="${turn(i)}" ${index === i ? 'aria-current="page"' : ""}><b>${String(i + 1).padStart(2, "0")}</b>${item.name}<span>›</span></button>`).join("") || '<p style="text-align:center"><i>Noch keine Einträge</i></p>'}</nav></div>
- <div class="jr-bottom">${src ? 'Lektion 01 · Quellenverzeichnis' : "Hafenviertel · Persönliche Einträge"}</div></section>
+ <div class="jr-bottom">${src ? "Lektion 01 · Quellenverzeichnis" : "Hafenviertel · Persönliche Einträge"}</div></section>
  <section class="leaf right"><div class="jr-heading">${entry?.name || "Mein Logbuch"}<span>✦</span>${src ? "Lektion 01" : "Asteria"}</div>
  ${n > 1 ? `<select class="jr-select" aria-label="Eintrag auswählen" onchange="${turn("Number(this.value)")}">${pages.map((e, i) => `<option value="${i}" ${index === i ? "selected" : ""}>${i + 1} · ${e.name}</option>`).join("")}</select>` : ""}
  <div class="jr-scroll" aria-live="polite">
@@ -2355,6 +2367,7 @@ const exams = (() => {
     if (!round) {
       sync();
       return `<div class="kicker">Kolosseum · ${questXP.total()} XP</div><h1 tabindex="-1">Die Prüfungsarena</h1>
+   ${oracle.link()}
    <p>Alle Fragen richtig? Dann gehört dir der Lorbeer.</p>
    <small>Spielprüfung ohne Lizenz oder Kapitelabschluss. Kein Einsatz, kein Zeitlimit.</small>
    ${formats.map((f, i) => `<button class="${i ? "epic" : ""}" onclick="exams.start(${i})"><span class="reward">+${prize(i)} XP</span><strong>${f.name}</strong> · ${f.title}<small>${i ? "3 Fragen · Laufbahn, Ergometer und Krafttest" : "1 Frage · Laufvergleich"}</small>${wins[i] ? "Wiederholung starten" : "Prüfung starten"} →</button>`).join("")}
@@ -2428,7 +2441,15 @@ function practice() {
     feedback,
     scene = "",
     category = "Kapitel 1";
-  if (practice.id === "int-ch01-load") {
+  if (gameStore.cases[practice.id]) {
+    const c = field.replay(practice.id);
+    name = unitById.get(c.id).place;
+    category = chapterOf(unitById.get(c.id)).name;
+    prompt = c.prompt;
+    answers = c.options;
+    correct = c.correct;
+    feedback = c.feedback;
+  } else if (practice.id === "int-ch01-load") {
     name = "Laufvergleich";
     prompt = runs[1];
     answers = runs.slice(2, 5);
@@ -2530,7 +2551,13 @@ function relicIcon(id) {
 }
 
 const sunMark = `<img class="sun-mark" alt="" src="${illustrations.sun}">`;
-const taskKeys = ["int-ch01-load", "q-ch01-01", "q-ch01-04", "scapula-direction"];
+const taskKeys = [
+  "int-ch01-load",
+  "q-ch01-01",
+  "q-ch01-04",
+  "scapula-direction",
+  ...Object.keys(gameStore.cases),
+];
 const daily = (() => {
   const key = "athena.asteria.days.v1";
   let history = {},
@@ -2571,6 +2598,7 @@ const daily = (() => {
     return history[day];
   }
   function question(id) {
+    if (gameStore.cases[id]) return field.replay(id);
     const n = taskKeys.indexOf(id);
     if (n < 3) return exams.questions()[n];
     return {
@@ -2613,7 +2641,7 @@ const daily = (() => {
         ? `<p><strong>✓ Heute gelöst · 5 Gold verbucht</strong></p><p>${q.options[q.correct]}</p>${response}<button class="go" onclick="openView('inventory')">Beutel öffnen →</button>`
         : `<small>Freiwillig · 5 Gold${days().length < 6 ? " und ein Erinnerungsstück" : ""}</small>${item.id === "scapula-direction" ? modelCard() : ""}<p>${q.prompt}</p>${response}${q.options.map((o, i) => `<button onclick="daily.pick('${day}',${i})">${o}</button>`).join("")}`;
     }
-    return `<section class="ring">${sunMark}<div class="kicker">${day} · Tagesquest</div><h1 tabindex="-1">${item ? ["Laufvergleich", "Ergometer", "Krafttest", "Schulterprobe"][taskKeys.indexOf(item.id)] : "Der Morgen am Kai"}</h1>${text}<p><small>Auslassen kostet nichts. ${saved ? "Eine Ziehung pro lokalem Tag." : "Lokaler Speicher gesperrt. Nur für diese Sitzung."}</small></p></section>`;
+    return `<section class="ring">${sunMark}<div class="kicker">${day} · Tagesquest</div><h1 tabindex="-1">${item ? unitById.get(item.id)?.place || ["Laufvergleich", "Ergometer", "Krafttest", "Schulterprobe"][taskKeys.indexOf(item.id)] : "Der Morgen am Kai"}</h1>${text}<p><small>Auslassen kostet nichts. ${saved ? "Eine Ziehung pro lokalem Tag." : "Lokaler Speicher gesperrt. Nur für diese Sitzung."}</small></p></section>`;
   }
   function days() {
     return Object.keys(history).filter((d) => history[d].done);
@@ -2638,6 +2666,7 @@ function loot() {
         10,
       );
   });
+  if (oracle.won()) gold += 80;
   if (exams.won(0)) grant("helm", "Mini-Prüfung · erster Erfolg", 15);
   if (exams.won(1)) grant("crown", "Die drei Urteile · erster Erfolg", 40);
   daily
@@ -2738,7 +2767,7 @@ const bag = (() => {
   }
   <p class="sat-status" role="status">${message}</p>
   <p>Zur Hand passt beim Beobachten der Wanderstab, beim Vergleichen oder Begründen das Buch. Du wählst frei.</p></section></div>
-  <details class="sat-foot"><summary>Woher kommt mein Gold?</summary><p>Jede neue gelöste Ortsaufgabe bringt 10 Gold. Beim ersten Sieg gibt es für die Mini-Prüfung 15 und für die epische Quest 40 Gold. Jede gelöste Tagesquest bringt 5 Gold. Die ersten sechs Tageserfolge liefern je ein weiteres Erinnerungsstück.</p></details>
+  <details class="sat-foot"><summary>Woher kommt mein Gold?</summary><p>Der erste Sieg über das Orakel bringt 80 Gold. Jede neue gelöste Ortsaufgabe bringt 10 Gold. Beim ersten Sieg gibt es für die Mini-Prüfung 15 und für die epische Quest 40 Gold. Jede gelöste Tagesquest bringt 5 Gold. Die ersten sechs Tageserfolge liefern je ein weiteres Erinnerungsstück.</p></details>
   <p class="sat-foot">Reine Spielausstattung · ${local ? "Auswahl lokal auf diesem Gerät" : "Speicher nicht verfügbar, Auswahl nur für diese Sitzung"} · Kein Einfluss auf den Lernstand.</p></section>`;
   }
   function update(el) {
@@ -3066,7 +3095,16 @@ function render() {
                     : "marble";
   main.style.setProperty("--place", "url(" + art(place) + ")");
   main.style.setProperty("--anchor", view === "read" && current === 0 ? "left bottom" : "center");
-  if (view === "inventory") main.innerHTML = bag();
+  if (view === "oracle") main.innerHTML = oracle.scene();
+  else if (view === "lesson" && gameStore.cases[destination]) {
+    const id = destination.slice(0, 4);
+    main.style.setProperty(
+      "--place",
+      id === "ch01" ? "url(" + art("map") + ")" : "url(/asteria/act1/" + id + ".webp)",
+    );
+    main.innerHTML = field.scene();
+    drawArm();
+  } else if (view === "inventory") main.innerHTML = bag();
   else if (view === "daily") main.innerHTML = daily.scene();
   else if (view === "arena") main.innerHTML = exams.scene();
   else if (view === "practice") main.innerHTML = practice();
