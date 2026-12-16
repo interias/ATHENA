@@ -67,3 +67,21 @@ Freitext und Notizen werden nicht bewertet.
 `athena.asteria.character.v1` den gewählten Namen und das Aussehen lokal.
 Ohne Browserspeicher gilt der Stand nur für die Sitzung. Talente, Notizen
 und Antworten bleiben auch mit Speicher auf die Sitzung beschränkt.
+
+## Üben und Belohnungen
+
+Die Palästra bietet Lernkarten für gelöste Ortsaufgaben. Das Kolosseum
+speichert unter `athena.asteria.arena.v1` die Anzahl erfolgreicher Versuche
+je Prüfung. Nur ein neuer, vollständig richtig beendeter Versuch zählt.
+Die Mini-Prüfung gibt 20 XP, die Sammelprüfung 100 XP. Jeder weitere Sieg
+bringt ein Viertel. Erste Siege geben zusätzlich 15 bzw. 40 Gold.
+
+Beim Öffnen der Tagesquest wählt der Prototyp zufällig einen gelösten Fall.
+`athena.asteria.days.v1` enthält je lokalem Kalendertag Aufgaben-ID und
+Erfolg. Auslassen hat keine Folgen. Pro gelöster Tagesquest gibt es 5 Gold,
+für die ersten sechs Erfolge je einen Gegenstand. Jede einmalig gelöste
+Ortsaufgabe gibt 10 Gold und ein Erinnerungsstück.
+
+Gold und Besitz ergeben sich aus diesen Erfolgen. Buch und Wanderstab
+gehören zur Startausstattung. Nur die Belegung der elf Plätze landet unter
+`athena.asteria.gear.v1`. Das Spiel verändert keine Produktdaten.

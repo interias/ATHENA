@@ -354,7 +354,7 @@ const questXP=(()=>{
   note.setAttribute('role','status')
   document.querySelector('.xp-gain')?.remove()
   document.body.append(note)
-  note.textContent='+10 XP · '+total()+' XP gesamt'+(local?'':' · nur diese Sitzung')
+  note.textContent='+10 XP · +10 Gold · Fund im Beutel'+(local?'':' · nur diese Sitzung')
   setTimeout(()=>note.remove(),3200)
  }
  function answer(step,index){
@@ -575,6 +575,8 @@ function wayfinder(){
  const list=units.filter(u=>u.id.startsWith(selectedChapter)),r=chapterOf(list[0])
  return `<nav class="wayfinder"><div class="kicker">Direktreise · frei durch den Nebel</div><h1>Lernatlas</h1>
  ${units.filter(available).map((u,i)=>`<button class="ready" onclick="travel('${u.id}')"><b>${i+1}</b><span><small>${u.id} · ${u.place} · verfügbar</small>${u.title}</span></button>`).join('')}
+ <button onclick="openView('daily')"><b>${sunMark}</b><span><small>Freiwillig · Einmal am Tag</small>Tagesquest</span></button>
+ <button onclick="openView('inventory')"><b>◈</b><span><small>Beutel und Gold</small>Ausrüstung</span></button>
  <button onclick="openView('practice')"><b>▤</b><span><small>Palästra · Freies Üben</small>Deine Lernkarten</span></button>
  <button onclick="openView('arena')"><b>Ω</b><span><small>Kolosseum · Spielprüfungen</small>Mini-Prüfung und epische Quest</span></button>
  <button onclick="openView('anatomy')"><b>✧</b><span><small>Modellprobe · außerhalb des Lehrplans</small>Schulterblatt in Bewegung</span></button>
@@ -1088,7 +1090,9 @@ function player(){
  return `<button class="player" aria-label="Spielfigur und Leben" onclick="profile()">
  ${avatarPortrait(hero)}
  <span class="identity"><small>Asteria · Spielfigur</small><span class="persona">${escapeText(hero.name)}</span><span class="life">♥ 100 / 100</span></span></button>
- <button class="talk" onclick="party()"><i>▂▅▇</i> Sprachchat · Demo</button>
+ <button class="pouch" onclick="openView('inventory')" aria-label="Beutel und Ausrüstung · ${loot().gold} Gold"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#cb803e" stroke="#ffe0a2" stroke-width="1.7" d="M11 10L8 3Q16 6 24 3L21 10C37 28 24 30 16 30S-5 28 11 10Z"/><path stroke="#ffe69e" stroke-width="2.6" d="M9 10H23M16 15v10M11 20h10"/></svg><span>${loot().gold} Gold</span></button>
+ <button class="sunrise" aria-label="Freiwillige Tagesquest" onclick="openView('daily')">${sunMark}<span>Tagesquest</span>${daily.complete()?'✓':''}</button>
+ <button class="talk" title="Sprachchat · Demo" aria-label="Sprachchat · Demo" onclick="party()"><i>▂▅▇</i> Sprachchat · Demo</button>
  <nav class="bar" aria-label="Schnellleiste">${equipped.map((id,j)=>`<button onclick="quick(${j})" title="${talents[j]} · ${id==null?'Talent wählen':skills[id].hint}"><kbd>${j+1}</kbd><b><svg aria-hidden="true" width="100%" viewBox="11 11 78 78"><path d="${icons[id??j*5]}" stroke="currentColor" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></b><span>${id==null?'Wählen':skills[id].name}</span></button>`).join('')}
  <button class="orb" aria-pressed="${glow}" title="Nebel vorübergehend lichten" onclick="orb(this)"><b>✧</b><span>${glow?'Nebel':'Licht'}</span></button></nav>`
 }
@@ -1103,7 +1107,7 @@ function profile(){
  ${Object.entries(garments).map(([key,[label,...list]])=>`<div class="palette" role="group" aria-label="${label}"><span>${label}</span>${list.map((choice,i)=>`<button data-look="${key}" data-option="${i}" ${key==='cut'?'':`class="dye" style="--dye:${choice[1]}" aria-label="${choice[0]}" title="${choice[0]}"`}>${key==='cut'?choice:''}</button>`).join('')}</div>`).join('')}
  <p>${discovered.size} von 12 Regionen erkundet · ${points} Talentpunkte frei</p>
  <p>Das Leben bleibt immer voll. Ausprobieren kostet nichts. Die Lichtkugel lässt dich durch den Nebel schauen. Nur Besuche bleiben auf der Karte sichtbar.</p>
- <p role="status" class="saveState"></p><footer><button class="skillsLink">Talente verteilen</button><button class="apply" onclick="this.closest('dialog').close()">Fertig</button></footer>`
+ <p role="status" class="saveState"></p><footer><button onclick="this.closest('dialog').close();openView('inventory')">Beutel</button><button class="skillsLink">Talente verteilen</button><button class="apply" onclick="this.closest('dialog').close()">Fertig</button></footer>`
  const name=box.querySelector('input'),hud=document.querySelector('#hud .player')
  name.value=hero.name
  function paint(){
@@ -1678,7 +1682,7 @@ const exams=(()=>{
   const {i,index,choice,right,gain,finished}=round,f=formats[i]
   if(finished)return `<div class="kicker">${f.name} · ${right} von ${f.length} richtig</div><h1 tabindex="-1">${right===f.length?'Lorbeer errungen':'Runde beendet'}</h1>
   <p class="verdict"><strong>+${gain} XP</strong> · ${questXP.total()} XP gesamt</p>
-  <small>${gain?'Im Spielstand verbucht.':right===f.length?'Bereits verbucht.':'Deine bisherigen XP bleiben erhalten.'} ${local?'':'Nur für diese Sitzung.'}</small>
+  <small>${gain&&!round.before?(i?'40 Gold und die Krone der Agora.':'15 Gold und der Helm der Wache.'):''} ${gain?'Im Spielstand verbucht.':right===f.length?'Bereits verbucht.':'Deine bisherigen XP bleiben erhalten.'} ${local?'':'Nur für diese Sitzung.'}</small>
   <button class="go" onclick="exams.reset()">Zurück zur Prüfungswahl</button>`
   const item=questions()[index]
   return `<div class="kicker">${f.name} · ${index+1} / ${f.length} · Ziel +${prize(i)} XP</div><h1 tabindex="-1">${['Laufbahn','Ergometer','Krafttest'][index]}</h1>
@@ -1689,7 +1693,7 @@ const exams=(()=>{
  function scene(){
   return `<section class="ring"><div class="wreath"><svg viewBox="0 0 100 100" aria-hidden="true" fill="currentColor"><path d="M47 84Q10 63 26 25Q13 62 54 85L47 84M53 84Q90 63 74 25Q87 62 46 85L53 84M49 22L55 43L68 49L55 54L50 73L45 54L32 49L45 43Z"/>${[-1,1].map(s=>`<g transform="translate(50 50) scale(${s} 1)">${Array.from({length:7},(_,i)=>`<path transform="rotate(${i*17-55})" d="M28 0Q24 -7 33 -13Q35 -6 28 0M27 1Q18 -1 20 -10Q27 -8 27 1"/>`).join('')}</g>`).join('')}</svg></div>${content()}</section>`
  }
- return {start,pick,next,scene,total,reset(){round=null;refresh()},leave(){round=null}}
+ return {start,pick,next,scene,total,questions,won:i=>wins[i]>0,reset(){round=null;refresh()},leave(){round=null}}
 })()
 </script>
 
@@ -1721,8 +1725,20 @@ const exams=(()=>{
 @media(prefers-reduced-motion:no-preference){.trainingDeck .verso{animation:deckturn .23s ease-out}@keyframes deckturn{from{transform:perspective(950px) rotateY(-46deg);opacity:.55}}}
 </style>
 <script>
+function modelCard(){
+  const model=document.createElement('template')
+  model.innerHTML=anatomy()
+  const slider=model.content.querySelector('input[type=range]')
+  slider.value=100
+  anatomy.control(slider,'set')
+  const figure=model.content.querySelector('figure')
+  figure.className='model'
+  figure.querySelector('figcaption').textContent+=' · Ausgangslage gestrichelt'
+  figure.querySelector('desc').textContent='B markiert den unteren Winkel.'
+  return '<small>Anatomieprobe · Fachprüfung offen</small>'+figure.outerHTML
+}
 function practice(){
- const ids=['int-ch01-load','q-ch01-01','q-ch01-04','scapula-direction'].filter(id=>questXP.has(id))
+ const ids=taskKeys.filter(id=>questXP.has(id))
  const total=ids.length,number=ids.indexOf(practice.id)
  const index=number<0?0:number
  practice.id=ids[index]
@@ -1740,16 +1756,7 @@ function practice(){
  }else{
   category='Modellprobe';name='Aufwärtsrotation';prompt='Wohin wandert Punkt B im Bild?';answers=['Nach links','Nach rechts'];correct=1
   feedback=['Links liegt hier die Körpermitte. Der untere Winkel bewegt sich nach außen, also nach rechts.','Richtig. Der untere Winkel bewegt sich nach außen, hier nach rechts.']
-  const model=document.createElement('template')
-  model.innerHTML=anatomy()
-  const slider=model.content.querySelector('input[type=range]')
-  slider.value=100
-  anatomy.control(slider,'set')
-  const figure=model.content.querySelector('figure')
-  figure.className='model'
-  figure.querySelector('figcaption').textContent+=' · Ausgangslage gestrichelt'
-  figure.querySelector('desc').textContent='B markiert den unteren Winkel.'
-  scene='<small>Anatomieprobe · Fachprüfung offen</small>'+figure.outerHTML
+  scene=modelCard()
  }
  const pick=practice.pick,reverse=practice.reverse
  const front=scene+'<p>'+prompt+'</p>'+answers.map((answer,i)=>`<button class="alt" aria-pressed="${pick===i}" onclick="practice.choose(this,${i})"><b>${'ABCDEF'[i]}</b>${answer}</button>`).join('')
@@ -1774,6 +1781,270 @@ practice.choose=(button,index)=>{
 }
 </script>
 
+<script>
+function relicIcon(id){
+ const gold='url(#G)',bronze='url(#B)',cloth='url(#R)',jade='url(#J)',iron='url(#S)',ink='#392516',light='#fff0ad'
+ const path=(d,fill=gold,stroke=ink,w=2)=>`<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${w}"/>`
+ const line=(d,c=light,w=2)=>path(d,'none',c,w)
+ const oval=(x,y,a,b,f=gold,s=ink,w=2)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" stroke="${s}" stroke-width="${w}"/>`
+ const pair=s=>s+'<g transform="translate(100 0) scale(-1 1)">'+s+'</g>'
+ const layers=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+ const gem=(x,y,r,f=jade)=>oval(x,y,r+3,r+3)+oval(x,y,r,r,f,ink,1.3)+oval(x-r*.28,y-r*.38,r*.36,r*.2,'#fffad9','none')
+ const band=(x,y)=>`<g transform="translate(${x} ${y})">${path('M-16 -24L16 -24 12 23H-12Z',bronze)+path('M-19 -28H19V-18H-19ZM-15 17H15V26H-15Z')+path('M0 -16L9 -4 0 15 -9 -4Z')+gem(0,-3,4)}</g>`
+ const ring=()=>oval(50,58,27,29,'none',ink,15)+oval(50,58,27,29,'none',gold,10)+line('M23 56Q24 77 44 85M65 36Q77 43 77 55')
+ const items={
+ helm:()=>path('M17 56Q6 21 43 10Q79 0 91 40L74 35Q68 17 42 23Q29 28 17 56Z',cloth)+line('M21 37Q36 3 73 18','#ff9b60',3)+path('M23 44Q24 18 53 24Q76 27 77 54L85 59L72 63 68 87 54 74 50 61 39 61 36 83 21 77Z',bronze)+path('M17 55Q34 43 78 47L85 56 60 55 54 74 48 56 17 64Z')+path('M31 53Q38 25 61 26Q49 21 43 25L33 33Z')+line('M65 60L71 59M26 64L24 74','#fff8c6',3)+gem(36,51,4),
+ torso:()=>path('M20 17L35 11Q50 34 65 11L80 17 73 39 77 85Q50 95 23 85L27 39Z',cloth)+layers(5,i=>path('M'+(21+i*12)+' 63l10 0 3 23-8 5-7-6Z',i%2?bronze:gold))+path('M27 13L38 19Q50 34 62 19L73 13Q69 33 81 37L74 51 71 70Q50 78 29 70L26 51 19 37Q31 33 27 13Z',bronze)+pair(path('M22 36L40 28 49 37 47 49Q30 56 22 36Z'))+path('M28 61Q50 70 72 61L72 71Q50 80 28 71Z')+gem(50,66,6)+line('M39 54L49 57 61 54'),
+ shoulders:()=>path('M25 25Q50 12 75 25L81 58Q50 80 19 58Z',cloth)+path('M29 22Q50 13 71 22Q51 47 29 22Z','#513322')+pair(layers(3,i=>`<g transform="translate(${i*3} ${-i*10})">${path('M6 69Q6 40 29 43L42 61Q32 61 18 77Z',i===2?gold:bronze)+line('M10 67Q18 53 34 56')}</g>`)+gem(31,40,5))+path('M41 38L50 44 59 38 55 55 50 61 45 55Z'),
+ gloves:()=>pair(path('M17 56L9 34Q8 26 15 28L21 43 15 21Q14 15 21 15L29 37 25 17Q25 10 32 13L37 35 36 21Q37 15 42 19L44 45Q48 38 49 45L44 61 43 82 20 85Z',bronze)+path('M14 62L45 56 47 76 18 83Z')+line('M21 69L42 65M20 45L37 40M23 51L39 46')+gem(32,69,4)),
+ boots:()=>pair(path('M17 16L44 19 43 70Q48 79 42 85L10 88Q3 82 13 77L23 68Z','#8a4224')+path('M14 14L46 16 45 29 16 27ZM9 81L43 78 43 86 9 89Z')+line('M20 31L40 42 22 53 41 65M42 31L22 42 41 54 24 65','#ebad57',3)+gem(32,70,4)),
+ belt:()=>oval(50,44,43,23,bronze)+oval(50,42,36,14,'#48271b')+path('M7 43Q50 71 93 43L91 66Q50 94 9 66Z','#9a4427')+line('M11 53Q50 77 89 53M12 63Q50 87 88 63','#eab462',3)+pair(oval(20,62,3,3))+path('M33 53H67V82H33Z')+path('M39 59H61V76H39Z','#573920')+gem(50,67,6),
+ bracers:()=>'<g transform="rotate(-16 50 50)">'+band(30,46)+band(70,58)+'</g>',
+ ring1:()=>ring()+pair(path('M23 46Q17 36 27 22L41 40Z'))+path('M50 8L72 28 50 48 28 28Z')+gem(50,28,12),
+ ring2:()=>ring()+pair(path('M18 45Q20 21 40 29L34 42Z',iron))+oval(50,29,25,19,iron)+gem(50,29,14,cloth)+line('M43 32L50 20 57 33 50 37Z','#ffd790',2),
+ amulet:()=>line('M15 13Q17 42 50 58Q83 42 85 13',ink,7)+line('M15 13Q17 42 50 58Q83 42 85 13','#f8ca75',4)+pair(layers(4,i=>oval(16+i*i*2,16+i*10,4,4)))+oval(50,46,8,9)+path('M50 39L72 62 50 93 28 62Z')+gem(50,63,12)+line('M46 81L50 85 54 81'),
+ book:()=>path('M15 25L68 8 86 21 85 79 32 93 15 82Z',bronze)+path('M17 73L67 59 83 70 31 87 17 80Z','#fff2c7')+line('M26 79L73 66','#af8654',2)+path('M15 24L69 9 84 19 30 36 30 87 14 75Z',cloth)+path('M30 35L85 19 84 74 30 89Z',jade)+line('M36 40L78 28 77 69 36 81Z','#ebc679')+line('M16 32L28 42M16 64L28 74','#eacc75',4)+gem(57,53,9),
+ staff:()=>'<g transform="rotate(32 50 50)">'+path('M45 32H55L53 98H47Z',bronze)+path('M38 33Q17 8 43 2Q25 21 50 25Q75 21 57 2Q83 8 62 33Z')+gem(50,19,10)+path('M39 32H61L56 44H44ZM45 89H55V99H45Z')+line('M49 46V85')+'</g>',
+ crown:()=>oval(50,47,40,16,'#673522')+path('M8 28L27 45 34 23 43 38 50 13 57 38 66 23 73 45 92 28 82 75Q50 88 18 75Z')+path('M15 57Q50 70 85 57L82 71Q50 85 18 71Z',bronze)+pair(gem(26,65,4,cloth)+oval(10,26,4,4))+gem(50,56,10)+oval(50,13,5,5),
+ cloak:()=>path('M14 31L36 12Q50 20 64 12L84 30 93 88Q70 79 52 92Q31 83 7 87Z',cloth)+path('M35 14Q50 44 65 14L59 45 67 86Q48 92 31 84L41 44Z','#592334')+pair(path('M17 29L38 15Q29 33 50 40L44 50 11 82Z',cloth)+line('M33 20Q27 33 43 41L14 76','#efa767',2))+gem(50,43,8)
+ }
+ const colors={G:['#fff3ac','#e0a044','#8b471d','#ffd784'],B:['#e8ac5a','#b07135','#6b331b','#bf7641'],R:['#ff9060','#bb3d25','#76202a','#d95f37'],J:['#8af9cf','#149785','#074746','#4bbba3'],S:['#f7f3e5','#aebeba','#586773','#f9f0cf']}
+ const body=items[id]()
+ const defs=Object.entries(colors).filter(([key])=>body.includes('url(#'+key+')')).map(([key,list])=>`<linearGradient id="${key}" x2=".76" y2="1">${list.map((c,i)=>`<stop offset="${[0,.4,.78,1][i]}" stop-color="${c}"/>`).join('')}</linearGradient>`).join('')
+ const key='relic-'+(relicIcon.serial=(relicIcon.serial||0)+1)+'-'
+ return `<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false" stroke-linejoin="round" stroke-linecap="round"><defs>${defs}</defs>${body}</svg>`.replaceAll('id="','id="'+key).replaceAll('url(#','url(#'+key)
+}
+
+</script>
+<style>
+#hud .pouch,#hud .sunrise{position:absolute;top:104px;left:2vw;min-height:44px;background:linear-gradient(145deg,#453119,#162726);padding:6px 12px;color:#ffe7ab;font:16px Georgia;display:flex;align-items:center;gap:7px}
+#hud .sunrise{left:calc(2vw + 144px);background:linear-gradient(145deg,#175ca3,#08275a);color:#e1f6ff;border-color:#76ccff}
+.sun-mark{width:26px;height:26px;color:#adf2ff;flex:none}
+#hud .pouch:hover,#hud .sunrise:hover{box-shadow:0 0 18px #ffdb8d;color:white}
+#hud .pouch svg{width:24px}
+.daily main{display:grid;place-items:center;min-height:100dvh;padding:86px 4vw 45px;color:#fff4d4}
+.daily .ring{width:min(590px,90vw);text-align:center;padding:24px;background:linear-gradient(150deg,#123964f7,#051931f7);border:1px solid #91daff;box-shadow:0 18px 70px #0009,inset 0 0 0 5px #132844,inset 0 0 0 6px #75c4e066}
+.daily .ring .sun-mark{width:48px;height:48px}
+.daily .ring h1{font-size:clamp(28px,4vw,47px)}
+.daily .ring button{background:#154c72}
+.daily .ring button:hover{background:#106995}
+.daily .ring button.go{background:#aadeff;color:#102031}
+.daily .model{max-width:320px;margin:auto}
+.daily .model svg{width:100%;max-height:24vh}
+.daily .exit{position:absolute}
+@media(max-width:850px){
+ #hud .talk{width:47px;font-size:0;padding:0;justify-content:center;left:2vw}
+ #hud .talk i{font-size:10px;display:block;letter-spacing:0}
+ #hud .talk:after{content:'Demo';font:12px Georgia;display:block}
+ #hud .sunrise{min-width:44px;justify-content:center}
+ #hud .zoom .xp-badge{max-width:50px;white-space:normal;overflow-wrap:anywhere}
+ #hud .pouch,#hud .sunrise{top:128px;padding:4px 6px;left:calc(2vw + 52px);font-size:13px;gap:2px}
+ #hud .pouch svg{width:20px}
+ #hud .sunrise{left:calc(2vw + 139px)}
+ #hud .sunrise span{display:none}
+ #hud .pouch{width:82px;justify-content:center}
+ #hud .zoom{right:2vw}
+}
+@media(max-width:375px){#hud .pouch{width:48px}#hud .pouch span{display:none}#hud .sunrise{left:calc(2vw + 105px)}}
+@media(max-height:650px){#hud .pouch,#hud .sunrise{top:70px}#hud .zoom{top:120px}}
+</style>
+<script>
+const sunMark='<svg aria-hidden="true" class="sun-mark" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 23H34M7 28H29M14 33H22M8 23a10 10 0 0 1 20 0M18 2v7M4 10l5 4M32 10l-5 4"/><path fill="#8feaff" d="M18 17l2 4h-4Z"/></svg>'
+const taskKeys=['int-ch01-load','q-ch01-01','q-ch01-04','scapula-direction']
+const daily=(()=>{
+ const key='athena.asteria.days.v1'
+ let history={},saved=true,answer=null
+ const stamp=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+ function sync(){
+  if(!saved)return
+  try{history=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{saved=false}
+ }
+ function save(){
+  try{localStorage.setItem(key,JSON.stringify(history))}catch{saved=false}
+ }
+ sync()
+ function draw(){
+  sync()
+  const day=stamp(),pool=taskKeys.filter(id=>questXP.has(id))
+  if(!history[day]&&pool.length){
+   history[day]={id:pool[Math.floor(Math.random()*pool.length)],done:false}
+   save()
+  }
+  return history[day]
+ }
+ function question(id){
+  const n=taskKeys.indexOf(id)
+  if(n<3)return exams.questions()[n]
+  return {prompt:'Wohin wandert Punkt B im Bild?',options:['Nach links','Nach rechts'],correct:1,feedback:['Links liegt hier die Körpermitte.','Der untere Winkel bewegt sich nach außen, hier nach rechts.']}
+ }
+ function pick(day,n){
+  const item=draw()
+  if(day===stamp()&&item&&!item.done){
+   answer={day,n}
+   if(n===question(item.id).correct){item.done=true;save()}
+  }
+  render()
+  main.querySelector('.ring h1').focus({preventScroll:true})
+ }
+ function scene(){
+  const item=draw(),day=stamp()
+  let text='<p>Die erste gelöste Aufgabe füllt deinen Vorrat an Tagesfragen. Die Teilnahme ist freiwillig.</p><button class="go" onclick="travel(\'ch01-l01\')">Zur Laufbahn →</button>'
+  if(item){
+   const q=question(item.id),choice=item.done?q.correct:answer?.day===day?answer.n:null
+   const response=choice==null?'':`<p class="verdict">${item.id===taskKeys[0]?'Lauf A · '+runs[6]+' Lauf B · '+runs[7]+'<br>':''}${q.feedback[choice]}</p>`
+   text=item.done?`<p><strong>✓ Heute gelöst · 5 Gold verbucht</strong></p><p>${q.options[q.correct]}</p>${response}<button class="go" onclick="openView('inventory')">Beutel öffnen →</button>`:
+   `<small>Freiwillig · 5 Gold${days().length<6?' und ein Erinnerungsstück':''}</small>${item.id==='scapula-direction'?modelCard():''}<p>${q.prompt}</p>${response}${q.options.map((o,i)=>`<button onclick="daily.pick('${day}',${i})">${o}</button>`).join('')}`
+  }
+  return `<section class="ring">${sunMark}<div class="kicker">${day} · Tagesquest</div><h1 tabindex="-1">${item?['Laufvergleich','Ergometer','Krafttest','Schulterprobe'][taskKeys.indexOf(item.id)]:'Der Morgen am Kai'}</h1>${text}<p><small>Auslassen kostet nichts. ${saved?'Eine Ziehung pro lokalem Tag.':'Lokaler Speicher gesperrt. Nur für diese Sitzung.'}</small></p></section>`
+ }
+ function days(){return Object.keys(history).filter(d=>history[d].done)}
+ return {pick,scene,days,complete:()=>!!history[stamp()]?.done}
+})()
+function loot(){
+ const items=[{id:'staff',origin:'Reisebeginn · Beobachten'},{id:'book',origin:'Reisebeginn · Vergleichen und Begründen'}]
+ let gold=0
+ function grant(id,origin,value){gold+=value;if(id)items.push({id,origin})}
+ taskKeys.forEach((key,i)=>{if(questXP.has(key))grant(['boots','belt','ring1','bracers'][i],['Laufvergleich','Ergometer','Krafttest im Forum','Schulterprobe'][i],10)})
+ if(exams.won(0))grant('helm','Mini-Prüfung · erster Erfolg',15)
+ if(exams.won(1))grant('crown','Die drei Urteile · erster Erfolg',40)
+ daily.days().forEach((date,i)=>grant(['amulet','gloves','ring2','torso','shoulders','cloak'][i],'Tagesquest · '+date,5))
+ return {items,gold}
+}
+</script>
+
+<style>
+.inventory main{padding:80px 3vw 36px;color:#ffefcc}
+.inventory main:before{background:linear-gradient(115deg,#101718b0,#09191ce0),var(--place) center/cover}
+.satchel{--brass:#e1b572;--thin:#b78f564f;max-width:1130px;margin:auto;font:17px/1.45 Georgia,serif;overflow-wrap:anywhere}
+.satchel .sat-top,.satchel .sat-title,.satchel .sat-actions{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.satchel .sat-top{padding:0 4px 20px}
+.satchel h1{font:normal clamp(31px,4.2vw,56px)/1 Georgia;letter-spacing:-.04em;margin:4px 0}
+.satchel h2{font:normal 25px/1.15 Georgia;margin:0}
+.satchel small{display:block;color:#ffdc91;letter-spacing:.13em;text-transform:uppercase;font:700 11px/1.5 "Segoe UI",sans-serif}
+.satchel .sat-gold{padding:10px 18px;font:700 19px Georgia;color:#ffde85;border:1px solid #d5ad68;background:#211e18b8;white-space:nowrap;box-shadow:inset 0 0 0 3px #ab86582e}
+.satchel .sat-gold:before{content:"";display:inline-block;vertical-align:-3px;margin-right:8px;width:17px;height:17px;border-radius:50%;background:linear-gradient(125deg,#fff1ad,#e69931);border:2px solid #f7cc63;box-shadow:inset 0 0 0 2px #98601b}
+.satchel .sat-board{display:grid;grid-template-columns:1fr 1.13fr;gap:14px}
+.satchel .sat-panel{min-width:0;background:radial-gradient(ellipse at 50% 20%,#23483ffc,#0c2123fc 83%);box-shadow:inset 0 0 0 5px #0e2222,inset 0 0 0 6px #b58b5147,0 16px 55px #0005;border:1px solid #c79959;padding:clamp(18px,2.25vw,32px)}
+.satchel .sat-title{border-bottom:1px solid var(--thin);padding-bottom:13px;margin-bottom:16px}
+.satchel .sat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.satchel button{min-width:0;color:#ffefcc;font:16px/1.2 Georgia;border:1px solid var(--thin);background:#051c20a6;min-height:44px;position:relative}
+.satchel button:hover:enabled,.satchel button[aria-pressed=true]{color:#ffdc9b;background:#67412a;border-color:#ffc885;box-shadow:inset 0 0 0 3px #21131269,0 0 10px #df995332}
+.satchel .sat-slot{padding:7px 2px;display:grid;justify-items:center;align-content:center;gap:3px;font-size:15px}
+.satchel .sat-slot[aria-pressed=true]:after{content:"◆";color:#ffdf92;position:absolute;top:3px;right:7px;font-size:10px}
+.satchel .sat-slot:last-child{grid-column:span 2}
+.satchel .sat-icon{display:grid;place-items:center;width:clamp(38px,4vw,54px);aspect-ratio:1;flex:none;color:#ffd787}
+.satchel .sat-icon svg{display:block;width:100%;height:100%;filter:drop-shadow(0 3px 4px #0007)}
+.satchel .sat-ghost{opacity:.34;filter:grayscale(1)}
+.satchel .sat-items{display:grid;gap:7px;grid-template-columns:repeat(7,minmax(0,1fr))}
+.satchel .sat-item{display:grid;place-items:center;padding:4px;aspect-ratio:1}
+.satchel .sat-item .sat-icon{width:100%;max-width:56px}
+.satchel .sat-item b{position:absolute;right:-2px;bottom:-2px;background:#1f6250;border:1px solid #e1cc92;color:#fff4bf;font-size:13px;border-radius:50%;width:19px;height:19px}
+.satchel .sat-card{display:flex;gap:18px;align-items:center;background:linear-gradient(105deg,#41221670,#251b1260);border-block:1px solid var(--thin);padding:17px 6px;margin:18px 0 12px}
+.satchel .sat-card .sat-icon{width:clamp(65px,8vw,95px);background:radial-gradient(ellipse,#936c3370,transparent 71%)}
+.satchel .sat-card h3{margin:4px 0 7px;font:normal 24px/1.08 Georgia;color:#ffe4a0}
+.satchel p{margin:11px 0;font-size:16px}
+.satchel .sat-card p{margin:0}
+.satchel .sat-actions{flex-wrap:wrap;justify-content:start;gap:7px}
+.satchel .sat-actions button{background:#782f1e;border-color:#da9d60;padding:10px 13px}
+.satchel .sat-actions button:hover{background:#90462b}
+.satchel .sat-status{color:#ffdc91}
+.satchel .sat-foot{color:#eee0c2;text-align:center;padding:6px 12px;background:#0e2021b5}
+@media(max-width:800px){
+.inventory .exit{position:absolute}
+.inventory main{padding:72px 10px 18px}
+.satchel .sat-board{grid-template-columns:1fr}
+.satchel .sat-top{padding-bottom:12px}
+.satchel .sat-gold{padding:8px;font-size:15px}
+.satchel .sat-panel{padding:16px}
+.satchel .sat-grid{gap:4px}
+.satchel .sat-slot{font-size:clamp(12px,3.55vw,16px);padding:4px 0}
+.satchel .sat-items{grid-template-columns:repeat(auto-fit,minmax(45px,1fr));gap:5px}
+.satchel .sat-item{max-width:68px}
+.satchel .sat-card{gap:8px}
+.satchel .sat-card h3{font-size:21px}
+.satchel .sat-title{margin-bottom:10px;padding-bottom:8px}
+}
+</style>
+<script>
+const bag=(()=>{
+ const slots={helm:'Helm',torso:'Torso',shoulders:'Schultern',gloves:'Handschuhe',boots:'Stiefel',belt:'Gürtel',bracers:'Armschienen',ring1:'Ring 1',ring2:'Ring 2',amulet:'Amulett',hand:'Hand'}
+ const names={helm:'Helm der Wache',torso:'Bronzeharnisch',shoulders:'Schultern des Atlas',gloves:'Handschuhe der Botin',boots:'Stiefel der Reisenden',belt:'Gürtel von Asteria',bracers:'Armschienen vom Kai',ring1:'Ring der Flut',ring2:'Ring der Morgenröte',amulet:'Amulett der Eule',book:'Buch der Gelehrten',staff:'Wanderstab',crown:'Krone der Agora',cloak:'Mantel des Windes'}
+ const key='athena.asteria.gear.v1'
+ const fits=id=>id==='ring1'||id==='ring2'?['ring1','ring2']:[({staff:'hand',book:'hand',crown:'helm',cloak:'torso'})[id]||id]
+ let worn={},selected=null,place='helm',local=true,message=''
+ try{
+  const saved=JSON.parse(localStorage.getItem(key)||'{}')
+  for(const slot of Object.keys(slots)){
+   const id=saved[slot]
+   if(Object.hasOwn(names,id)&&fits(id).includes(slot)&&!Object.values(worn).includes(id))worn[slot]=id
+  }
+ }catch{local=false}
+ const at=id=>Object.keys(worn).find(s=>worn[s]===id)
+ const icon=(id,ghost=false)=>`<span aria-hidden="true" class="sat-icon ${ghost?'sat-ghost':''}">${relicIcon(id)}</span>`
+ function bag(){
+  const {gold,items}=loot()
+  const owned=new Map(items.filter(i=>Object.hasOwn(names,i.id)).map(i=>[i.id,i]))
+  for(const s of Object.keys(worn))if(!owned.has(worn[s]))delete worn[s]
+  if(selected===null||selected&&!owned.has(selected)){
+   selected=owned.keys().next().value||null
+   if(selected)place=at(selected)||fits(selected)[0]
+  }
+  const item=owned.get(selected),current=selected&&at(selected)
+  return `<section class="satchel">
+  <header class="sat-top"><div><small>Asteria · Reisegepäck</small><h1>Ausrüstung</h1></div><div class="sat-gold">${gold} Gold</div></header>
+  <div class="sat-board"><section class="sat-panel">
+  <div class="sat-title"><h2>Am Körper</h2><small>${Object.keys(worn).length} / 11 belegt</small></div>
+  <div class="sat-grid">${Object.entries(slots).map(([s,name])=>`<button class="sat-slot" title="${names[worn[s]]||'Leer'}" aria-pressed="${place===s}" aria-label="${name} · ${names[worn[s]]||'leer'}" data-seat="${s}" onclick="bag.pick(this)">${icon(worn[s]||(s==='hand'?'staff':s),!worn[s])}${name}</button>`).join('')}</div>
+  <p>Blasse Symbole zeigen leere Plätze.</p></section>
+  <section class="sat-panel"><div class="sat-title"><h2>Beutel</h2><small>${owned.size} Stück · ✓ angelegt</small></div>
+  <div class="sat-items">${[...owned.keys()].map(id=>`<button data-relic="${id}" class="sat-item" aria-label="${names[id]}${at(id)?' · angelegt':''}" aria-pressed="${id===selected}" onclick="bag.pick(this)">${icon(id)}${at(id)?'<b aria-hidden="true">✓</b>':''}</button>`).join('')}</div>
+  ${item?`<div class="sat-card">${icon(selected)}<div><small>${current?'Angelegt · '+slots[current]:'Im Beutel · '+slots[place]}</small><h3>${names[selected]}</h3><p>Herkunft · ${escapeText(String(item.origin))}</p></div></div>
+  <div class="sat-actions">${fits(selected).map(s=>`<button data-wear="${s}" onclick="bag.wear(this)">${s===current?'Ablegen':current&&worn[s]?'Ringe tauschen':worn[s]?'Ersetzen':'Anlegen'}${fits(selected).length>1?' · '+slots[s]:''}</button>`).join('')}</div>
+  ${worn[place]&&!current?`<p>Ersetzt ${names[worn[place]]}.</p>`:''}`:`<p>${owned.size?slots[place]+' · Noch kein passender Gegenstand im Beutel.':'Dein Beutel ist noch leer.'}</p>`}
+  <p class="sat-status" role="status">${message}</p>
+  <p>Zur Hand passt beim Beobachten der Wanderstab, beim Vergleichen oder Begründen das Buch. Du wählst frei.</p></section></div>
+  <details class="sat-foot"><summary>Woher kommt mein Gold?</summary><p>Jede neue gelöste Ortsaufgabe bringt 10 Gold. Beim ersten Sieg gibt es für die Mini-Prüfung 15 und für die epische Quest 40 Gold. Jede gelöste Tagesquest bringt 5 Gold. Die ersten sechs Tageserfolge liefern je ein weiteres Erinnerungsstück.</p></details>
+  <p class="sat-foot">Reine Spielausstattung · ${local?'Auswahl lokal auf diesem Gerät':'Speicher nicht verfügbar, Auswahl nur für diese Sitzung'} · Kein Einfluss auf den Lernstand.</p></section>`
+ }
+ function update(el){
+  const selector=['seat','relic','wear'].find(k=>el.dataset[k])
+  const root=el.closest('.satchel')
+  root.outerHTML=bag()
+  document.querySelector(`.satchel [data-${selector}="${el.dataset[selector]}"]`)?.focus({preventScroll:true})
+ }
+ bag.pick=el=>{
+  message=''
+  if(el.dataset.seat){
+   place=el.dataset.seat
+   selected=worn[place]||loot().items.find(i=>fits(i.id).includes(place)&&!at(i.id))?.id||loot().items.find(i=>fits(i.id).includes(place))?.id||''
+  }else{
+   selected=el.dataset.relic
+   const choices=fits(selected)
+   place=at(selected)||choices.find(s=>!worn[s])||choices[0]
+  }
+  update(el)
+ }
+ bag.wear=el=>{
+  const slot=el.dataset.wear,from=at(selected)
+  if(!fits(selected).includes(slot)||!loot().items.some(i=>i.id===selected))return
+  if(slot===from){
+   delete worn[slot]
+   message=names[selected]+' abgelegt.'
+  }else{
+   if(from){
+    if(worn[slot])worn[from]=worn[slot]
+    else delete worn[from]
+   }
+   worn[slot]=selected
+   message=names[selected]+' angelegt · '+slots[slot]+'.'
+  }
+  place=slot
+  try{localStorage.setItem(key,JSON.stringify(worn));local=true}catch{local=false}
+  update(el)
+ }
+ return bag
+})()
+</script>
 <script>
 let step=0, picks={}, shown={}, answer='', checks=new Set(), reflection=false
 function options(items){
@@ -1911,10 +2182,12 @@ function render(){
  if(view==='map'){main.innerHTML='';city();return}
  const scene=story[current]
  const place=view==='read'?['map','palaestra','certificate','studio','marble'][current]:
- view==='arena'||view==='practice'?'palaestra':view==='lesson'?(destination==='ch01-l02'?'certificate':'studio'):view==='places'?'map':view==='talents'?'night':view==='week'?(week%2?'palaestra':'certificate'):'marble'
+ view==='inventory'?'studio':view==='daily'?'map':view==='arena'||view==='practice'?'palaestra':view==='lesson'?(destination==='ch01-l02'?'certificate':'studio'):view==='places'?'map':view==='talents'?'night':view==='week'?(week%2?'palaestra':'certificate'):'marble'
  main.style.setProperty('--place','url('+art(place)+')')
  main.style.setProperty('--anchor',view==='read'&&current===0?'left bottom':'center')
- if(view==='arena')main.innerHTML=exams.scene()
+ if(view==='inventory')main.innerHTML=bag()
+ else if(view==='daily')main.innerHTML=daily.scene()
+ else if(view==='arena')main.innerHTML=exams.scene()
  else if(view==='practice')main.innerHTML=practice()
  else if(view==='talents')main.innerHTML=stars()
  else if(view==='book'||view==='sources')main.innerHTML=journal()

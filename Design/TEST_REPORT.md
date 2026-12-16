@@ -199,3 +199,13 @@ Ein zusätzlicher Aufruf des Abschlusses erhöhte ihn nicht.
 Das getrennte Agentenreview bestätigte im zweiten Durchgang beide
 Laufreaktionen im Feedback, Auswahl vor Kartenlösung und Modellendstellung
 auf der Schulterkarte. Keine Lizenzprüfung oder Kapitelanerkennung.
+
+### Asteria · Tagesquest und Beutel · 16.12.2026
+
+Chromium mit 1440 und 390 px, lokale Testdaten. Die Tagesfrage blieb nach
+Neuladen gleich, auch bei vier möglichen Fällen. Nach einer Ortsaufgabe
+und der Tageslösung blieben 15 Gold und vier Stücke nach Neuladen erhalten.
+Elf Plätze, Wechsel vom Buch zum Stab, gespeicherte Hand und Ablegen der
+Krone geprüft. Die Inventarvorschau enthält zusätzlich simulierte Siege
+beider Prüfungen. Getrenntes Agentenreview der eigenen SVG-Gegenstände,
+der Markierungen und der Tagesansicht. Mobiles Demosymbol verkleinert.
