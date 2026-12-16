@@ -11,7 +11,7 @@ button{background:transparent;border:1px solid var(--line);border-radius:8px;pad
 button:disabled{opacity:.5;cursor:default}
 .primary{color:var(--on);background:var(--accent);border-color:transparent}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:30px}
-button:hover:enabled{filter:brightness(1.12);text-decoration:underline;text-underline-offset:4px}
+
 :focus-visible{outline:3px solid currentColor;outline-offset:3px}
 .copy{overflow-wrap:anywhere;font-size:18px;line-height:1.6}
 .copy h2{line-height:1.12;letter-spacing:-.03em}
@@ -27,87 +27,115 @@ textarea{width:100%;min-height:145px;background:var(--paper);resize:vertical}
 .runs>div{background:var(--soft)}
 .runs b{display:block;font-size:20px}
 .copy .primary{margin-top:8px}
-</style></head><body><style>
-body{--paper:#fbf6e9;--ink:#212c2a;--accent:#a53520;--on:#fff;--line:#c8bfa9;--soft:#efe7d5;background:var(--paper);color:var(--ink);padding:0 4vw 50px;max-width:1750px;margin:auto}
-header,.row,.foot{display:flex;align-items:center;justify-content:space-between;gap:12px}
-header{border-bottom:3px solid;padding:18px 0 12px}
-button{border-radius:1px;font-weight:650}
-.brand{font:900 italic clamp(26px,3vw,49px)/1 Arial,sans-serif;letter-spacing:-.08em;border:0;padding:0}
-.brand:before{content:"///";margin-right:10px;color:var(--accent);font-weight:500;letter-spacing:-.04em}
-header nav{display:flex;gap:5px}
-header nav button{border:0;padding:10px}
-header nav [aria-current=true]{color:var(--accent);box-shadow:inset 0 -2px}
-.kicker,.foot{font:700 12px/1.5 Consolas,monospace;text-transform:uppercase;letter-spacing:.11em}
-.kicker{color:var(--accent)}
-.row{margin:26px 0 20px;align-items:end}
+</style></head><body>
+<style>
+body{--paper:#fbf2da;--ink:#27251e;--accent:#973c22;--on:#fff;--line:#bca77d;--soft:#efe2c4;--gold:#ffdf98;--night:#132925;background:#10241f;color:var(--ink);font:16px/1.5 Georgia,serif}
+button{border-radius:2px;transition:background-color .16s,color .16s,box-shadow .16s}
+button:hover:enabled{color:var(--accent);box-shadow:0 0 0 1px #e6bb72,inset 0 0 18px #fbc06842}
+button.primary:hover:enabled{color:white;background:#723019}
+button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #faaf3e;outline-offset:3px;box-shadow:0 0 0 6px #182728}
+#world{position:fixed;inset:0;overflow:auto;scrollbar-width:none;overscroll-behavior:contain}
+.sheet{position:relative;width:max(100vw,135dvh);height:100dvh;background-size:100% 100%}
+.sheet:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(#111c22a8,transparent 16%,transparent 72%,#0a1c21cd),radial-gradient(ellipse,#0000 49%,#091d233d 100%)}
+.trail{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 1px 2px #4c240a)}
+.port{position:absolute;z-index:2;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:6px;border:0;padding:6px;color:#ffefce;white-space:nowrap;filter:drop-shadow(0 3px 4px #160d06a8)}
+.port b,.seal{width:46px;height:46px;display:grid;place-items:center;border:2px solid #ffe4a0;box-shadow:0 0 0 3px #4c3019,inset 0 0 0 3px #311b136e;background:radial-gradient(at 25% 15%,#c86632,#762b16);color:#fff3cb;font:700 20px Georgia;border-radius:50%}
+.port[data-side] b{background:linear-gradient(130deg,#336461,#102f35);border-radius:42% 42% 50% 50%}
+.port span{font:600 16px Georgia;letter-spacing:.03em;padding:6px 21px;background:linear-gradient(90deg,#0d241df0,#182d26,#0d241df0);border-block:1px solid #f4cd83;clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%)}
+.port[aria-current] b{outline:2px solid #ffdd89;outline-offset:6px;box-shadow:0 0 30px 12px #fff3a7}
+.port[aria-current] span{background:#ffdf9a;color:#422714}
+.port[data-done] b{background:#236455}
+.port:hover:enabled,.port:focus-visible{box-shadow:none;color:var(--gold);z-index:5}
+.port:hover b,.port:focus-visible b{box-shadow:0 0 22px 9px #fff4bb;transform:scale(1.13)}
+.port small{display:none;position:absolute;top:100%;background:#10241ff5;color:#ffefce;border:1px solid #d5ab60;padding:9px 14px;font:15px Georgia}
+.port:is(:hover,:focus-visible) small{display:block}
+#hud{position:fixed;inset:0;z-index:4;pointer-events:none;color:#fff4d6;text-shadow:0 2px 6px #000}
+#hud button{pointer-events:auto;color:#fff4d6}
+#hud button:hover{color:#ffe49e;box-shadow:0 0 12px #ffcf82aa,inset 0 0 22px #efc97935}
+.realm,.event,.dock,.voice,.pan{position:absolute;display:flex;align-items:center;gap:14px}
+.realm{top:22px;left:2.4vw;font:normal 34px/1 Georgia;letter-spacing:.04em}
+.realm small,.event small,.voice small,.kicker{display:block;font:700 11px/1.5 "Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.16em}
+.realm small,.event small,.voice small{color:#ffdc95}
+.seal{background:#132925d9;font-size:30px}
+.event,.dock,.voice,.pan button{border:1px solid #daba76;background:linear-gradient(115deg,#182f2afc,#0d2021f5);box-shadow:inset 0 0 0 3px #0e201f, inset 0 0 0 4px #b191565e,0 6px 20px #0006}
+.event{right:2.4vw;top:22px;text-align:left;padding:10px 24px;font:18px Georgia}
+.event i{color:var(--gold);font:28px Georgia}
+.dock{bottom:24px;right:2.4vw;gap:0;padding:8px 4px}
+.dock button{border:0;border-left:1px solid #c69f593d;min-width:80px;padding:4px 14px;font:14px Georgia}
+.dock svg{width:27px;height:27px;display:block;margin:0 auto 5px;color:var(--gold);stroke:currentColor;fill:none;stroke-width:1.45;stroke-linejoin:round;stroke-linecap:round}
+.voice{left:2.4vw;bottom:24px;padding:13px 24px 13px 89px;font:italic 20px/1.3 Georgia;text-align:left}
+.voice img{position:absolute;bottom:0;left:-9px;width:95px;height:111px;object-fit:cover;object-position:50% 0;mask-image:radial-gradient(ellipse 52% 54% at 50% 53%,black 64%,transparent 99%)}
+.voice small{margin-bottom:4px}
+.pan{display:none}
+body:not(.explore) #hud,body:not(.explore) .port,body:not(.explore) .trail{display:none}
+body:not(.explore) #world{filter:blur(4px) brightness(.42);pointer-events:none}
+.explore main{display:none}
+main{position:relative;margin:5vh auto;width:min(94%,880px);padding:clamp(20px,4vw,60px);background:radial-gradient(ellipse at 20% 5%,#fff9e9,transparent 60%),linear-gradient(120deg,#eee0be,#fff7e2 65%,#f2dfba);box-shadow:0 0 0 2px #594123,0 0 0 4px #deb978,0 20px 70px #080f0bc9,inset 0 0 60px #a9702421}
+main:before{content:'';position:absolute;inset:9px;border:1px solid #b5975b80;pointer-events:none}
+.reading main{width:min(95%,1280px)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line);margin-bottom:26px;padding-bottom:22px}
+.row button{flex:none}
+.kicker,.copy strong,.copy summary{color:var(--accent)}
 h1,h2,h3,p{margin:0}
-h1{font:normal clamp(40px,5vw,86px)/1 Georgia,serif;letter-spacing:-.055em}
+h1{font:normal clamp(38px,4.7vw,74px)/1.07 Georgia;letter-spacing:-.05em}
 h1 em{color:var(--accent)}
-.layout{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(295px,1fr);gap:3vw}
-.sidebar{border-top:1px solid}
-.route{width:100%;display:flex;align-items:center;text-align:left;gap:16px;border:0;border-bottom:1px solid var(--line);padding:clamp(10px,1.3vw,21px) 5px}
-.route span{flex:1}
-.route b{font:italic 24px Georgia;color:var(--accent)}
-.route:hover,.route.here{background:var(--soft)}
-.route small{display:block;color:var(--accent);letter-spacing:.1em;text-transform:uppercase;font:700 11px/1.7 Consolas}
-.route strong{font:normal clamp(19px,1.72vw,32px)/1.2 Georgia}
-.scene{font:italic 19px/1.4 Georgia;padding:18px 0}
-.foot{border-top:1px solid;padding:14px 0;margin-top:22px;font-size:11px;flex-wrap:wrap}
-.read{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:6vw;max-width:1300px;margin:auto}
+.read{display:grid;grid-template-columns:37% minmax(0,1fr);gap:5vw}
 .read aside{position:sticky;top:24px;align-self:start}
-.read img{width:100%;display:block;aspect-ratio:1.55;object-fit:cover;object-position:center 20%}
-.read .scene{font-size:clamp(21px,2vw,34px);letter-spacing:-.025em}
-.copy{font:20px/1.58 Georgia,serif}
+.read img{width:100%;height:clamp(205px,34vh,410px);object-fit:cover;object-position:center 20%;mix-blend-mode:multiply;mask-image:radial-gradient(ellipse 65% 64%,#000 55%,transparent 97%)}
+.read .portrait{object-fit:contain;aspect-ratio:1;width:auto;max-width:100%;display:block;margin:0 auto -12px;mask-image:radial-gradient(ellipse 52% 56% at 50% 46%,black 65%,transparent 99%)}
+.scene{font:italic clamp(18px,1.58vw,26px)/1.4 Georgia;padding:12px 0 22px}
+.copy{font:19px/1.6 Georgia;min-width:0}
 .copy p,.copy h2,.copy details{margin:0 0 1em}
-.copy h2{font:900 clamp(29px,3.3vw,52px)/1.03 Arial,sans-serif;letter-spacing:-.055em}
+.copy h2{font:normal clamp(29px,3vw,48px)/1.06 Georgia;letter-spacing:-.045em}
 .copy h2:not(:first-child){margin-top:30px}
-.copy strong,.copy summary{color:var(--accent)}
 .entry{border-top:2px solid;margin-top:32px;padding:20px 0}
 .entry label{border:0;padding:0;font:normal 23px/1.25 Georgia}
 .entry textarea{min-height:90px}
-.book{max-width:850px;margin:auto}
-.book section{padding:24px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
-.book p{font:20px/1.6 Georgia;margin:16px 0;white-space:pre-wrap}
-.book h2{font:normal 33px/1.1 Georgia}
-@media(max-width:900px){.layout,.read{display:block}.read aside{position:static}.read img{max-height:270px}.row{align-items:start;flex-direction:column}.copy{font-size:18px}.scene{font-size:18px}.sidebar{margin-top:16px}}
-@media(max-width:580px){header{flex-wrap:wrap;padding:12px 0 6px;gap:4px}header nav{width:100%;justify-content:space-between}header nav button{padding:8px 4px;font-size:14px}.row{margin:18px 0 14px}h1{font-size:37px}.foot{font-size:10px}.read .scene{font-size:21px}}
-</style>
-<header><button class="brand" onclick="openView('map')">ATHENA</button><nav></nav></header>
-<main></main>
-<footer class="foot"><span>Prototyp IV · Fiktive Stadt</span><span>Logbuch nur bis zum Neuladen</span></footer>
-<style>
-.coast{position:relative;overflow:auto;overscroll-behavior-inline:contain;scrollbar-color:#ad844d #f3ddb0;background:#4d9d9a;isolation:isolate;line-height:1}
-.coast .sheet{width:100%;min-width:740px;position:relative;aspect-ratio:1000/640}
-.coast svg{display:block;width:100%;height:auto}
-.coast .port{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);background:transparent;display:flex;align-items:end;justify-content:center;min-height:110px;width:146px;padding:0;border:0;box-shadow:none;cursor:pointer;color:#342617}
-.coast .port span{background:#fff7df;border:1.5px solid #493620;box-shadow:0 3px 0 #51361966,0 6px 15px #52361440;border-radius:4px;padding:6px 10px 6px 6px;display:flex;align-items:center;gap:7px;white-space:nowrap;font:700 16px/1.1 Georgia,serif}
-.coast .port b{border-radius:50%;background:#dfc899;color:#443019;padding:5px;min-width:23px;font:700 12px/1.1 Arial,sans-serif}
-.coast .port[data-done] b{color:#fffde8;background:#266556}
-.coast .port[aria-current=location] span,.coast .port:hover span,.coast .port:focus-visible span{background:#992e17;border-color:#631f12;color:#fff4d7;box-shadow:0 0 0 2px #fff3cc,0 6px 12px #50331d69}
-.coast .port[aria-current=location] b{background:#ffdf92;color:#612511}
-.coast .port[aria-current=location]:before{content:'';position:absolute;top:-35px;width:30px;height:35px;background:#a32813;clip-path:polygon(0 0,100% 0,100% 65%,50% 100%,0 65%);box-shadow:inset 0 0 0 2px #ffe2a1}
-.coast .port[aria-current=location]:after{content:'✦';position:absolute;top:-32px;font:21px/1 Georgia;color:#ffdf92}
-.coast .port:focus-visible{outline:3px solid #502214;outline-offset:3px;border-radius:5px}
-@media(max-width:740px){.coast .port{min-height:92px;width:125px}.coast .port span{font-size:15px}.coast .port[aria-current=location]:before{top:-27px}.coast .port[aria-current=location]:after{top:-24px}}
-.coast .port{min-height:42px;width:auto;align-items:center}
-.coast .port[aria-current=location]:before,.coast .port[aria-current=location]:after{display:none}
-@media(max-width:620px){.coast .port span{font-size:12px;padding:4px;gap:3px}.coast .port b{font-size:10px;padding:3px;min-width:16px}.coast .sheet{min-height:238px;background-size:100% 100%!important}.coast svg{height:100%}}
-</style>
-<script>
-function terrain(){
-
- const points=[[20,72],[21,18],[52,44],[82,68],[84,16]]
- return `<div class="coast"><div class="sheet" style="aspect-ratio:3/2;min-width:0;background:center/cover url('${art('map')}')">
- <svg preserveAspectRatio="none" viewBox="0 0 100 66.667" aria-hidden="true"><path d="M20 48 Q34 32 21 12 Q41 9 52 29" fill="none" stroke="#fff4cc" stroke-width=".66" stroke-dasharray="1.3 1"/><path d="M52 29 L84 11 M52 29 L82 45" stroke="#274640" stroke-width=".45" stroke-dasharray=".8 1.1"/></svg>
- ${points.map(([x,y],i)=>`<button class="port" onclick="visit(${i})" style="--x:${x}%;--y:${y}%" ${current===i?'aria-current="location"':''} ${done.has(i)?'data-done':''}><span><b>${done.has(i)?'✓':i<3?['I','II','III'][i]:'✦'}</b>${places[i]}</span></button>`).join('')}
- </div></div>`
+.book{overflow-wrap:anywhere}
+.book section{padding:24px 0;border-top:1px solid var(--line)}
+.book p{font:19px/1.6 Georgia;margin:16px 0;white-space:pre-wrap}
+.book h2{font:normal 30px/1.1 Georgia}
+.tools{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.tools button{font-size:14px;padding:10px 12px}
+.tools [aria-pressed=true]{background:#1f4946;color:white}
+@media(max-aspect-ratio:13/10){.pan{display:flex;top:46%;left:5px;right:5px;justify-content:space-between}.pan button{width:35px;height:48px;font:26px Georgia;padding:0}}
+@media(max-width:850px){
+.read{display:block}.read aside{position:static}.read img{height:190px}.copy{font-size:18px}
+.row{flex-direction:column-reverse;align-items:start;gap:12px;margin-bottom:15px;padding-bottom:14px}
+.row button{padding:9px 14px}.scene{font-size:19px}.realm{font-size:26px;left:12px;top:15px;gap:9px}.seal{width:34px;height:34px;font-size:21px}
+.realm small,.event small,.voice small{font-size:9px;letter-spacing:.1em}
+.event{right:10px;top:12px;gap:6px;font-size:14px;padding:9px 11px}.event i{display:none}
+.voice,.dock{left:50%;right:auto;transform:translateX(-50%);bottom:10px;width:min(94%,430px);justify-content:space-around}
+.voice{bottom:87px;padding:12px 10px 12px 79px;font-size:17px;justify-content:start}
+.voice img{height:89px;width:78px;left:0}.dock button{min-width:0;font-size:13px;padding:2px 7px}.dock svg{width:22px;height:22px}
+.port b{width:38px;height:38px;font-size:17px}.port span{font-size:14px}
+.sheet{height:100dvh;width:max(100vw,125dvh)}.port small{display:none!important}
+main{margin:14px auto;padding:24px 20px}.reading main{width:94%}
 }
+@media(max-height:650px){.realm,.event{top:8px}.voice{display:none}.dock{bottom:6px}.port{gap:2px}.port b{width:31px;height:31px}.port span{font-size:13px;padding:4px 13px}}
+</style>
+<div id="world"><div class="sheet"></div></div>
+<div id="hud"></div>
+<main></main>
+<script>
+const world=document.querySelector('#world'), sheet=world.firstElementChild
+const coords=[[20,69],[23,22],[52,44],[80,67],[80,21]]
+const paths=['M3 5L10 3L15 5L21 3V19L15 21L10 19L3 21ZM10 3V19M15 5V21','M12 9V14M5 16V13H19V16M12 2L16 6L12 10L8 6ZM5 16L8 19L5 22L2 19ZM19 16L22 19L19 22L16 19Z','M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21','M2 8L12 2L22 8H2ZM5 11V18M10 11V18M14 11V18M19 11V18M2 21H22']
+function city(){
+ if(!sheet.style.backgroundImage)sheet.style.backgroundImage='url('+art('map')+')'
+ sheet.innerHTML=`<svg class="trail" preserveAspectRatio="none" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 69Q35 47 23 22Q39 16 52 44" fill="none" stroke="#ffe8a6" stroke-width=".58" stroke-dasharray=".9 .72"/><path d="M52 44L80 21 M52 44L80 67" stroke="#fff5ce" stroke-width=".36" stroke-dasharray=".46 .9"/></svg>`+coords.map(([x,y],i)=>`<button class="port" style="left:${x}%;top:${y}%" onclick="visit(${i})" ${i===current?'aria-current="location"':''} ${i>2?'data-side':''} ${done.has(i)?'data-done':''} aria-label="${places[i]} · ${story[i].title} · ${done.has(i)?'im Logbuch':i<3?'Hauptpfad':'Nebenquest'}"><b>${done.has(i)?'✓':i<3?['I','II','III'][i]:'✦'}</b><span>${places[i]}</span><small>${i<3?'Hauptpfad':'Nebenquest'} · ${story[i].title}</small></button>`).join('')
+ const target=story[current]
+ document.querySelector('#hud').innerHTML=`<div class="realm"><div class="seal">✧</div><div><small>Athena · Kapitel I</small>Asteria</div></div>
+ <button class="event" onclick="openView('week')"><i>✦</i><div><small>Wochenquest · ${week} ${records[week]?'✓':''}</small>${week%2?'Post von der Laufbahn':'Botschaft vom Forum'}</div></button>
+ <button class="voice" onclick="visit(current)"><img alt="" src="${art('myra')}"><div><small>Myra · ${places[current]} · ${current<3?'Hauptpfad':'Nebenquest'}</small>${target.title} →</div></button>
+ <div class="pan"><button aria-label="Voriger Ort" onclick="pan(-1)">‹</button><button aria-label="Nächster Ort" onclick="pan(1)">›</button></div>
+ <nav class="dock">${['Orte','Talente','Logbuch · '+(done.size+Object.keys(records).length),'Quellen'].map((t,i)=>`<button onclick="openView('${['places','talents','book','sources'][i]}')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[i]}"/></svg>${t}</button>`).join('')}</nav>`
+ world.scrollLeft=sheet.offsetWidth*coords[current][0]/100-world.clientWidth/2
+}
+function pan(delta){current=(current+delta+5)%5;city();document.querySelector('.port[aria-current]').focus({preventScroll:true})}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&view!=='map')openView('map')})
 </script>
 <style>
-.sidekick{display:flex;align-items:center;gap:15px}
-.sidekick img{width:84px;height:94px;object-fit:cover;border-radius:48% 48% 0 0}
-.sidekick .scene{font-size:17px}
-.week{padding:14px 18px;background:#1f4946;color:#fffbeb;width:100%;text-align:left;display:flex;justify-content:space-between;font-size:16px}
 .branch{display:grid;grid-template-columns:1fr 1fr;gap:24px;position:relative}
 .branch button{background:var(--paper);font:24px Georgia;position:relative}
 .branch button:first-child{grid-column:1/-1;width:55%;margin:auto}
@@ -139,10 +167,18 @@ function extra(){
  return true
  }
 }
+function support(){
+ const modes=current===1?[0,1]:current===3?[2]:[]
+ if(!modes.length)return ''
+ return `<div class="kicker">Talenthilfe · ${modes.includes(talent)?talents[talent]+' aktiv':'frei wählbar'}</div><div class="tools">${modes.map(i=>`<button aria-pressed="${talent===i}" onclick="talent=talent===${i}?-1:${i};render()">${talents[i]}</button>`).join('')}</div>`
+}
 function applyTalent(){
  if(current===1){
  const box=main.querySelector('.runs')
- if(talent===0)box.innerHTML=box.innerHTML.replaceAll('10 km · 60 min','<mark>10 km · 60 min</mark>')
+ if(talent===0){
+ box.innerHTML=box.innerHTML.replaceAll('10 km · 60 min','<mark>10 km</mark> · <mark>60 min</mark>')
+ box.insertAdjacentHTML('beforebegin','<div class="aid">Beobachten · Markiert sind Distanz und Dauer.</div>')
+ }
  if(talent===1)box.outerHTML=`<div class="aid"><b>Vergleichen</b><table style="width:100%;text-align:left"><tr><th>Merkmal</th><th>Lauf A</th><th>Lauf B</th></tr><tr><td>Strecke</td><td>flach</td><td>flach</td></tr><tr><td>Distanz</td><td>10 km</td><td>10 km</td></tr><tr><td>Dauer</td><td>60 min</td><td>60 min</td></tr>${shown[2]?'<tr><td>Erleben</td><td>'+runs[6]+'</td><td>'+runs[7]+'</td></tr>':''}</table></div>`
  }
  if(current===3&&talent===2)main.querySelector('textarea').insertAdjacentHTML('beforebegin','<div class="aid"><b>Begründen</b><br>Im Protokoll steht …<br>Beobachtet wurde …<br>Offen bleibt …</div>')
@@ -310,7 +346,7 @@ const story=[
 ]
 const places=['Hafen','Laufbahn','Forum','Palästra','Archiv']
 const done=new Set(), notes={}, drafts={}
-let current=0, view='map', mapY=0
+let current=0, view='map'
 const main=document.querySelector('main')
 const escapeText=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 function visit(i){
@@ -318,8 +354,7 @@ function visit(i){
  openView('read')
 }
 function openView(name){
- if(view==='map')mapY=scrollY
- view=name;render();window.scrollTo(0,name==='map'?mapY:0)
+ view=name;render();window.scrollTo(0,0)
 }
 function record(){
  const value=drafts[current]?.trim()
@@ -334,11 +369,13 @@ function render(){
  if(shown[2]){done.add(1);insights[1]=runs[8+picks[2]]}
  if(shown[4]&&picks[4]===1){done.add(2);insights[2]=q[0].feedback_by_option.b}
  if(shown[5]&&checks.size){done.add(3);insights[3]=answer}
- document.querySelector('header nav').innerHTML=Object.entries({map:'Karte',week:'Wochenquest',talents:'Talente',book:'Logbuch · '+(done.size+Object.keys(records).length),sources:'Quellen'}).map(([k,t])=>`<button aria-current="${view===k}" onclick="openView('${k}')">${t}</button>`).join('')
- if(extra())return
+
+ document.body.className=view==='map'?'explore':view==='read'?'reading':'menu'
  const scene=story[current]
- if(view==='map'){
- main.innerHTML=heading('Die Bucht <em>von Asteria</em>','Kapitel I · Gleiche Aufgabe, andere Reaktion')+`<div class="layout"><div>${terrain()}<button class="week" onclick="openView('week')"><span>✦ Woche ${week} · ${week%2?'Post von der Laufbahn':'Botschaft vom Forum'}</span>${records[week]?'✓':'→'}</button></div><div class="sidebar">${story.map((s,i)=>`<button class="route ${current===i?'here':''}" onclick="visit(${i})"><b>${done.has(i)?'✓':'0'+(i+1)}</b><span><small>${i<3?"Hauptpfad":"Nebenquest"} · ${places[i]}${current===i?' · Standort':''}</small><strong>${s.title}</strong></span>↗</button>`).join('')}<div class="sidekick"><img src="${art('myra')}" alt="Myra"><p class="scene">${scene.intro}</p></div></div></div>`
+ if(view==='map'){main.innerHTML='';city();return}
+ if(extra())return
+ if(view==='places'){
+ main.innerHTML=heading('Orte in <em>Asteria</em>','Kapitel I · Gleiche Aufgabe, andere Reaktion')+`<div class="book"><p>Folge dem Hauptpfad oder besuche einen beliebigen Ort.</p>${story.map((s,i)=>`<section><div class="kicker">${i<3?'Hauptpfad '+['I','II','III'][i]:'Nebenquest'} · ${places[i]} ${done.has(i)?'✓':''}</div><h2>${s.title}</h2><button onclick="visit(${i})">Zum Ort →</button></section>`).join('')}</div>`
  return
  }
  if(view==='sources'){
@@ -346,10 +383,10 @@ function render(){
  return
  }
  if(view==='book'){
- main.innerHTML=heading('Mein <em>Logbuch</em>','Asteria · Feldnotizen')+`<div class="book"><p>Ein Laufvergleich, eine richtige Einordnung, eine Selbstprüfung oder eine eigene Notiz hinterlassen hier eine Spur. Alle Orte sind frei zugänglich.</p>${Object.keys(records).map(w=>`<section><h2>Woche ${w} ✓</h2><p>${records[w]}</p></section>`).join('')}${[...done].map(i=>`<section><h2>${story[i].title}</h2>${notes[i]?`<p>${escapeText(notes[i])}</p>`:''}${insights[i]?'<p>'+escapeText(insights[i])+'</p>':''}<button onclick="visit(${i})">${places[i]} ↗</button></section>`).join('')}</div>`
+ main.innerHTML=heading('Mein <em>Logbuch</em>','Prototyp · Nur bis zum Neuladen')+`<div class="book"><p>Ein Laufvergleich, eine richtige Einordnung, eine Selbstprüfung oder eine eigene Notiz hinterlassen hier eine Spur. Alle Orte sind frei zugänglich.</p>${Object.keys(records).map(w=>`<section><h2>Woche ${w} ✓</h2><p>${records[w]}</p></section>`).join('')}${[...done].map(i=>`<section><h2>${story[i].title}</h2>${notes[i]?`<p>${escapeText(notes[i])}</p>`:''}${insights[i]?'<p>'+escapeText(insights[i])+'</p>':''}<button onclick="visit(${i})">${places[i]} ↗</button></section>`).join('')}</div>`
  return
  }
- main.innerHTML=heading(scene.title,'Asteria · '+places[current])+`<div class="read"><aside><img alt="" src="${art(['myra','palaestra','certificate','studio','myra'][current])}"><p class="scene">${scene.intro}</p></aside><article class="copy">${current===2?(shown[2]?'':'<button onclick="visit(1)">Zum Laufvergleich ↗</button>')+text[2]:''}${body()}<div class="entry"><div class="kicker">Logbuch · freiwillig</div><label for="note">${scene.prompt}</label><textarea id="note" oninput="drafts[current]=this.value;this.nextElementSibling.disabled=!this.value.trim();this.nextElementSibling.textContent='Notiz eintragen'"></textarea><button onclick="record()" ${drafts[current]?.trim()?'':'disabled'}>${notes[current]&&notes[current]===drafts[current]?.trim()?'Eingetragen ✓':'Notiz eintragen'}</button></div><button class="primary" onclick="openView('map')">← Zur Stadtkarte</button></article></div>`
+ main.innerHTML=heading(scene.title,'Asteria · '+places[current])+`<div class="read"><aside><img class="${current===0||current===4?'portrait':''}" alt="" src="${art(['myra','palaestra','certificate','studio','myra'][current])}"><div class="kicker">Myra · Botin von Asteria</div><p class="scene">${scene.intro}</p><div class="tools"><button onclick="openView('sources')">Quellen</button><button onclick="openView('book')">Logbuch</button></div></aside><article class="copy">${support()}${current===2?(shown[2]?'':'<button onclick="visit(1)">Zum Laufvergleich ↗</button>')+text[2]:''}${body()}<div class="entry"><div class="kicker">Logbuch · freiwillig</div><label for="note">${scene.prompt}</label><textarea id="note" oninput="drafts[current]=this.value;this.nextElementSibling.disabled=!this.value.trim();this.nextElementSibling.textContent='Notiz eintragen'"></textarea><button onclick="record()" ${drafts[current]?.trim()?'':'disabled'}>${notes[current]&&notes[current]===drafts[current]?.trim()?'Eingetragen ✓':'Notiz eintragen'}</button></div><button class="primary" onclick="openView('map')">← Zur Stadtkarte</button></article></div>`
  applyTalent()
  if(step===5)main.querySelector('textarea').value=answer
  document.querySelector('#note').value=drafts[current]||''

@@ -130,3 +130,8 @@ konsistente Szene auf der Tribüne, lesbare Ortsliste, vollständiges Gesicht,
 passende Rückmeldung im Logbuch und freie Auswahl beim Laufvergleich.
 Die korrigierte Übernahme einer abweichenden Antwort wurde kurz nachgespielt.
 Keine Fachfreigabe oder Prüfung auf einem echten Telefon.
+
+Die überarbeitete Spielansicht nutzt die Karte bildschirmfüllend. Kurzcheck
+bei 1440 und 390 Pixeln mit Hafen, Kartenrückkehr, Vergleichstabelle auf der
+Laufbahn und Escape zum aktiven Ort. Die separate Sichtprüfung der aktualisierten
+Karte und Hafenansicht ergab keine verdeckten Bedienelemente.
