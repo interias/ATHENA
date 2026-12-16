@@ -104,3 +104,29 @@ Durchläufe. Das getrennte Agentenreview prüfte Quellenbezug und Darstellung.
 Die Nachprüfung bestätigte sichtbare Stationsnamen auf Mobilgeräten, den Link
 zum Laufvergleich und den Erhalt der Antworten beim Klick aufs Logo.
 Keine Geräteprüfung, Fachfreigabe oder Entscheidung für eine Produktgestaltung.
+
+## Asteria · 16.12.2026
+
+[Die Bucht von Asteria](../prototypen/asteria-prototyp.html) erprobt, ob eine
+freie Stadtkarte Magazinlektüre und Anwendung verbinden kann. Fünf Orte teilen
+die Pilotlektion 0.2.0 mit S05/S06. Die fiktive Rahmenhandlung bleibt im
+Prototyp. Zwei Fälle wechseln bei simuliertem Wochenwechsel. Kein Server und
+keine dauerhafte Speicherung.
+
+Zwei getrennte Ersteller-Agenten nutzten das integrierte Bildwerkzeug.
+Die HTML-Datei enthält WebP-Kopien dieser fiktiven Illustrationen.
+SHA-256 der PNG-Ausgaben und Kurzfassung der Bildaufträge
+
+- Karte · `290d33a38d0957fd6e3a01d33c5f8e5a1b93ecf736a9435bb3f4151bba3885c4`.
+  Antike Küstenstadt aus der Vogelperspektive mit fünf durch Wege verbundenen
+  Orten, Zypressen und türkisfarbenem Meer, keine Beschriftung.
+- Myra · `7f3fb888ecea9d5a615f2621de9b3ec55381b724d47aa174b7b8d347fbb2376d`.
+  Erwachsene Botin mit Wachstafeln und rotem Mantel, Gouache auf Creme.
+
+Chromium bei 1440, 390 und 320 Pixeln. Geprüft wurden Ortswahl und Rückkehr,
+Anwendung, Talenthilfen, Wochenwechsel, Logbuch und Quellen. Separates
+Agentenreview von Erzählung, Bildern und Bedienung. Nachprüfung bestätigte
+konsistente Szene auf der Tribüne, lesbare Ortsliste, vollständiges Gesicht,
+passende Rückmeldung im Logbuch und freie Auswahl beim Laufvergleich.
+Die korrigierte Übernahme einer abweichenden Antwort wurde kurz nachgespielt.
+Keine Fachfreigabe oder Prüfung auf einem echten Telefon.
