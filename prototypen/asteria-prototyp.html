@@ -27,6 +27,27 @@ textarea{width:100%;min-height:145px;background:var(--paper);resize:vertical}
 .runs>div{background:var(--soft)}
 .runs b{display:block;font-size:20px}
 .copy .primary{margin-top:8px}
+</style><style>
+.player .persona{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.effigy{width:min(94vw,560px);max-height:92dvh;overflow:auto;overscroll-behavior:contain;color:#fff4d6;background:radial-gradient(ellipse at 15% 0,#285752,#0a2026 65%);border:1px solid #e8c278;padding:clamp(16px,4vw,27px);box-shadow:inset 0 0 0 4px #0e2225,inset 0 0 0 5px #bf985c,0 20px 70px #000b}
+.effigy::backdrop{background:#07171cc2}
+.effigy header,.effigy footer,.effigy label,.effigy .palette{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.effigy header,.effigy footer{justify-content:space-between}
+.effigy h2{color:#ffdc95;font:27px Georgia}
+.effigy button,.effigy input{border:1px solid #ad945f;color:inherit;background:#0d2329;border-radius:4px;min-height:44px;padding:8px 11px;font:16px Georgia}
+.effigy button:enabled:hover,.effigy .apply{color:#2c1a08;background:#ffdd91}
+.effigy .likeness{display:grid;grid-template-columns:30% 1fr;align-items:center;gap:12px;margin:12px 0}
+.effigy svg,.effigy input{display:block;width:100%;min-width:0}
+.effigy .likeness div{min-width:0}
+.effigy .palette{margin:8px 0;gap:6px}
+.effigy .palette span{width:95px}
+.effigy .palette button[aria-pressed=true]{border:2px solid #ffe2a2;background:#28504d;box-shadow:0 0 7px #f4cf8850;color:#ffe9ac}
+.effigy .palette .dye{border-radius:50%;width:44px;padding:0;background:var(--dye);text-shadow:0 1px 3px #000,0 0 6px #000;color:white;box-shadow:inset 0 0 0 3px #0a2026}
+.effigy .palette .dye[aria-pressed=true],.effigy .palette .dye:hover{background:var(--dye);border-color:#fff1b0}
+.effigy p{margin:6px 0;font:15px/1.4 "Segoe UI",sans-serif}
+.effigy .saveState{color:#ffd590;font-size:14px}
+.effigy footer{margin-top:12px}
+@media(max-width:470px){.effigy .palette span{width:100%;font-size:14px}.effigy h2{font-size:23px}.effigy .palette button{padding:7px}.effigy .likeness{grid-template-columns:27% 1fr}}
 </style></head><body>
 <style>
 body{--paper:#fbf2da;--ink:#27251e;--accent:#973c22;--on:#fff;--line:#bca77d;--soft:#efe2c4;--gold:#ffdf98;--night:#132925;background:#10241f;color:var(--ink);font:16px/1.5 Georgia,serif}
@@ -94,6 +115,14 @@ body:not(.explore) #hud,body:not(.explore) .port,body:not(.explore) .trail{displ
 #markers .port:not(.site) span{white-space:normal;text-wrap:balance;font-size:clamp(14px,1.3vw,20px);padding:7px 19px}
 #markers .port.site b{height:31px;width:31px;font:700 15px Georgia}
 #markers .port.site{min-width:44px;min-height:44px}
+#markers .site[data-done] b{background:#145d42;color:#fff4b7}
+#markers .site:not([data-side]) b{border-color:#ffe6a9}
+#markers .site[data-side] b svg{color:#d4ede8}
+#hud .xp-badge,.xp-gain{pointer-events:none;color:#ffdd92;background:#112b29f7;border:1px solid #d5aa5e;box-shadow:0 3px 12px #100b0366;text-align:center;font:700 14px/1.35 Georgia;padding:5px 6px}
+#hud .xp-badge{align-self:center;white-space:nowrap}
+#hud .zoom{justify-items:center}
+.xp-gain{position:fixed;z-index:60;top:15px;left:50%;transform:translateX(-50%);padding:10px 18px;font-size:17px;border-radius:20px;max-width:90vw;width:max-content}
+@media(max-width:600px){.xp-gain{top:auto;bottom:15px;font-size:15px}#hud .xp-badge{font-size:12px;padding:4px}}
 #markers .site span{padding:5px 14px;font-size:14px}
 #markers .site[data-side] span{font-size:13px;font-weight:400}
 #markers .site[data-side] b{background:#263f43}
@@ -264,10 +293,14 @@ function revealRegion(r){
 function drawFog(){
  fog.innerHTML=regions.filter(r=>discovered.has(r.id)).map(r=>`<ellipse cx="${r.x}" cy="${r.y}" rx="305" ry="225" fill="url(#clearSky)"/>`).join('')
 }
-function ink(a,b,type=''){
- const dx=b.x-a.x,dy=b.y-a.y
- return `<path d="M${a.x} ${a.y} Q${(a.x+b.x)/2-dy*.09} ${(a.y+b.y)/2+dx*.09} ${b.x} ${b.y}" fill="none" stroke="${type==='cross'?'#ffedbc':'#ffe6a2'}" stroke-width="${type?1.6:2.6}" stroke-dasharray="${type?'2 6':'5 5'}" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`
-}
+// Follow the stadium ramp, market fork, forum steps and eastern colonnade.
+const harborStreets=[
+ 'M212 475 Q209 488 227 493 Q249 500 237 517 Q228 530 240 536 L287 562 Q292 568 301 566 L317 563 Q329 557 328 535',
+ 'M328 535 Q336 554 349 554 L386 550 Q401 549 416 536 Q421 531 421 525 Q412 520 422 511 Q435 500 440 473',
+ 'M290 565 Q281 578 271 598 Q279 604 310 617 Q321 620 330 628',
+ 'M271 598 Q250 596 227 588 L209 582 Q200 583 194 595',
+ 'M349 554 L390 565'
+]
 function mountChart(){
  world.tabIndex=0
  world.setAttribute('aria-label','Asteria · Pfeiltasten zum Verschieben, Plus und Minus zum Zoomen')
@@ -287,8 +320,9 @@ function mountChart(){
  <g mask="url(#mist)"><rect x="-5000" y="-5000" width="12400" height="11500" fill="url(#seaMist)"/>
  ${regions.map(r=>`<ellipse cx="${r.x}" cy="${r.y}" rx="235" ry="180" fill="url(#haze)"/>`).join('')}</g>
  <defs><radialGradient id="haze"><stop stop-color="#e6efe2" stop-opacity=".42"/><stop offset="1" stop-color="#adc9c0" stop-opacity="0"/></radialGradient></defs>
- <g id="courses"></g>
- <g id="paths">${route.slice(1).map((u,i)=>ink(route[i],u)).join('')}${units.filter(u=>u.path.startsWith('Extra')).map(u=>ink(unitById.get(u.path.split(' ')[1]),u,'extra')).join('')}</g>
+ <g id="paths" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ ${harborStreets.map(d=>`<path d="${d}" stroke="#783e1d" stroke-width="2.1" opacity=".6"/><path d="${d}" stroke="#ffe59e" stroke-width="1.25" stroke-dasharray="1 2.4"/>`).join('')}
+ </g>
  </svg><div id="markers"></div>`
  chart=document.querySelector('#chart');markers=document.querySelector('#markers')
  fog=document.querySelector('#openSky');detail=document.querySelector('#paths')
@@ -297,6 +331,46 @@ function mountChart(){
 function nearest(){
  return regions.reduce((a,b)=>Math.hypot(a.x-cam.x,a.y-cam.y)<Math.hypot(b.x-cam.x,b.y-cam.y)?a:b)
 }
+const questXP=(()=>{
+ const key='athena.asteria.quest-xp.v1'
+ const tasks={probe:['scapula-direction'],'ch01-l01':['int-ch01-load','q-ch01-01'],'ch01-l02':['q-ch01-04']}
+ const valid=new Set(Object.values(tasks).flat())
+ const earned=new Set()
+ let local=true
+ function read(){
+  try{
+   for(const id of JSON.parse(localStorage.getItem(key)||'[]'))if(valid.has(id))earned.add(id)
+  }catch{local=false}
+ }
+ read()
+ function win(id){
+  if(!valid.has(id))return
+  read()
+  if(earned.has(id))return
+  earned.add(id)
+  try{localStorage.setItem(key,JSON.stringify([...earned]))}catch{local=false}
+  const note=document.createElement('div')
+  note.className='xp-gain'
+  note.setAttribute('role','status')
+  document.querySelector('.xp-gain')?.remove()
+  document.body.append(note)
+  note.textContent='+10 XP · '+earned.size*10+' XP gesamt'+(local?'':' · nur diese Sitzung')
+  setTimeout(()=>note.remove(),3200)
+ }
+ function answer(step,index){
+  if(step===2&&index===0)win('int-ch01-load')
+  if(step===4&&q[0].options[index]?.id===q[0].correct_option)win('q-ch01-01')
+ }
+ function quest(u){
+  const side=u.path.startsWith('Extra'),ids=tasks[u.id]||[]
+  const solved=ids.filter(id=>earned.has(id)).length
+  const completed=solved>0&&solved===ids.length
+  const label=(side?'Nebenquest':'Hauptquest')+(completed?' · Erledigt':ids.length?' · '+solved+'/'+ids.length+' XP-Aufgaben gelöst':'')
+  const icon=completed?'M4 12l5 5L20 6':side?'M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z':'M6 22V3M6 4Q10 1 14 4T21 4V14Q17 17 13 14T6 14'
+  return {label,icon:`<svg aria-hidden="true" width="21" viewBox="0 0 24 24"><path d="${icon}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,completed}
+ }
+ return {win,answer,quest,badge:()=>`<div class="xp-badge" title="Je 10 XP für die erste richtige Lösung einer XP-Aufgabe">${earned.size*10} XP${local?'':'<br>temporär'}</div>`}
+})()
 function marker(x,y,id,title,number,cls,active=false,side=false){
  const el=document.createElement('button')
  el.className='port '+cls;el.dataset.key=id;el.dataset.x=x;el.dataset.y=y
@@ -308,25 +382,22 @@ function marker(x,y,id,title,number,cls,active=false,side=false){
 }
 function updateMarkers(level){
  markers.replaceChildren()
- const courses=document.querySelector('#courses')
- courses.innerHTML=''
  if(level==='world'){
   acts.forEach((name,i)=>marker(...actPoints[i],'act'+i,name,['I','II','III','IV'][i],'act'))
  }else if(level==='acts'){
   regions.forEach(r=>marker(r.x,r.y,r.id,r.name,Number(r.id.slice(2)),'region',r.id===selectedChapter,!discovered.has(r.id)))
-  const links=new Set()
-  for(const u of units){
-   const a=chapterOf(u),b=chapterOf(unitById.get(u.cross))
-   if(a!==b&&a.id===selectedChapter&&!links.has(b.id)){
-    links.add(b.id);courses.insertAdjacentHTML('beforeend',ink(a,b,'cross'))
-   }
-  }
  }else{
   units.forEach(u=>{
-   marker(u.x,u.y,u.id,u.place,available(u)?'◆':u.path.startsWith('Extra')?'✦':'·','site',picked===u.id,!available(u))
-   markers.lastChild.setAttribute('aria-label',u.place+' · '+u.status+' · '+u.id)
+   const quest=questXP.quest(u)
+   marker(u.x,u.y,u.id,u.place,quest.icon,'site',picked===u.id,!available(u))
+   if(quest.completed)markers.lastChild.dataset.done=''
+   markers.lastChild.setAttribute('aria-label',u.place+' · '+quest.label+' · '+u.status+' · '+u.id)
   })
-  marker(212,603,'myra','Myra','✧','site',picked==='myra')
+  const demo=questXP.quest({id:'probe',path:'Extra'})
+  marker(358,598,'probe','Schulterprobe',demo.icon,'site',picked==='probe')
+  markers.lastChild.setAttribute('aria-label','Schulterprobe · '+demo.label+' · Modell')
+  if(demo.completed)markers.lastChild.dataset.done=''
+  marker(212,603,'myra','Myra','☵','site',picked==='myra')
  }
 }
 function draw(){
@@ -343,7 +414,7 @@ function draw(){
  detail.style.opacity=clamp((z/detailScale()-.85)*3,0,.92)
  for(const el of markers.children){
   const x=cx+(Number(el.dataset.x)-cam.x)*z,y=cy+(Number(el.dataset.y)-cam.y)*z
-  const off=x<-85||y<-45||x>w+85||y>h+45||small()&&level!=='world'&&(y<112||y>h-161)
+  const off=x<-85||y<-45||x>w+85||y>h+45||level!=='world'&&h>650&&(small()?y<193||y>h-238:y<78||y>h-138)
   el.style.display=off?'none':'grid'
   if(off)continue
   el.tabIndex=x<0||x>w||y<0||y>h?-1:0
@@ -420,7 +491,7 @@ function showUnit(id){
  clearCard();picked=id;selectedChapter=r.id;layer='';revealRegion(r);draw()
  const box=document.createElement('section')
  box.className='sail'
- box.innerHTML=`<button class="dismiss" aria-label="Schließen" onclick="clearCard()">×</button><div class="kicker">${id} · ${u.status} · ${u.path.split(' ')[0]}</div><strong>${u.place}</strong><p>${u.title}</p>
+ box.innerHTML=`<button class="dismiss" aria-label="Schließen" onclick="clearCard()">×</button><div class="kicker">${id} · ${u.status} · ${questXP.quest(u).label}</div><strong>${u.place}</strong><p>${u.title}</p>
  ${available(u)?`<button class="journey" onclick="travel('${id}')">Lektion öffnen →</button>`:''}
  ${next?`<button onclick="follow('${next.id}')">${u.path.startsWith('Extra')?'Zurück':'Weiter'} · ${next.place}</button>`:''}
  ${extra?`<button onclick="follow('${extra.id}')">Extra · ${extra.place}</button>`:''}
@@ -462,6 +533,7 @@ world.addEventListener('pointermove',e=>{
 function activate(key){
  if(!key){clearCard();return}
  if(key.startsWith('act'))toAct(Number(key.slice(-1)))
+ else if(key==='probe'){picked='probe';layer='';openView('anatomy')}
  else if(key==='myra'){picked='myra';visit(0)}
  else if(key.length===4)toRegion(key)
  else showUnit(key)
@@ -489,7 +561,7 @@ function city(){
  hud.innerHTML=`${player()}
  <button class="event" onclick="openView('week')"><i>✦</i><div><small>Wochenquest · ${week} ${records[week]?'✓':''}</small>${week%2?'Post von der Laufbahn':'Botschaft vom Forum'}</div></button>
  <nav class="atlasbar" aria-label="Kartenebenen"><button onclick="overview()">Welt</button><button onclick="toAct(nearest().act-1)">Akte</button><button onclick="toRegion(nearest().id)">Region</button><button onclick="toRegion('ch01')">Hafen</button></nav>
- <div class="zoom"><button aria-label="Vergrößern" onclick="zoomAt(innerWidth/2,innerHeight/2,cam.z*1.35)">+</button><button aria-label="Verkleinern" onclick="zoomAt(innerWidth/2,innerHeight/2,cam.z/1.35)">−</button></div>
+ <div class="zoom">${questXP.badge()}<button aria-label="Vergrößern" onclick="zoomAt(innerWidth/2,innerHeight/2,cam.z*1.35)">+</button><button aria-label="Verkleinern" onclick="zoomAt(innerWidth/2,innerHeight/2,cam.z/1.35)">−</button></div>
  <div class="readout"></div>
  <button class="voice" onclick="travel('ch01-l01')"><img alt="" src="${art('myra')}"><div><small>Myra · Hafenviertel</small>Zu den Laufkarten →</div></button>
  <nav class="dock">${['Atlas','Talente','Logbuch · '+(done.size+Object.keys(records).length),'Quellen'].map((t,i)=>`<button onclick="openView('${['places','talents','book','sources'][i]}')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[i]}"/></svg>${t}</button>`).join('')}</nav>`
@@ -518,11 +590,12 @@ function setMetric(key){
  metric=key
  const plate=main.querySelector('.run-plate')
  const aid=plate.querySelector('.aid')
- if(aid)aid.textContent='Beobachten · '+(key==='time'?'Die Dauer ist markiert.':key==='distance'?'Die Distanz ist markiert.':'Distanz und Dauer sind markiert.')
+ if(aid)aid.textContent=talent===1?'Vergleichen · Beide Protokolle nebeneinander.':talent!==0?'Wähle eine Talenthilfe für die Laufkarten.':'Beobachten · '+(key==='time'?'Die Dauer ist markiert.':key==='distance'?'Die Distanz ist markiert.':'Distanz und Dauer sind markiert.')
  plate.querySelectorAll('.distance').forEach(el=>{
   const values=key==='both'?['10 km','60 min']:[key==='time'?'60 min':'10 km']
   el.innerHTML=values.map(v=>talent===0&&current===1?'<mark>'+v+'</mark>':v).join(' · ')
  })
+ plate.querySelectorAll('.compareTable tr').forEach((row,i)=>row.style.visibility=(i===2&&key==='time'||i===3&&key==='distance')?'hidden':'')
  plate.querySelectorAll('.course').forEach(svg=>{
   svg.querySelectorAll('.meter').forEach(el=>el.remove())
   if(key!=='both'){
@@ -974,30 +1047,86 @@ function equipLesson(){
  if(mode===12){
   kit.innerHTML+=`<textarea aria-label="Randnotiz" placeholder="Randnotiz für den Kraftfall …" oninput="memo=this.value">${escapeText(memo)}</textarea>${learned.has(14)?'<button onclick="useSkill(14)">Ins Schreibpult übernehmen</button>':''}`
  }
- if(mode===9&&current===1)main.querySelector('.runs').insertAdjacentHTML('afterend',`<div class="aid"><b>Doppelblick</b><table style="width:100%;text-align:left"><tr><th>Lauf</th><th>Distanz</th><th>Dauer</th></tr><tr><td>A</td><td>10 km</td><td>60 min</td></tr><tr><td>B</td><td>10 km</td><td>60 min</td></tr></table></div>`)
+ if(mode===9&&current===1)main.querySelector('.runFrame').insertAdjacentHTML('afterend',`<div class="aid"><b>Doppelblick</b><table style="width:100%;text-align:left"><tr><th>Lauf</th><th>Distanz</th><th>Dauer</th></tr><tr><td>A</td><td>10 km</td><td>60 min</td></tr><tr><td>B</td><td>10 km</td><td>60 min</td></tr></table></div>`)
  if(mode>=0)article.querySelector('h1').after(kit)
  else article.querySelector('.parts').before(kit)
 }
+
+const avatarKey='athena.asteria.character.v1'
+const garments={
+ cut:['Frisur','Kurz','Locken','Knoten'],
+ hair:['Haarfarbe',['Braun','#4a2d24'],['Schwarz','#201923'],['Kupfer','#a74924'],['Gold','#dca152'],['Silber','#dbd5c6']],
+ skin:['Hautton',['Sand','#e1ae6d'],['Elfenbein','#fed1ac'],['Ocker','#be7b4a'],['Bronze','#905435'],['Umbra','#693827']],
+ cloth:['Gewand',['Zinnober','#af4225'],['Jade','#218274'],['Indigo','#4760ac'],['Purpur','#943f70'],['Leinen','#ffe2a7']]
+}
+const hero={name:'Alexis',cut:0,hair:0,skin:0,cloth:0}
+let portraitSaved=true
+try{
+ const data=JSON.parse(localStorage.getItem(avatarKey)||'{}')
+ if(typeof data.name==='string'&&data.name.trim())hero.name=data.name.trim().slice(0,22)
+ for(const key of Object.keys(garments))if(Number.isInteger(data[key])&&data[key]>=0&&data[key]<garments[key].length-1)hero[key]=data[key]
+}catch{portraitSaved=false}
+function avatarPortrait(look,suffix=''){
+ const tint=key=>garments[key][look[key]+1][1]
+ return `<svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="bronze${suffix}" x2=".28" y2="1"><stop stop-color="#fff1bc"/><stop offset=".36" stop-color="#d89c54"/><stop offset=".67" stop-color="#a55b2e"/><stop offset="1" stop-color="#f8cb7c"/></linearGradient></defs>
+ <circle cx="50" cy="50" r="48" stroke="#57321a" stroke-width="2" fill="url(#bronze${suffix})"/><circle cx="50" cy="50" r="44" stroke="#fff1b8" fill="#153b3e"/><circle cx="50" cy="50" r="40" stroke="#e7b36a" fill="none" stroke-width="2" stroke-dasharray="1 4"/>
+ <path d="M25 79Q42 69 37 53L32 44Q31 24 54 23Q68 25 68 42L74 51L68 53L66 64Q65 67 54 65L56 73L69 81Q49 93 25 79Z" fill="${tint('skin')}" stroke="#67371b" stroke-width="1.6"/>
+ <g fill="${tint('hair')}" stroke="#e9b46b" stroke-width="1.5">
+ ${look.cut===2?'<circle cx="23" cy="51" r="13"/><path d="M22 44Q31 51 18 58M27 48Q31 54 24 61" fill="none" stroke="#fff5c768"/>':''}
+ <path d="${['M31 57Q16 46 27 30T51 18Q71 18 70 40Q58 35 50 42L50 57L42 61L39 48L37 60Z','M32 58Q22 59 23 48Q14 39 24 33Q20 21 32 22Q39 9 50 17Q58 12 64 21Q75 20 74 31Q77 43 65 39Q54 46 48 40L42 56L39 45Z','M30 61Q17 31 37 22Q63 9 70 36Q53 28 44 43L39 61Z'][look.cut]}"/></g>
+ <path d="M25 79L37 67Q46 79 61 74L72 80Q50 96 25 79" fill="${tint('cloth')}" stroke="#ffc77b" stroke-width="2"/>
+ <path d="M57 43L66 44L60 46M60 57L68 56M49 60L56 65L54 69" fill="#653422" stroke="#74361a"/>
+ <g fill="#eac278" stroke="#523318" stroke-width="1">${Array.from({length:6},(_,i)=>`<path transform="rotate(${i*15-60} 49 51)" d="M26 40Q16 35 22 24Q30 28 26 40M26 40Q26 29 38 29Q35 38 26 40"/>`).join('')}</g></svg>`
+}
 function player(){
  return `<button class="player" aria-label="Spielfigur und Leben" onclick="profile()">
- <svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="bronze" x2=".28" y2="1"><stop stop-color="#fff1bc"/><stop offset=".36" stop-color="#d89c54"/><stop offset=".67" stop-color="#a55b2e"/><stop offset="1" stop-color="#f8cb7c"/></linearGradient></defs>
- <circle cx="50" cy="50" r="48" stroke="#57321a" stroke-width="2" fill="url(#bronze)"/><circle cx="50" cy="50" r="44" stroke="#fff1b8" fill="#153b3e"/><circle cx="50" cy="50" r="40" stroke="#e7b36a" fill="none" stroke-width="2" stroke-dasharray="1 4"/>
- <path d="M25 79Q42 69 37 53L32 44Q31 24 54 23Q68 25 68 42L74 51L68 53L66 64Q65 67 54 65L56 73L69 81Q49 93 25 79Z" fill="#e1ae6d" stroke="#67371b" stroke-width="1.6"/>
- <path d="M31 57Q16 46 27 30T51 18Q71 18 70 40Q58 35 50 42L50 57L42 61L39 48L37 60Z" fill="#4a2d24" stroke="#e9b46b" stroke-width="2"/>
- <path d="M25 79L37 67Q46 79 61 74L72 80Q50 96 25 79" fill="#af4225" stroke="#ffc77b" stroke-width="2"/>
- <path d="M57 43L66 44L60 46M60 57L68 56M49 60L56 65L54 69" fill="#653422" stroke="#74361a"/>
- <g fill="#eac278" stroke="#523318" stroke-width="1">${Array.from({length:6},(_,i)=>`<path transform="rotate(${i*15-60} 49 51)" d="M26 40Q16 35 22 24Q30 28 26 40M26 40Q26 29 38 29Q35 38 26 40"/>`).join('')}</g></svg>
- <span class="identity"><small>Asteria · Spielfigur</small>Reisende<span class="life">♥ 100 / 100</span></span></button>
+ ${avatarPortrait(hero)}
+ <span class="identity"><small>Asteria · Spielfigur</small><span class="persona">${escapeText(hero.name)}</span><span class="life">♥ 100 / 100</span></span></button>
  <button class="talk" onclick="party()"><i>▂▅▇</i> Sprachchat · Demo</button>
  <nav class="bar" aria-label="Schnellleiste">${equipped.map((id,j)=>`<button onclick="quick(${j})" title="${talents[j]} · ${id==null?'Talent wählen':skills[id].hint}"><kbd>${j+1}</kbd><b><svg aria-hidden="true" width="100%" viewBox="11 11 78 78"><path d="${icons[id??j*5]}" stroke="currentColor" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></b><span>${id==null?'Wählen':skills[id].name}</span></button>`).join('')}
  <button class="orb" aria-pressed="${glow}" title="Nebel vorübergehend lichten" onclick="orb(this)"><b>✧</b><span>${glow?'Nebel':'Licht'}</span></button></nav>`
 }
+
 function profile(){
  clearCard()
- const box=document.createElement('section')
- box.className='sail'
- box.innerHTML=`<button class="dismiss" onclick="clearCard()" aria-label="Schließen">×</button><div class="kicker">Fiktive Spielfigur</div><strong>Reisende von Asteria</strong><p>Das Leben bleibt immer voll. Ausprobieren kostet nichts.</p><p>${discovered.size} von 12 Regionen erkundet · ${points} Talentpunkte frei</p><p>Die Lichtkugel lässt dich durch den Nebel schauen. Nur Besuche bleiben auf der Karte sichtbar.</p><button onclick="openView('talents')">Talente verteilen</button>`
- document.querySelector('#hud').append(box);box.querySelector('button').focus()
+ const box=document.createElement('dialog')
+ box.className='effigy'
+ box.setAttribute('aria-labelledby','effigy-title')
+ box.innerHTML=`<header><h2 id="effigy-title">Deine Spielfigur</h2><button aria-label="Schließen" onclick="this.closest('dialog').close()">×</button></header>
+ <div class="likeness"><div class="cameo"></div><div><label>Name in Asteria<input maxlength="22" placeholder="Alexis" autocomplete="off"></label></div></div>
+ ${Object.entries(garments).map(([key,[label,...list]])=>`<div class="palette" role="group" aria-label="${label}"><span>${label}</span>${list.map((choice,i)=>`<button data-look="${key}" data-option="${i}" ${key==='cut'?'':`class="dye" style="--dye:${choice[1]}" aria-label="${choice[0]}" title="${choice[0]}"`}>${key==='cut'?choice:''}</button>`).join('')}</div>`).join('')}
+ <p>${discovered.size} von 12 Regionen erkundet · ${points} Talentpunkte frei</p>
+ <p>Das Leben bleibt immer voll. Ausprobieren kostet nichts. Die Lichtkugel lässt dich durch den Nebel schauen. Nur Besuche bleiben auf der Karte sichtbar.</p>
+ <p role="status" class="saveState"></p><footer><button class="skillsLink">Talente verteilen</button><button class="apply" onclick="this.closest('dialog').close()">Fertig</button></footer>`
+ const name=box.querySelector('input'),hud=document.querySelector('#hud .player')
+ name.value=hero.name
+ function paint(){
+  box.querySelector('.cameo').innerHTML=avatarPortrait(hero,'Preview')
+  for(const btn of box.querySelectorAll('[data-look]')){
+   const active=hero[btn.dataset.look]===Number(btn.dataset.option)
+   btn.setAttribute('aria-pressed',String(active))
+   if(btn.classList.contains('dye'))btn.textContent=active?'✓':''
+  }
+  box.querySelector('.saveState').textContent=portraitSaved?'Deine Figur wird in diesem Browser gespeichert.':'Speichern nicht möglich. Die Figur bleibt bis zum Neuladen erhalten.'
+ }
+ function update(){
+  try{localStorage.setItem(avatarKey,JSON.stringify(hero));portraitSaved=true}catch{portraitSaved=false}
+  hud.querySelector('.persona').textContent=hero.name
+  hud.querySelector('svg').outerHTML=avatarPortrait(hero)
+  paint()
+ }
+ box.addEventListener('click',event=>{
+  const button=event.target.closest('[data-look]')
+  if(!button)return
+  hero[button.dataset.look]=Number(button.dataset.option)
+  update()
+ })
+ name.oninput=()=>{hero.name=name.value.trim()||'Alexis';update()}
+ name.onblur=()=>{name.value=hero.name}
+ box.querySelector('.skillsLink').onclick=()=>{box.close();openView('talents')}
+ box.onclose=()=>box.remove()
+ document.body.append(box)
+ paint();box.showModal()
 }
 function orb(el){
  glow=!glow;world.classList.toggle('orblight',glow)
@@ -1083,24 +1212,63 @@ const insights={}, records={}, attempts={}, talents=['Beobachten','Vergleichen',
 function support(){
  const modes=(current===1?[0,1]:current===3?[2]:[]).filter(i=>learned.has(5*i))
  if(!modes.length)return ''
- return `<div class="kicker">Talenthilfe · ${modes.includes(talent)?talents[talent]+' aktiv':'frei wählbar'}</div><div class="tools">${modes.map(i=>`<button aria-pressed="${talent===i}" data-aid="${i}" onclick="talent=talent===${i}?-1:${i};render()">${talents[i]}</button>`).join('')}</div>`
+ return `<div class="aidDock"><strong>Talenthilfe</strong>${modes.map(i=>`<button aria-pressed="${talent===i}" data-aid="${i}" onclick="switchAid(${i})">${talents[i]}</button>`).join('')}</div>`
+}
+function switchAid(id){
+ talent=talent===id?-1:id
+ main.querySelectorAll('[data-aid]').forEach(el=>el.setAttribute('aria-pressed',String(+el.dataset.aid===talent)))
+ if(current===3){main.querySelector('.stems').hidden=talent!==2;return}
+ const plate=main.querySelector('.run-plate')
+ plate.classList.toggle('compare',talent===1)
+ setMetric(metric)
 }
 function applyTalent(){
  if((current===0||current===1)&&main.querySelector('[data-metric]'))setMetric(metric)
  if(current===1){
  const box=main.querySelector('.runs')
- if(talent===0){
-
- box.insertAdjacentHTML('beforebegin','<div class="aid"></div>');setMetric(metric)
+ const frame=document.createElement('div')
+ frame.className='runFrame'
+ box.before(frame);frame.append(box)
+ frame.insertAdjacentHTML('beforebegin','<div class="aid" aria-live="polite"></div>')
+ frame.insertAdjacentHTML('beforeend',`<div class="compareTable"><table style="width:100%;text-align:left"><tr><th>Merkmal</th><th>Lauf A</th><th>Lauf B</th></tr><tr><td>Strecke</td><td>flach</td><td>flach</td></tr><tr><td>Distanz</td><td>10 km</td><td>10 km</td></tr><tr><td>Dauer</td><td>60 min</td><td>60 min</td></tr>${shown[2]?'<tr><td>Erleben</td><td>'+runs[6]+'</td><td>'+runs[7]+'</td></tr>':''}</table></div>`)
+ frame.closest('.run-plate').classList.toggle('compare',talent===1)
+ setMetric(metric)
  }
- if(talent===1)box.outerHTML=`<div class="aid"><b>Vergleichen</b><table style="width:100%;text-align:left"><tr><th>Merkmal</th><th>Lauf A</th><th>Lauf B</th></tr><tr><td>Strecke</td><td>flach</td><td>flach</td></tr><tr><td>Distanz</td><td>10 km</td><td>10 km</td></tr><tr><td>Dauer</td><td>60 min</td><td>60 min</td></tr>${shown[2]?'<tr><td>Erleben</td><td>'+runs[6]+'</td><td>'+runs[7]+'</td></tr>':''}</table></div>`
- }
- if(current===3&&talent===2)main.querySelector('textarea').insertAdjacentHTML('beforebegin','<div class="aid"><b>Begründen</b><br>Im Protokoll steht …<br>Beobachtet wurde …<br>Offen bleibt …</div>')
+ if(current===3)main.querySelector('textarea').insertAdjacentHTML('beforebegin','<div class="aid stems" '+(talent===2?'':'hidden')+'><b>Begründen</b><br>Im Protokoll steht …<br>Beobachtet wurde …<br>Offen bleibt …</div>')
 }
 </script>
 
 
 <style>
+.aidDock{position:sticky;top:8px;z-index:5;display:flex;align-items:center;justify-content:center;gap:6px;padding:7px;background:#102e2d;border:1px solid #deb876;box-shadow:0 3px 12px #33190040;scroll-margin-top:12px}
+.copy .aidDock strong{color:#ffe7ab;font:17px Georgia;margin-right:auto;padding-left:8px}
+.aidDock button{background:#163b39;color:#fff4d8;border-color:#967950;padding:7px 10px;font:16px Georgia;min-height:44px}
+.aidDock button[aria-pressed=true]{background:#ffdf9d;color:#302310}
+.runFrame{display:grid;align-items:center}
+.runFrame>*{grid-area:1/1;min-width:0}
+.compareTable{visibility:hidden;overflow-wrap:anywhere}
+.compareTable table{border-collapse:collapse;table-layout:fixed}
+.compareTable :is(th,td){padding:8px 4px;border-bottom:1px solid #b59866}
+.compareTable th{color:#ffe5ad;background:#1a4542}
+.compare .compareTable{visibility:visible}
+.compare .runs{visibility:hidden}
+.run-plate .axis{display:block;min-height:3em}
+.run-plate .aid{min-height:4.5em;margin:4px 0;padding:9px 12px}
+.read .copy :is(button,input,summary,textarea,.response){scroll-margin-top:90px}
+@media(max-width:850px){
+ .aidDock{top:6px;scroll-margin-top:10px}
+ .read .copy :is(button,input,summary,textarea,.response){scroll-margin-top:136px}
+}
+@media(max-width:640px){
+ .aidDock{gap:4px;padding:5px}
+ .copy .aidDock strong{font:13px Georgia;padding:0}
+ .aidDock button{font:14px Georgia;padding:5px}
+ .run-plate .axis{min-height:3.2em}
+ .run-plate .aid{font-size:14px;min-height:4.6em}
+ .compareTable{font-size:14px}
+}
+@media(max-width:385px){.copy .aidDock strong{display:none}.run-plate .aid{min-height:6em}}
+@media(max-height:450px){.aidDock{position:relative;top:0}}
 .run-plate{container-type:inline-size;margin:1em 0 1.25em;color:#35281c;font:16px/1.45 "Segoe UI",sans-serif}
 .run-plate .run-note{display:block;color:inherit;font:600 14px/1.4 "Segoe UI",sans-serif}
 .run-plate .runs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0}
@@ -1204,6 +1372,7 @@ moreLesson.edit=el=>{
 moreLesson.check=el=>{
  const area=el.closest('[data-voyage]'),id=area.dataset.voyage
  states[id].seen=true
+ if(id==='ch01-l02'&&states[id].value==='1')questXP.win('q-ch01-04')
  area.lastElementChild.innerHTML=feedback(id)
  el.disabled=true
 }
@@ -1283,7 +1452,7 @@ function anatomy(){
  <p>Schulterblattkonturen aus ATHENA, shoulder-geometry.json 0.1.0. Die Drehung und Markierungen sind eigenständige Entwürfe. Keine unabhängige Fachfreigabe.</p>
  </details></section></div>`
 }
-anatomy.guess=(button,yes)=>{button.parentElement.nextElementSibling.textContent=yes?"Richtig. Der untere Winkel bewegt sich nach außen, hier nach rechts.":"Links liegt hier die Körpermitte. Der untere Winkel bewegt sich nach außen, also nach rechts."}
+anatomy.guess=(button,yes)=>{if(yes)questXP.win('scapula-direction');button.parentElement.nextElementSibling.textContent=yes?"Richtig. Der untere Winkel bewegt sich nach außen, hier nach rechts.":"Links liegt hier die Körpermitte. Der untere Winkel bewegt sich nach außen, also nach rechts."}
 anatomy.control=(el,action)=>{
  const root=el.closest('.osteon'),slider=root.querySelector('input[type=range]'),play=root.querySelector('.bone-play')
  const reduce=matchMedia('(prefers-reduced-motion: reduce)')
@@ -1419,13 +1588,13 @@ function options(items){
 }
 function reveal(label,feedback){
  if(shown[step]) return `<div class="response" tabindex="-1" role="status">${feedback}</div><button onclick="resetStep()">Neu ansehen</button>`
- return `<button id="show" class="primary" onclick="shown[step]=true;render();document.querySelector('.response').focus()" ${(step===5?!answer.trim():picks[step]==null)?'disabled':''}>${label}</button>`
+ return `<button id="show" class="primary" onclick="shown[step]=true;questXP.answer(step,picks[step]);render();const feedback=document.querySelector('.response');feedback.focus({preventScroll:true});feedback.scrollIntoView({block:'nearest'})" ${(step===5?!answer.trim():picks[step]==null)?'disabled':''}>${label}</button>`
 }
 function body(){
  const [choice,free]=q
  if(step===1)return diagram()+'<button class="primary" onclick="visit(1)">Läufe vergleichen →</button><details><summary>Originaltext · Was wurde eigentlich gemessen?</summary>'+text[0]+'</details>'
  if(step===2){
- const cards=talent===1?visualRuns():diagram()
+ const cards=diagram()
  const [intro,end]=text[1].split('<p>[[interaction:int-ch01-load]]</p>')
  return cards+'<details><summary>Vollständiger Lerntext · S05 und S06</summary>'+text[0]+intro+(shown[2]?end:'')+text[2]+text[3]+'</details>'+'<strong>'+runs[1]+'</strong>'+options(runs.slice(2,5))+reveal('Reaktionen aufdecken',runs[8+picks[2]])+(shown[2]?`<details ${reflection?'open':''} ontoggle="if(this.isConnected)reflection=this.open"><summary>${runs[11]}</summary>Weitere Aufgabenmerkmale, Kontext und Erfassung des Erlebens. Keine dieser Fragen beweist eine Ursache.</details>`+end:'')
  }
@@ -1440,7 +1609,7 @@ function resetStep(){
  if(step===5){answer='';checks.clear()}
  if(step===2)reflection=false
  render()
- main.querySelector('input,textarea')?.focus()
+ main.querySelector('[name=choice],textarea[aria-label]')?.focus({preventScroll:true})
 }
 </script>
 <script>
@@ -1527,7 +1696,7 @@ function weekly(){
  <h1>${odd?'Post von der Laufbahn':'Botschaft vom Forum'}</h1>
  <div class="copy">${odd?'<p>Fiktives Beispiel · Lauf A und B jeweils 10 km in 60 Minuten auf flacher Strecke.</p>':''}
  <p>${odd?runs[1]:q[0].prompt}</p>
- ${choices.map((s,i)=>`<label><input type="radio" name="weekly" ${selected===i?'checked':''} ${records[week]?'disabled':''} onchange="attempts[week]=${i};render()">${s}</label>`).join('')}</div>
+ ${choices.map((s,i)=>`<label><input type="radio" name="weekly" ${selected===i?'checked':''} ${records[week]?'disabled':''} onchange="attempts[week]=${i};questXP.answer(week%2?2:4,${i});render()">${s}</label>`).join('')}</div>
  ${feedback?`<div class="response" role="status">${feedback}${odd?'<br>Lauf A · '+runs[6]+' Lauf B · '+runs[7]:''}</div>`:''}
  ${records[week]?'<strong>✓ Wochenquest im Logbuch</strong>':selected==null?'':(odd||selected===1)?'<button class="primary" onclick="saveWeek()">Ins Logbuch übernehmen</button>':'Du kannst eine andere Antwort ausprobieren.'}
  <button class="later" onclick="week++;openView('week')">Nächste Woche simulieren →</button><small>Zwei Fälle wechseln sich ab. Deine Einträge bleiben bis zum Neuladen erhalten.</small></article></div>`
@@ -1558,7 +1727,7 @@ function render(){
  else if(view==='anatomy'){main.innerHTML=anatomy();boneTools()}
  else if(view==='week')main.innerHTML=weekly()
  else{
- main.innerHTML=`<div class="stage">${courier(scene.intro)}<article class="scrollcase"><div class="kicker">Lektion 1 · ${places[current]}</div><h1>${scene.title}</h1><div class="copy">${current===2?(shown[2]?'':'<button onclick="visit(1)">Zum Laufvergleich ↗</button>')+'<details><summary>Originaltext · Heute ist nicht langfristig [S06]</summary>'+text[2]+'</details>':''}${current===3?support():''}${body()}${current===1?support():''}${sectionLinks()}<div class="entry"><div class="kicker">Logbuch · freiwillig</div><label for="note">${scene.prompt}</label><textarea id="note" oninput="drafts[current]=this.value;this.nextElementSibling.disabled=!this.value.trim();this.nextElementSibling.textContent='Notiz eintragen'"></textarea><button onclick="record()" ${drafts[current]?.trim()?'':'disabled'}>${notes[current]&&notes[current]===drafts[current]?.trim()?'Eingetragen ✓':'Notiz eintragen'}</button></div><button class="primary" onclick="openView('map')">← Zur Stadtkarte</button></div></article></div>`
+ main.innerHTML=`<div class="stage">${courier(scene.intro)}<article class="scrollcase"><div class="kicker">Lektion 1 · ${places[current]}</div><h1>${scene.title}</h1><div class="copy">${current===2?(shown[2]?'':'<button onclick="visit(1)">Zum Laufvergleich ↗</button>')+'<details><summary>Originaltext · Heute ist nicht langfristig [S06]</summary>'+text[2]+'</details>':''}${[1,3].includes(current)?support():''}${body()}${sectionLinks()}<div class="entry"><div class="kicker">Logbuch · freiwillig</div><label for="note">${scene.prompt}</label><textarea id="note" oninput="drafts[current]=this.value;this.nextElementSibling.disabled=!this.value.trim();this.nextElementSibling.textContent='Notiz eintragen'"></textarea><button onclick="record()" ${drafts[current]?.trim()?'':'disabled'}>${notes[current]&&notes[current]===drafts[current]?.trim()?'Eingetragen ✓':'Notiz eintragen'}</button></div><button class="primary" onclick="openView('map')">← Zur Stadtkarte</button></div></article></div>`
  applyTalent()
  equipLesson()
  if(step===5)main.querySelector('textarea[aria-label="Deine Antwort"]').value=answer

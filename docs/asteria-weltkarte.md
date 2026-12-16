@@ -49,3 +49,21 @@ Nur besuchte Regions-IDs landen unter `athena.asteria.explored.v1` im
 lokalen Browserspeicher. Ein anderes Profil oder ein anderer Dateipfad
 kann eine eigene Erkundung beginnen. Ohne Speicher bleibt der Nebelstatus
 für die offene Sitzung erhalten. Der Lernstand der Produkt-App bleibt getrennt.
+
+## Wege und Spielstand
+
+Die Kurven in `harborStreets` folgen den Straßen im Hafen in Weltkoordinaten.
+Beim Zoomen gilt für Bild und Wege dieselbe Transformation. Querverweise sind
+über die Ortsauswahl erreichbar. Neue Wege erst mit der jeweiligen Illustration
+zeichnen. Die Kapitelreihenfolge allein beschreibt keine Straße.
+
+Flaggen kennzeichnen Hauptquests, Sterne Nebenquests. Ein grüner Haken zeigt,
+dass alle XP-Aufgaben am Ort gelöst sind. Die Schulterprobe ist ein zusätzliches
+Modell außerhalb der 93 Lehrplanorte. Pro richtiger Lösung einer neuen
+Aufgaben-ID gibt es zehn XP. Dieselbe Aufgabe in der Wochenquest zählt nur einmal.
+Freitext und Notizen werden nicht bewertet.
+
+`athena.asteria.quest-xp.v1` speichert gelöste IDs und
+`athena.asteria.character.v1` den gewählten Namen und das Aussehen lokal.
+Ohne Browserspeicher gilt der Stand nur für die Sitzung. Talente, Notizen
+und Antworten bleiben auch mit Speicher auf die Sitzung beschränkt.

@@ -172,3 +172,20 @@ Vorgängers zurückerhalten. Gegenprobe über die Leiste, Lichtwechsel und
 Stummschaltung im simulierten Sprachchat ausprobiert. Das getrennte
 Agentenreview bestätigte nach der Korrektur die übereinstimmenden Symbole
 in Leiste und Baum sowie die freie Überschrift in der mobilen Ansicht.
+
+### Asteria · Laufbahn und Questabschlüsse · 16.12.2026
+
+Beim Wechsel von Vergleichen zu Beobachten sprang die Hilfe in Chromium
+um 218 px bei 1440 px Breite und 450 px bei 390 px. Nach dem Umbau blieb
+die Oberkante bei 342 bzw. 425 px, der Fokus auf dem betätigten Schalter.
+Auch Achse und Aufdeckknopf behielten beim Umschalten ihre Position.
+
+Desktop mit leerem Profil, Hauptquest an der Laufbahn von 0 auf 20 XP,
+Nebenquest Schulterprobe auf 30 XP. Flagge und Stern wechselten zu Haken.
+Nach Neuladen und erneutem Lösen beider Quests weiterhin 30 XP, keine erneute
+Gewinnmeldung. Die Figur behielt ihren Namen. Separater mobiler Forumfall
+mit korrekter Antwort und sichtbaren +10 XP.
+
+Getrenntes Agentenreview der Hafenwege, Symbole, Spielfigur und Talenthilfe.
+Die Nachsicht bestätigte sichtbare Auswahlfarben und freie Marker im mobilen
+Ausschnitt. Randmarker erscheinen beim Verschieben in den freien Kartenbereich.
