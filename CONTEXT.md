@@ -9,11 +9,13 @@ für Lerninhalte, Gestaltung und Prüfung.
 **Design Lab (D0)**: Explorationsumgebung vor der Produktimplementierung, in der dieselben Lerninhalte in unterschiedlichen Gestaltungen ausprobiert werden.
 _Vermeiden_: Produktplattform, M0 als Bezeichnung für das Labor.
 
-**Pilotlektion**: „Gleiche Aufgabe, andere Reaktion“, die erste von drei verfügbaren
+**Pilotlektion**: „Gleiche Aufgabe, andere Reaktion“, die erste von 27 verfügbaren
 Produktlektionen und die gemeinsame Textgrundlage der Designentwürfe.
 
-**Asteria** bezeichnet die Spielwelt der Produkt-App. Die drei Lektionen im
-Hafenviertel teilen sich mit der Bibliothek die Versuche und den Lesestatus.
+**Asteria** bezeichnet die Spielwelt der Produkt-App. Die Bibliothek öffnet
+alle 27 Lektionen und vier Nebenquests aus Akt I. Die ersten drei Lektionen
+haben zusätzlich eine eigene Lesefassung mit gemeinsamen Versuchen und
+Lesemarkierungen. Die weiteren Fälle speichern ihren Stand im Spielstand.
 Figur, Talente, Notizen und Erkundung gehören zum lokalen SQLite-Spielstand.
 
 **Prototyp**: eigenständiger, vorläufiger Entwurf. Die Offline-Datei speichert

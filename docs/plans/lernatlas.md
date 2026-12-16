@@ -18,8 +18,8 @@ Alle Orte, Figuren, Fälle und Beispielwerte sind fiktiv. Die Motive beschreiben
 
 ## Orientierung
 
-- **Jetzt einsteigen** · In der [lokalen App](http://127.0.0.1:3000) sind die ersten drei Einheiten von [Kapitel 1](#ch01) verfügbar. Die [Laufkarten](../../content/ch01/01_LOAD.md), der [Krafttest](../../content/ch01/02_ADAPTATION.md) und die [Progressionsfrage](../../content/ch01/05_PROGRESSION.md) stehen auch als Text im Repository. Die Interaktion gehört zur App.
-- **Am bisherigen Ende** · Schreib nach der dritten Einheit eine neue Schlagzeile. Ergänze eine Frage zur Zielgröße und eine zur Vergleichbarkeit. Lege die Notiz unter `ch01-l03` ab. Dort geht es nach Veröffentlichung weiter. Bis dahin kannst du im [Quellenregister](../../research/SOURCES.md) nachsehen, wie weit ein Beleg zu [C15 oder C17](../../research/CLAIM_MAP.md) deine Formulierung trägt.
+- **Jetzt einsteigen** · In [Asteria](../betrieb.md) sind die vier Kapitel von Akt I mit 27 Einheiten und vier Nebenquests frei zugänglich. Der Atlas führt dich direkt zu jeder Station.
+- **Aktfinale** · Das Orakel der Gewissheit prüft deine Urteile über Darias Training. Du findest es im Atlas und im Kolosseum. Alle acht Fragen bleiben freiwillig.
 - **Unterbrechen** · Ein Lesezeichen passt auf eine Zeile. Beispiel „`ch05-l03` · Die Last kenne ich, die Anstrengung habe ich nur vermutet · weiter am Spiegelhof“. Notiere die ID, deinen letzten Gedanken und die nächste offene Frage. Nach einer Pause suchst du die ID im Dokument, versuchst die Rückkehrfrage des Kapitels ohne Hilfe und entscheidest selbst, ob du zurückblätterst.
 - **Abbiegen** · Der Hauptpfad empfiehlt eine Reihenfolge. Eine Nebenquest führt zum Abzweig zurück. Ein Querverweis bringt dich direkt zu einer verwandten Frage. Kein Abstecher ist Pflicht, kein früheres Ergebnis sperrt veröffentlichte Inhalte. Gelesen, geübt und nach einer Pause selbst erklärt bleiben getrennte Notizen. Es gibt keine Fristen und keine verlorenen Serien.
 
@@ -53,12 +53,12 @@ Wie viel gibt Darias Protokoll her? Der [Acht-Einheiten-Plan](ch01-five-minute-l
 | ch01-l01 | Laufbahn am Kai | Gleiche Aufgabe, andere Reaktion | Erst Distanz und Dauer vergleichen, dann die Reaktionen aufdecken. Im Kraftfall den Unterschied zwischen akutem Erleben und langfristiger Aussage erklären. | Weg | ch06-l02 | verfügbar |
 | ch01-l02 | Forum | Anpassung braucht eine Zielgröße | Ziel, Testaufgabe und Beobachtung verbinden. Zwei Schlagzeilen über Kraftleistung und Muskelgröße am selben Testergebnis prüfen. | Weg | ch05-l01 | verfügbar |
 | ch01-l05 | Hafenarchiv | Progression ohne Tagesrekord | Plan und Tageswert getrennt notieren. Benennen, welche konkrete Änderung und welcher Zielverlauf im Text offenbleiben. | Weg | ch05-l05 | verfügbar |
-| ch01-l03 | Palästra | Tagesleistung ist keine Trendlinie | Acht statt zehn Wiederholungen als Tagesbefund beschreiben, Erleben getrennt erfragen und zwei Fragen zu Ausführung und Kontext stellen. | Weg | ch07-l03 | geplant |
-| ch01-l06 | Badehaus | Muskelkater ist kein Wachstumszertifikat | Beide Meldungen redigieren, Wachstum sei bei Muskelkater sicher und ohne ihn ausgeschlossen. Eine passendere Beobachtung benennen. | Weg | ch05-l01 | geplant |
-| ch01-l04 | Gerichtshof | Beobachtung, Hypothese, Behauptung | Drei Aussagen nach ihrem Anspruch sortieren. Aus der behaupteten Ursache eine prüfbare Vermutung machen. | Weg | ch10-l04 | geplant |
-| ch01-l07 | Waage am Zoll | Vergleichbarkeit und Verlauf | Bedingungen wiederholter Messungen vergleichen und einen zu starken Vorher-nachher-Schluss korrigieren. | Weg | ch10-l03 | geplant |
-| ch01-l08 | Leuchtturm | Kapiteltransfer | Im Fall `t-ch01-01` die einmalige Minderleistung einordnen, zwei Klärungsfragen stellen und den Schluss zum Muskelaufbau begrenzen, ohne das Laufen pauschal zu verurteilen oder zu entlasten. | Transfer | ch07-l01 | geplant |
-| ch01-x01 | Druckerei | Hermes hat nur eine Zeile Platz | Darias Meldung auf zwölf Wörter kürzen. Welche Unsicherheit muss auch in der Kurzfassung erkennbar bleiben? | Extra ch01-l05 | ch11-l02 | geplant |
+| ch01-l03 | Palästra | Tagesleistung ist keine Trendlinie | Acht statt zehn Wiederholungen als Tagesbefund beschreiben, Erleben getrennt erfragen und zwei Fragen zu Ausführung und Kontext stellen. | Weg | ch07-l03 | verfügbar |
+| ch01-l06 | Badehaus | Muskelkater ist kein Wachstumszertifikat | Beide Meldungen redigieren, Wachstum sei bei Muskelkater sicher und ohne ihn ausgeschlossen. Eine passendere Beobachtung benennen. | Weg | ch05-l01 | verfügbar |
+| ch01-l04 | Gerichtshof | Beobachtung, Hypothese, Behauptung | Drei Aussagen nach ihrem Anspruch sortieren. Aus der behaupteten Ursache eine prüfbare Vermutung machen. | Weg | ch10-l04 | verfügbar |
+| ch01-l07 | Waage am Zoll | Vergleichbarkeit und Verlauf | Bedingungen wiederholter Messungen vergleichen und einen zu starken Vorher-nachher-Schluss korrigieren. | Weg | ch10-l03 | verfügbar |
+| ch01-l08 | Leuchtturm | Kapiteltransfer | Im Fall `t-ch01-01` die einmalige Minderleistung einordnen, zwei Klärungsfragen stellen und den Schluss zum Muskelaufbau begrenzen, ohne das Laufen pauschal zu verurteilen oder zu entlasten. | Transfer | ch07-l01 | verfügbar |
+| ch01-x01 | Druckerei | Hermes hat nur eine Zeile Platz | Darias Meldung auf zwölf Wörter kürzen. Welche Unsicherheit muss auch in der Kurzfassung erkennbar bleiben? | Extra ch01-l05 | ch11-l02 | verfügbar |
 
 **Wiedereinstieg** · Welche Angabe hast du im Tagebuch gelesen, welche nur ergänzt? Hol die beiden Fassungen der Schlagzeile hervor. Für den Transfer helfen nach dem eigenen Versuch die Kriterien der [Aufgabenbank](../../content/ch01/05_QUESTIONS.md).
 
@@ -70,13 +70,13 @@ Was verbindet das Ende eines Satzes mit der Schlussrunde im Stadion? Nimm aus de
 
 | ID | Ort | Einheit | Lernziel und Aufgabe | Pfad | Quer | Status |
 |---|---|---|---|---|---|---|
-| ch04-l01 | Signalposten | Vom Signal zur Bewegung | An einer Armbewegung Nerv, Muskel und Gelenkaktion in eine Funktionskette einordnen. | Weg | ch02-l03 | geplant |
-| ch04-l02 | Münzhof | Wofür ATP steht | In einem kommentierten Ablauf Energiebedarf der Muskelarbeit und Wiederbereitstellung von ATP unterscheiden. | Weg | ch08-l03 | geplant |
-| ch04-l03 | Drei Bögen | Gleichzeitig statt nacheinander | Überlappende Beiträge zur Energiebereitstellung für unterschiedliche Belastungsverläufe qualitativ skizzieren. Die Grenzen schematischer Kurven markieren. | Weg | ch06-l03 | geplant |
-| ch04-l04 | Pumpenhaus | Der Weg des Sauerstoffs | Atmung, Transport durch den Kreislauf und Nutzung im Muskel an einer Wegskizze verbinden. | Weg | ch06-l02 | geplant |
-| ch04-l05 | Aussichtsterrasse | Ein Atemzug, zwei Zeitskalen | Akute Kreislaufreaktionen von Fragen zu längerfristigen Anpassungen trennen und die jeweils nötigen Beobachtungen wählen. | Weg | ch01-l02 | geplant |
-| ch04-l06 | Überlauf | Satz und Schlussrunde | Zwei Belastungsprofile als zweiteilige Bildreportage erklären. Intensität, Dauer und beteiligte Prozesse verknüpfen, individuelle Anteile offenlassen. | Transfer | ch05-l02 | geplant |
-| ch04-x01 | Mosaikbrunnen | Das falsche Schaubild | Bei einer Darstellung mit drei nacheinander geleerten Tanks die irreführende Stelle markieren und eine bessere Bildlegende verfassen. | Extra ch04-l03 | ch08-l01 | geplant |
+| ch04-l01 | Signalposten | Vom Signal zur Bewegung | An einer Armbewegung Nerv, Muskel und Gelenkaktion in eine Funktionskette einordnen. | Weg | ch02-l03 | verfügbar |
+| ch04-l02 | Münzhof | Wofür ATP steht | In einem kommentierten Ablauf Energiebedarf der Muskelarbeit und Wiederbereitstellung von ATP unterscheiden. | Weg | ch08-l03 | verfügbar |
+| ch04-l03 | Drei Bögen | Gleichzeitig statt nacheinander | Überlappende Beiträge zur Energiebereitstellung für unterschiedliche Belastungsverläufe qualitativ skizzieren. Die Grenzen schematischer Kurven markieren. | Weg | ch06-l03 | verfügbar |
+| ch04-l04 | Pumpenhaus | Der Weg des Sauerstoffs | Atmung, Transport durch den Kreislauf und Nutzung im Muskel an einer Wegskizze verbinden. | Weg | ch06-l02 | verfügbar |
+| ch04-l05 | Aussichtsterrasse | Ein Atemzug, zwei Zeitskalen | Akute Kreislaufreaktionen von Fragen zu längerfristigen Anpassungen trennen und die jeweils nötigen Beobachtungen wählen. | Weg | ch01-l02 | verfügbar |
+| ch04-l06 | Überlauf | Satz und Schlussrunde | Zwei Belastungsprofile als zweiteilige Bildreportage erklären. Intensität, Dauer und beteiligte Prozesse verknüpfen, individuelle Anteile offenlassen. | Transfer | ch05-l02 | verfügbar |
+| ch04-x01 | Mosaikbrunnen | Das falsche Schaubild | Bei einer Darstellung mit drei nacheinander geleerten Tanks die irreführende Stelle markieren und eine bessere Bildlegende verfassen. | Extra ch04-l03 | ch08-l01 | verfügbar |
 
 **Wiedereinstieg** · Welche zwei Vorgänge würdest du im Profil gleichzeitig einzeichnen? Nimm die letzte Skizze und ergänze die fehlende Verbindung.
 
@@ -88,14 +88,14 @@ Zwei Programme haben gleich viele Sätze. Reicht das für ein Urteil? Der Kraftt
 
 | ID | Ort | Einheit | Lernziel und Aufgabe | Pfad | Quer | Status |
 |---|---|---|---|---|---|---|
-| ch05-l01 | Wettkampfportal | Stärker oder größer | Für Testleistung und Muskelgröße getrennte Zielgrößen und passende Beobachtungen auswählen. | Weg | ch01-l02 | geplant |
-| ch05-l02 | Gewichthalle | Schwer im Verhältnis wozu | Absolute und relative Last an zwei Protokollen unterscheiden und die Bezugsgröße angeben. | Weg | ch04-l01 | geplant |
-| ch05-l03 | Spiegelhof | Wie viel wäre noch gegangen | Anstrengungsbewertung und geschätzte Wiederholungen in Reserve lesen. Messwert, Selbstauskunft und Unsicherheit kennzeichnen. | Weg | ch06-l02 | geplant |
-| ch05-l04 | Satzarchiv | Was als Volumen zählt | Sätze, Wiederholungen und bewegte Last in zwei Zählweisen vergleichen. Zeigen, welche Information über Pausen dabei fehlt. | Weg | ch10-l03 | geplant |
-| ch05-l05 | Stufenbau | Zwei Arten der Progression | In zwei vorgegebenen Verläufen Laständerung und Wiederholungsänderung erkennen und vom erreichten Ergebnis trennen. | Weg | ch01-l05 | geplant |
-| ch05-l06 | Gerätehof | Welche Bewegung wird geprüft | Gelenkaktion, Bewegungsumfang und Lage der Last bei zwei Übungsvarianten beschreiben. Eine offene Hebelfrage formulieren. | Weg | ch03-l02 | geplant |
-| ch05-l07 | Schiedsrichterloge | Zwei Gutachten für denselben Vergleich | Zwei fiktive Programme je nach Ziel beurteilen. Je eine relevante Differenz, eine unbekannte Größe und eine Grenze des Urteils nennen. | Transfer | ch07-l01 | geplant |
-| ch05-x01 | Bildhauerbank | Das fehlende Gelenk | Eine Bewegungsbeschreibung ohne Übungsnamen verfassen und an einer zweiten Ansicht überprüfen. | Extra ch05-l06 | ch02-l01 | geplant |
+| ch05-l01 | Wettkampfportal | Stärker oder größer | Für Testleistung und Muskelgröße getrennte Zielgrößen und passende Beobachtungen auswählen. | Weg | ch01-l02 | verfügbar |
+| ch05-l02 | Gewichthalle | Schwer im Verhältnis wozu | Absolute und relative Last an zwei Protokollen unterscheiden und die Bezugsgröße angeben. | Weg | ch04-l01 | verfügbar |
+| ch05-l03 | Spiegelhof | Wie viel wäre noch gegangen | Anstrengungsbewertung und geschätzte Wiederholungen in Reserve lesen. Messwert, Selbstauskunft und Unsicherheit kennzeichnen. | Weg | ch06-l02 | verfügbar |
+| ch05-l04 | Satzarchiv | Was als Volumen zählt | Sätze, Wiederholungen und bewegte Last in zwei Zählweisen vergleichen. Zeigen, welche Information über Pausen dabei fehlt. | Weg | ch10-l03 | verfügbar |
+| ch05-l05 | Stufenbau | Zwei Arten der Progression | In zwei vorgegebenen Verläufen Laständerung und Wiederholungsänderung erkennen und vom erreichten Ergebnis trennen. | Weg | ch01-l05 | verfügbar |
+| ch05-l06 | Gerätehof | Welche Bewegung wird geprüft | Gelenkaktion, Bewegungsumfang und Lage der Last bei zwei Übungsvarianten beschreiben. Eine offene Hebelfrage formulieren. | Weg | ch03-l02 | verfügbar |
+| ch05-l07 | Schiedsrichterloge | Zwei Gutachten für denselben Vergleich | Zwei fiktive Programme je nach Ziel beurteilen. Je eine relevante Differenz, eine unbekannte Größe und eine Grenze des Urteils nennen. | Transfer | ch07-l01 | verfügbar |
+| ch05-x01 | Bildhauerbank | Das fehlende Gelenk | Eine Bewegungsbeschreibung ohne Übungsnamen verfassen und an einer zweiten Ansicht überprüfen. | Extra ch05-l06 | ch02-l01 | verfügbar |
 
 **Wiedereinstieg** · Worauf bezog sich das Wort „schwer“ in deinem letzten Vergleich? Such die Bezugsgröße im Protokoll.
 
@@ -107,13 +107,13 @@ Die Uhr meldet etwas anderes als die Läuferin. Übersetze zunächst beide Aussa
 
 | ID | Ort | Einheit | Lernziel und Aufgabe | Pfad | Quer | Status |
 |---|---|---|---|---|---|---|
-| ch06-l01 | Starttor | Eine Strecke, mehrere Fragen | Tempo, Dauer und Umfang aus zwei Laufprotokollen rekonstruieren und die Vergleichsfrage festlegen. | Weg | ch01-l01 | geplant |
-| ch06-l02 | Sprechtribüne | Puls, Tempo und Erleben | Äußere Leistung, physiologische Reaktion und subjektive Intensität nebeneinanderstellen. Eine Abweichung als Rückfrage formulieren. | Weg | ch04-l04 | geplant |
-| ch06-l03 | Grenzsteine | Wo beginnt eine Zone | Für zwei Schwellen- und Zonenmodelle die jeweilige Bezugsgröße ermitteln und Grenzen der Übertragung benennen. | Weg | ch10-l03 | geplant |
-| ch06-l04 | Wendepunkt | Was der Durchschnitt verdeckt | Dauerlauf, Tempolauf und Intervalle aus Verläufen unterscheiden. Belastungsabschnitte und Pausen im Mittelwert wiederfinden oder als fehlend markieren. | Weg | ch04-l03 | geplant |
-| ch06-l05 | Windhalle | Schneller und ökonomischer | Leistung und Laufökonomie als getrennte Fragen formulieren. Benötigte Vergleichsbedingungen und Messungen benennen. | Weg | ch10-l01 | geplant |
-| ch06-l06 | Zielkurve | Zwei Laufprotokolle im Kommentar | Umfang und Intensitätsverteilung zweier Trainingsabschnitte vergleichen. Eine Aussage der Uhr mit den verfügbaren Angaben abgleichen. | Transfer | ch07-l02 | geplant |
-| ch06-x01 | Uhrmacher | Die verschwundenen Etiketten | Zonennamen abdecken, die verbleibenden Angaben neu ordnen und die wichtigste Frage zum verwendeten Modell stellen. | Extra ch06-l03 | ch05-l03 | geplant |
+| ch06-l01 | Starttor | Eine Strecke, mehrere Fragen | Tempo, Dauer und Umfang aus zwei Laufprotokollen rekonstruieren und die Vergleichsfrage festlegen. | Weg | ch01-l01 | verfügbar |
+| ch06-l02 | Sprechtribüne | Puls, Tempo und Erleben | Äußere Leistung, physiologische Reaktion und subjektive Intensität nebeneinanderstellen. Eine Abweichung als Rückfrage formulieren. | Weg | ch04-l04 | verfügbar |
+| ch06-l03 | Grenzsteine | Wo beginnt eine Zone | Für zwei Schwellen- und Zonenmodelle die jeweilige Bezugsgröße ermitteln und Grenzen der Übertragung benennen. | Weg | ch10-l03 | verfügbar |
+| ch06-l04 | Wendepunkt | Was der Durchschnitt verdeckt | Dauerlauf, Tempolauf und Intervalle aus Verläufen unterscheiden. Belastungsabschnitte und Pausen im Mittelwert wiederfinden oder als fehlend markieren. | Weg | ch04-l03 | verfügbar |
+| ch06-l05 | Windhalle | Schneller und ökonomischer | Leistung und Laufökonomie als getrennte Fragen formulieren. Benötigte Vergleichsbedingungen und Messungen benennen. | Weg | ch10-l01 | verfügbar |
+| ch06-l06 | Zielkurve | Zwei Laufprotokolle im Kommentar | Umfang und Intensitätsverteilung zweier Trainingsabschnitte vergleichen. Eine Aussage der Uhr mit den verfügbaren Angaben abgleichen. | Transfer | ch07-l02 | verfügbar |
+| ch06-x01 | Uhrmacher | Die verschwundenen Etiketten | Zonennamen abdecken, die verbleibenden Angaben neu ordnen und die wichtigste Frage zum verwendeten Modell stellen. | Extra ch06-l03 | ch05-l03 | verfügbar |
 
 **Wiedereinstieg** · Welche Zeile beschreibt das Tempo und welche das Erleben? Erkläre den Unterschied zuerst ohne die Uhr.
 
@@ -280,7 +280,7 @@ Die Tabellen verwenden keine eingebetteten Spaltentrenner. Positionsdaten, endg�
 
 ## Grundlagen und Grenzen
 
-Der [Produktbrief](../01_PRODUCT_BRIEF.md) bestimmt die Lernziele. Der neuere Kapitelzuschnitt ersetzt die ursprünglichen vier Pilotlektionen. Die [kanonischen Kapitelziele](../../content/ch01/00_CHAPTER.md), Quellenmarker und Aufgaben bleiben unverändert. Spätere Einheiten sind redaktionelle Aufträge. Vor dem Schreiben und Illustrieren stehen Quellenprüfung und getrennte Reviews an, insbesondere für Muskelrollen, Bewegungsphasen und Grenzen von Messverfahren.
+Der [Produktbrief](../01_PRODUCT_BRIEF.md) bestimmt die Lernziele. Der neuere Kapitelzuschnitt ersetzt die ursprünglichen vier Pilotlektionen. Die [kanonischen Kapitelziele](../../content/ch01/00_CHAPTER.md), Quellenmarker und Aufgaben bleiben unverändert. Die weiteren Akte bleiben Entwürfe. Vor dem Schreiben und Illustrieren stehen Quellenprüfung und getrennte Reviews an, insbesondere für Muskelrollen, Bewegungsphasen und Grenzen von Messverfahren.
 
 Der Atlas macht keine persönlichen Trainingsvorgaben. Er bereitet Fragen für eine mögliche Trainerausbildung vor. Umfang, Praxisnachweise und Prüfungsanforderungen eines konkreten Lizenzwegs sind nicht abgeglichen. Der Entwurf hat keine unabhängige Fachfreigabe.
 

@@ -7,7 +7,7 @@ Vor Änderungen `README.md` und `CONTEXT.md` lesen. Bei redaktionellen Entscheid
 und Reihenfolge folgen der jeweiligen Frage. Navigation und Quellen frei halten.
 Bei Architektur- oder Inhaltsentscheidungen die einschlägigen ADRs prüfen.
 
-Die Produkt-App mit drei Lektionen liegt in `apps/web/` und `services/api/`.
+Die Produkt-App mit Akt 1 liegt in `apps/web/` und `services/api/`.
 Das frühere Labor bleibt in `Design/`. Nur für Arbeiten dort zusätzlich
 `Design/AGENTS.md` und die D0-Spezifikation lesen. Eigenständige Entwürfe in
 `prototypen/` sind Vergleichsmaterial. Keine Variante ungefragt ins Produkt übernehmen.
