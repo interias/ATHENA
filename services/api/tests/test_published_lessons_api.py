@@ -52,10 +52,6 @@ def test_only_registered_lessons_and_exercises_are_published(
             assert [exercise["id"] for exercise in payload["exercises"]] == [
                 exercise_id
             ]
-            assert any(
-                block["kind"] == "ordered_list" and len(block["items"]) == 3
-                for block in payload["blocks"]
-            )
             serialized = str(payload["exercises"])
             for solution_field in (
                 "correct_option",
@@ -74,6 +70,31 @@ def test_only_registered_lessons_and_exercises_are_published(
         assert {interaction["figure_id"] for interaction in pilot["interactions"]} == {
             figure["id"] for figure in pilot["figures"]
         }
+
+
+def test_published_blocks_follow_the_markdown_without_a_fixed_layout(
+    content_root: Path, tmp_path: Path
+) -> None:
+    path = content_root / "ch01" / "01_LOAD.md"
+    frontmatter, _ = path.read_text(encoding="utf-8").rsplit("---", 1)
+    path.write_text(
+        frontmatter + "---\n\n"
+        "[[exercise:q-ch01-02]]\n\n"
+        "1. A\n2. B\n\n"
+        "[[interaction:int-ch01-load]]\n\n"
+        "[[exercise:q-ch01-01]]\n",
+        encoding="utf-8",
+    )
+    with TestClient(make_app(content_root, tmp_path / "athena.db")) as client:
+        response = client.get("/v1/lessons/ch01-l01")
+
+    assert response.status_code == 200
+    assert response.json()["blocks"] == [
+        {"kind": "exercise", "id": "q-ch01-02"},
+        {"kind": "ordered_list", "items": ["A", "B"]},
+        {"kind": "interaction", "id": "int-ch01-load"},
+        {"kind": "exercise", "id": "q-ch01-01"},
+    ]
 
 
 def test_l2_version_change_preserves_independent_l1_state_and_history(

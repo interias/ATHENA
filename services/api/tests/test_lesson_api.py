@@ -70,14 +70,14 @@ def test_lesson_endpoint_returns_canonical_public_contract(
     canonical = (content_root / "ch01" / "01_LOAD.md").read_text(encoding="utf-8")
     canonical_body = canonical.split("---", 2)[2].strip()
     assert "\n\n".join(block_text) == canonical_body
-    assert [
+    assert sorted(
         (block["kind"], block.get("id"))
         for block in payload["blocks"]
         if block["kind"] in {"figure", "interaction", "exercise"}
-    ] == [
-        ("interaction", "int-ch01-load"),
+    ) == [
         ("exercise", "q-ch01-01"),
         ("exercise", "q-ch01-02"),
+        ("interaction", "int-ch01-load"),
     ]
 
     assert [source["id"] for source in payload["sources"]] == ["S05", "S06"]
