@@ -1,5 +1,7 @@
 # 04 — Didaktik und nachhaltige Wiederholung
 
+> Historischer Stand. Für die heutige Produktarbeit gelten der [Einstieg](../README.md) und die [Redaktionsziele](../docs/05_EDITORIAL_STYLE.md).
+
 ## Lernschleife
 
 **Vermuten → verstehen → selbst erklären → anwenden → Feedback → später erneut abrufen.**

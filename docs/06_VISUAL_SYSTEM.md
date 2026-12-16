@@ -1,5 +1,7 @@
 # 06 — Oberfläche, Bilder und Interaktion
 
+> Historischer Stand. Für die heutige Produktarbeit gelten der [Einstieg](../README.md) und die [Redaktionsziele](../docs/05_EDITORIAL_STYLE.md).
+
 ## Gestaltungsrichtung
 
 Ein ruhiges, gut illustriertes digitales Fachbuch mit Werkstattcharakter. Keine überladene Fitness-App und kein Dashboard, das den eigentlichen Text verdrängt. Heller Standardmodus, dunkler Modus später optional. Systemschriften oder lokal eingebundene Schriftdateien; keine externen Font-Aufrufe.

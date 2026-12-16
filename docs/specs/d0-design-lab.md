@@ -1,5 +1,7 @@
 # D0 – ATHENA Design Lab
 
+> Gilt ausschließlich für das frühere Labor in `Design/`. Produkt und eigenständige Prototypen wählen ihre Gestaltung frei.
+
 Stand: 5. September 2026. Spezifikation des bestätigten D0-Auftrags.
 D0 bleibt von M0–M3 getrennt. Der spätere Auftrag zur App-Ticketplanung ist als
 [M0-Tickets #1–#7](https://github.com/interias/ATHENA/issues/1) veröffentlicht;

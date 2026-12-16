@@ -1,5 +1,7 @@
 # 02 — Recherche, fachliche Leitplanken und Lizenzrichtung
 
+> Historischer Stand. Für die heutige Produktarbeit gelten der [Einstieg](../README.md) und die [Redaktionsziele](../docs/05_EDITORIAL_STYLE.md).
+
 **Recherche-Stichtag: 5. September 2026.** Kuratierte Recherche zu Ausbildungsinhalten, Lernmethoden, Pilotgrundlagen und Technik; keine systematische Vollrecherche sämtlicher sportwissenschaftlicher Themen.
 
 ## Trainerlizenz: zuerst zwei Wege auseinanderhalten

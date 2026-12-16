@@ -1,5 +1,7 @@
 # M0-Pilot: Ausführungsplan für Epic #8
 
+> Historischer Stand. Für die heutige Produktarbeit gelten der [Einstieg](../README.md) und die [Redaktionsziele](../docs/05_EDITORIAL_STYLE.md).
+
 Dieses Dokument steuert die Abarbeitung der GitHub-Tickets #1–#7. Es ist ein
 Ausführungsplan, keine zusätzliche Produktfreigabe. Maßgeblich bleiben das jeweilige
 Ticket, [CONTEXT](../CONTEXT.md), die [ADRs](../docs/adr/) sowie Architektur- und

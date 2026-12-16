@@ -1,5 +1,7 @@
 # 08 — Content-, Daten- und API-Verträge
 
+> Historischer Stand. Für die heutige Produktarbeit gelten der [Einstieg](../README.md) und die [Redaktionsziele](../docs/05_EDITORIAL_STYLE.md).
+
 ## Single Source of Truth
 
 Lerntext: `content/ch01/01_LOAD.md` bis `04_OBSERVATION.md` mit YAML-Frontmatter. Aufgaben und Reviewkarten: YAML-Block in `05_QUESTIONS.md`. Visuals: YAML-Manifest in `06_VISUAL_BRIEFS.md`. Quellen: einzelne YAML-Datensätze in `research/SOURCES.md`.

@@ -1,5 +1,7 @@
 # Kapitel 1 in kurzen Lerneinheiten
 
+> Historischer Stand. Für die heutige Produktarbeit gelten der [Einstieg](../../README.md) und die [Redaktionsziele](../../docs/05_EDITORIAL_STYLE.md).
+
 Stand: 8. September 2026. Dieser Plan ordnet das vorhandene Kapitelmaterial neu.
 Die ersten drei Einheiten sind umgesetzt; den aktuellen Prüfstand hält der
 [L2/L3-Bericht](../reviews/l2-l3-runtime.md) fest. Die übrigen Einheiten bleiben

@@ -1,5 +1,7 @@
 # 10 — Stufenweiser Bauplan
 
+> Historischer Stand. Für die heutige Produktarbeit gelten der [Einstieg](../README.md) und die [Redaktionsziele](../docs/05_EDITORIAL_STYLE.md).
+
 ## Aktueller Ausbau und historische Meilensteine
 
 M0 ist umgesetzt und das kompakte Pilotlayout wurde mit PR #11 freigegeben.

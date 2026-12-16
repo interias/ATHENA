@@ -1,5 +1,7 @@
 # 11 — Pilot-Auswertung und Stilfreigabe
 
+> Historischer Stand. Für die heutige Produktarbeit gelten der [Einstieg](../README.md) und die [Redaktionsziele](../docs/05_EDITORIAL_STYLE.md).
+
 ## Ziel
 
 Eine Form finden, in der Stefan gerne lernt und später fachlich erklären kann, was er gelesen hat. Nicht bloß eine schön aussehende Seite bewerten. Die Auswertung ist eine persönliche Gestaltungsstudie, keine wissenschaftliche Wirksamkeitsprüfung.

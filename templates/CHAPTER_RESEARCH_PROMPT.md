@@ -8,9 +8,9 @@ Arbeite an genau einem neuen Kapitel des persönlichen Sportwissenschaft-Lernstu
 Kapitel: [Nummer und Titel aus docs/03_CURRICULUM.md einsetzen]
 Freigegebener Umfang: [Lektionen und Lernziele konkret benennen]
 
-Lies AGENTS.md, docs/03_CURRICULUM.md, docs/05_EDITORIAL_STYLE.md,
-docs/06_VISUAL_SYSTEM.md, docs/08_CONTENT_AND_API_CONTRACT.md,
-research/SOURCES.md und research/CLAIM_MAP.md.
+Lies AGENTS.md, README.md, docs/05_EDITORIAL_STYLE.md,
+research/SOURCES.md und research/CLAIM_MAP.md. Prüfe den vereinbarten Umfang
+gegen die bisherigen Inhalte und technischen Möglichkeiten.
 
 1. Formuliere zuerst die Fragen, die dieses Kapitel beantworten soll.
    Lege Voraussetzungen und bewusst ausgeschlossene Themen fest.
@@ -28,13 +28,13 @@ research/SOURCES.md und research/CLAIM_MAP.md.
 5. Prüfe Nutzungsrechte vor jeder Abbildungsübernahme oder Volltextspeicherung.
    Quellenverzeichnis bedeutet nicht automatisch Ingestionserlaubnis.
    Keine externen Bücher, Artikel oder Bilder ungeprüft in LLM-Kontext oder RAG laden.
-6. Schreibe zunächst nur die erste vereinbarte Lektion nach Stilvorlage.
+6. Schreibe zunächst nur die erste vereinbarte Lektion in einer zur Frage passenden Form.
    Kennzeichne sie als pilot_draft; llm_eligible bleibt false.
    Fachliche oder anatomische Unklarheiten als offene Prüfpunkte dokumentieren.
-7. Erstelle passend dazu Lernaufgaben mit eindeutiger Lösung oder transparenter
+7. Erstelle bei Bedarf Lernaufgaben mit eindeutiger Lösung oder transparenter
    Rubrik und einem neuen Transferbeispiel. Freitext nicht als automatisch
    objektiv bewertet bezeichnen. Quellen müssen den Aussagen wirklich entsprechen.
-8. Beschreibe zweckgebundene Grafiken mit stabilen IDs, Alttext, Langbeschreibung,
+8. Beschreibe bei Bedarf zweckgebundene Grafiken mit stabilen IDs, Alttext, Langbeschreibung,
    Quellenzuordnung und fachlichen Fehlern, die unbedingt zu vermeiden sind.
    Für genaue Anatomie, Achsen, Kräfte und Beschriftung kontrollierte Grafiken
    bevorzugen. Generierte Bilder sind nicht automatisch fachlich validiert.

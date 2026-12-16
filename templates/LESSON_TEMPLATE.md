@@ -21,32 +21,17 @@ figure_ids: []
 question_ids: []
 ```
 
-## Aufbau der kanonischen Datei
+## Freier Haupttext
 
-# Eine konkrete Frage als Titel
+Wähle die Dramaturgie nach der [redaktionellen Leitfrage](../docs/05_EDITORIAL_STYLE.md).
+Überschriften dienen der Orientierung. Ein Beispiel, ein Bild oder eine
+Aufgabe kann überall stehen oder entfallen. Fiktion kennzeichnen und
+Quellenmarker direkt an die gestützten Aussagen setzen.
 
-## Einstieg aus der Praxis
-
-Ein kurzer, ausdrücklich fiktiver Gym-, Lauf- oder Ernährungsfall. Keine Daten von Stefan erfinden. Benenne, was am Ende erklärt oder angewendet werden kann.
-
-## Das zentrale Konzept
-
-Alltagssprache zuerst, danach den Fachbegriff in einem Satz definieren. Eine tragende fachliche Aussage pro Gedankenschritt. Quellenmarker direkt an die Aussagen, die sie tatsächlich stützen.
-
-Eine Grafik nur anfordern, wenn sie eine Beziehung, Bewegung, Struktur, Abfolge oder Vergleichbarkeit erklärt. In der fertigen Lektion lautet der Block etwa `[[figure:STABILE_ID]]`; die ID muss im eigenen Visualmanifest existieren.
-
-## Übertragung
-
-Ein zweites Beispiel aus einem anderen Kontext. Beobachtung, Erklärungsmodell und praktische Ableitung ausdrücklich trennen. Keine Diagnose, individuelle Dosis oder Erfolgsgarantie aus allgemeinen Befunden ableiten.
-
-## Denkpause
-
-Eine echte Abruffrage oder eine kleine Entscheidung. Keine rhetorische Frage, deren Antwort schon im selben Satz steht. Aufgaben vollständig in der kanonischen Aufgabenbank definieren; in der Lektion nur `[[exercise:STABILE_ID]]` referenzieren.
-
-## Merksatz
-
-Ein kurzer Satz mit dem wichtigsten Unterschied, nicht fünf neue Begriffe.
-
-## Redaktionelle Prüfung außerhalb des Lerntextes
-
-Zielkorridor zunächst 400–650 Wörter Kerntext. Das ist eine veränderbare Stilentscheidung. Optional 100–200 Wörter klar getrennte Vertiefung, wenn sie wirklich gebraucht wird. Quellenzugriff, Population, Zielgröße und Unsicherheit im Quellenregister und in der Aussagenzuordnung dokumentieren. Keine ungeprüften Abbildungen übernehmen. Antworten und Bewertungsraster gegen die tatsächlichen Lernziele prüfen. Änderungen versionieren; abgeleitete Lesefassung neu erzeugen.
+Aufgaben werden in der Aufgabenbank gepflegt und mit
+`[[exercise:STABILE_ID]]` eingebunden. Für interaktive Elemente und Bilder
+die jeweils unterstützten Komponenten und registrierten IDs prüfen.
+Bereits veröffentlichte Komponenten gehören zum Vertrag ihrer Inhaltsversion.
+Änderungen an Lernzielen, Aussagen oder Aufgaben versionieren und prüfen.
+Quellenzugriff, Population, Zielgröße und Grenzen in Quellenregister und
+Aussagenzuordnung dokumentieren.

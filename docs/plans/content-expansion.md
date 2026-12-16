@@ -1,5 +1,7 @@
 # Ausbau nach dem freigegebenen Pilotlayout
 
+> Historischer Stand. Für die heutige Produktarbeit gelten der [Einstieg](../../README.md) und die [Redaktionsziele](../../docs/05_EDITORIAL_STYLE.md).
+
 Stand: 8. September 2026. Ergebnis der Grilling-Runden Q1–Q10; Stefan hat alle
 Empfehlungen bestätigt. Dieses Dokument legt den nächsten Ausbau fest.
 Es dokumentiert die Planung, keine bereits umgesetzten oder freigeschalteten Inhalte.

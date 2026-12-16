@@ -1,5 +1,7 @@
 # 09 — LLM-Tutor als begrenzte Lernhilfe
 
+> Historischer Stand. Für die heutige Produktarbeit gelten der [Einstieg](../README.md) und die [Redaktionsziele](../docs/05_EDITORIAL_STYLE.md).
+
 ## Aufgabe und Grenzen
 
 Der Tutor erklärt den ausgewählten Abschnitt, gibt einen Hinweis, stellt eine Verständnisfrage oder diskutiert eine Übertragung auf einen fiktiven Fall. Er ist nicht der Autor einer ständig wechselnden Wahrheit und kein medizinischer Coach.

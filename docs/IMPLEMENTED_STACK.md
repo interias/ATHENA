@@ -1,7 +1,13 @@
 # Implementierter Stack für M0
 
-Stand: 5. September 2026. Diese Versionen sind direkt in Lockfiles und
-Containerdefinitionen fixiert. Zur Laufzeit lädt die Kapitelübersicht keine
+Am 16. Dezember 2026 wurde das Produkt-Web auf [Next.js 16.5.2](https://github.com/vercel/next.js/releases/tag/v16.5.2)
+und das passende ESLint-Plugin aktualisiert. Der Laufzeitaudit des Web-Lockfiles
+meldete danach keine Befunde. Der lokale Port ist mit `ATHENA_WEB_PORT`
+einstellbar und wird auch bei schreibenden Anfragen geprüft.
+
+## Ausgangsstand vom 5. September 2026
+
+Die folgende Tabelle dokumentiert die damalige Auswahl. Zur Laufzeit lädt die Kapitelübersicht keine
 externen Dienste, Fonts oder Tracker und benötigt keinen API-Key.
 
 | Bereich | Fixierte Version | Auswahl und Nachweis |

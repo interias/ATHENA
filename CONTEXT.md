@@ -9,11 +9,16 @@ für Lerninhalte, Gestaltung und Prüfung.
 **Design Lab (D0)**: Explorationsumgebung vor der Produktimplementierung, in der dieselben Lerninhalte in unterschiedlichen Gestaltungen ausprobiert werden.
 _Vermeiden_: Produktplattform, M0 als Bezeichnung für das Labor.
 
-**Pilotlektion**: Lektion 1 „Gleiche Aufgabe, andere Reaktion“ aus Kapitel 1 als vollständige Teststrecke des Design Labs.
-_Vermeiden_: Pilotkapitel, wenn nur diese Lektion gemeint ist.
+**Pilotlektion**: „Gleiche Aufgabe, andere Reaktion“, die erste von drei verfügbaren
+Produktlektionen und die gemeinsame Textgrundlage der Designentwürfe.
+
+**Prototyp**: eigenständiger, vorläufiger Entwurf. Spielstand und Notizen in
+Asteria gehören ausschließlich zur offenen HTML-Datei.
 
 **Kanonischer Lerntext**: Maßgebliche Originalfassung einer Lektion mit ihren Quellenmarkern; kanonisch bedeutet nicht fachlich freigegeben.
 _Vermeiden_: geprüfter Lehrtext als Synonym für kanonisch.
+
+## Begriffe der früheren Designerkundung
 
 **Schreibprobe**: Separater redaktioneller Entwurf derselben abgegrenzten Passage mit nachvollziehbarem Bezug zum kanonischen Lerntext.
 _Vermeiden_: Ersatzlektion, automatische Umschreibung.
@@ -41,6 +46,8 @@ _Vermeiden_: Fachvisualisierung als Bezeichnung für eine dekorative Szene.
 
 **Designbewertung**: Persönliche Einschätzung einer konkreten Variante mit Favorit, Bewertungen und Notizen.
 _Vermeiden_: Lernerfolgsnachweis, Wirksamkeitsmessung.
+
+## Produkt und Prüfung
 
 **Pilotfeedback**: Versionsgebundene persönliche Bewertung der fertigen
 M0-Lektion anhand der fünf Kriterien aus der Pilot-Auswertung und zweier optionaler

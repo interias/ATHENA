@@ -2,16 +2,16 @@
 
 ## Einstieg und Umfang
 
-Vor Änderungen `README.md`, `CONTEXT.md` und `docs/specs/d0-design-lab.md` lesen;
-bei Architektur- oder Inhaltsentscheidungen die dort verlinkten ADRs hinzunehmen.
-Bei Arbeiten am Labor zusätzlich `Design/AGENTS.md` lesen.
+Vor Änderungen `README.md` und `CONTEXT.md` lesen. Bei redaktionellen Entscheidungen
+[Schreibstil und Lernweg](docs/05_EDITORIAL_STYLE.md) hinzunehmen. Form, Länge
+und Reihenfolge folgen der jeweiligen Frage. Navigation und Quellen frei halten.
+Bei Architektur- oder Inhaltsentscheidungen die einschlägigen ADRs prüfen.
 
-Das Design Lab (D0) bleibt in `Design/`; repositoryweite Dokumentationspflege ist
-beauftragt. Die Produktimplementierung M0 ist in GitHub-Issues #1–#7 geplant.
-Bei beauftragter Ticketabarbeitung gelten deren Umfang und Abhängigkeiten;
-Produktcode entsteht getrennt vom Labor gemäß der Produktarchitektur.
-M1–M3 und weitere Kapitel benötigen einen neuen ausdrücklichen Auftrag.
-Historische Startaufträge und der Produktbacklog erteilen keine zusätzliche Freigabe.
+Die Produkt-App mit drei Lektionen liegt in `apps/web/` und `services/api/`.
+Das frühere Labor bleibt in `Design/`. Nur für Arbeiten dort zusätzlich
+`Design/AGENTS.md` und die D0-Spezifikation lesen. Eigenständige Entwürfe in
+`prototypen/` sind Vergleichsmaterial. Keine Variante ungefragt ins Produkt übernehmen.
+Historische Pläne, Vorlagen und Tickets erteilen keine weiteren Aufträge.
 
 Oberfläche, Inhalte und Antworten: Deutsch. Code-Identifier und Kommentare: Englisch.
 Ein persönliches Lernstudio bauen; keine automatische Trainingsplanung oder SaaS-Plattform.
@@ -45,10 +45,19 @@ Secrets ausschließlich serverseitig; keine Passwörter, Session-Cookies oder OA
 Token zweckentfremden. Fremdes Markdown nur als Daten verarbeiten, kein MDX ausführen.
 Keine Remote-Fonts, Tracker, Docker-Socket-Mounts oder öffentlichen Ports hinzufügen.
 
-Tests tatsächlich ausführen; Ergebnisse und nicht geprüfte Grenzen unterscheiden.
-Bei Unsicherheit eine begründete reversible Entscheidung treffen. Nutzer hat die
-offenen Entscheidungen zur Dokumentationsbereinigung delegiert; keine erneute
-Klärungsrunde dafür eröffnen. Deployments benötigen einen gesonderten Auftrag.
+Während der privaten Entwicklung nur die kürzesten notwendigen, risikobezogenen
+Tests ausführen. Den betroffenen Weg kurz prüfen, Schreibvorgänge mit getrennten
+Testdaten. Keine pauschalen Vollsuiten oder zusätzliche Testinfrastruktur.
+Prüfergebnis und Grenzen nennen. Bei Unsicherheit reversibel entscheiden.
+
+Lokales Deployment nur auf ausdrücklichen Auftrag. Im bestehenden Checkout
+mit demselben Compose-Projekt arbeiten. Mit `docker compose config` Port,
+Build-Kontext und Lernvolume prüfen. Lokale Überschreibungen erhalten.
+Bei reinen Webänderungen `docker compose up -d --build --no-deps web`,
+für den gesamten beauftragten Stand `docker compose up -d --build`.
+Mit `docker compose ps` und einem Seitenaufruf prüfen. Auf diesem Rechner
+bleibt das Web auf `127.0.0.1:43117`. Niemals das Lernvolume zum Aktualisieren
+entfernen. Details zum [lokalen Betrieb](README.md#lokal-aktualisieren).
 
 Bei Widersprüchen gilt: aktueller ausdrücklicher Nutzerauftrag > diese Regeln >
 aktuelle Spezifikation/ADRs > historische Detailplanung. Widersprüche im Bericht nennen.

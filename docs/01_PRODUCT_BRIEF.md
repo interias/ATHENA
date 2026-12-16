@@ -1,5 +1,7 @@
 # 01 — Produktbrief
 
+> Historischer Stand. Für die heutige Produktarbeit gelten der [Einstieg](../README.md) und die [Redaktionsziele](../docs/05_EDITORIAL_STYLE.md).
+
 ## Ausgangspunkt
 
 Stefan trainiert nach eigener aktueller Angabe seit knapp zwei Jahren sehr regelmäßig im Gym, etwa drei- bis dreieinhalbmal pro Woche. Dazu kommen zwei bis vier Läufe pro Woche, meistens 10–12 Kilometer. Ernährungswissen ist teilweise vorhanden. Gesucht wird ein geordneter Zugang zur Sportwissenschaft mit möglicher Trainerlizenz als späterer Richtung.

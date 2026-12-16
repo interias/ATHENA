@@ -1,5 +1,7 @@
 # 03 — Roter Faden und Lernziele
 
+> Historischer Stand. Für die heutige Produktarbeit gelten der [Einstieg](../README.md) und die [Redaktionsziele](../docs/05_EDITORIAL_STYLE.md).
+
 ## Grundidee
 
 Vom eigenen Training zur Erklärung, von der Erklärung zur Beurteilung, von der Beurteilung zur Anleitung. Nicht mit einem vollständigen lateinischen Muskelkatalog beginnen. Fachbegriffe werden gelernt, sobald sie für eine Frage gebraucht werden, und anschließend systematisiert.

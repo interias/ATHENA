@@ -6,11 +6,29 @@ Direkte Du-Ansprache, erwachsen, freundlich und präzise. Ein informierter Train
 
 Ein trockener Satz Humor ist gelegentlich willkommen. Kein durchgehender Meme-Kurs, keine Motivationsparolen, keine abwertenden Aussagen über Anfänger oder andere Trainingsstile.
 
-## Textparameter für den Pilot
+## Was soll beim Lesen passieren?
 
-Pro Lektion ungefähr 400–650 Wörter Kerntext einschließlich Beispiele; optionale Vertiefung etwa 100–200 zusätzliche Wörter. Das ist ein Layoutziel, keine starre Schreibvorschrift. Ein Gedanke pro Absatz; meist zwei bis vier Sätze. Kurze Überschriften mit ein bis fünf Wörtern, darunter vollständige Erklärungen.
+Welche Beobachtung wird nach der Lektion verständlicher? Was könnte die erste
+Vermutung ins Wanken bringen? Wähle die Form, die genau diesen Gedanken trägt.
+Einmal kann eine Geschichte die Frage über mehrere Szenen offenhalten. Ein
+anderes Mal genügen zwei widersprüchlich wirkende Protokolle nebeneinander,
+ein Dialog oder ein einziges gut erklärtes Bild. Wechsle Rhythmus und Perspektive,
+wenn dadurch etwas sichtbar wird. Eine Überraschung darf eine falsche Erwartung
+auflösen. Sie darf keine Evidenz vortäuschen.
 
-Ein bis zwei zentrale Visuals pro Lektion. Nicht jeder Absatz braucht ein Bild. Lange Aufzählungen, geschachtelte Fachsätze und Tabellen mit zu vielen Spalten vermeiden.
+Die veröffentlichten Lektionen peilen etwa fünf Minuten an. Eine kurze
+Beobachtung darf früher enden, ein kniffliger Gedanke mehr Raum bekommen.
+Für Tipps, Erklärungen, Bilder, Übungen und Merksätze gibt es weder eine
+Mindestzahl noch eine feste Reihenfolge. Lass weg, was nur ein Schema erfüllt.
+
+## Freier Lernweg
+
+Zeige, wo man ist, wohin man springen kann und wie man zurückkommt.
+Quellen direkt an der jeweiligen Aussage und gesammelt erreichbar halten.
+Text, Navigation und Quellen bleiben ohne Antwort, Bestätigung oder
+Lesemarkierung zugänglich. Wer eine Übung wählt, erhält die Lösung nach
+dem eigenen Versuch. Eine freiwillige Vertiefung darf zusätzliche Zeit kosten.
+Der Lesestatus sagt nichts über das Verständnis aus.
 
 ## Begriffe
 
@@ -50,7 +68,7 @@ Die Beispiele illustrieren den Schreibstil; ihre fachliche Absicherung erfolgt i
 
 ## Redaktionscheck vor Freigabe
 
-Hat die Lektion höchstens drei neue Kernbegriffe? Sind Zahlen notwendig und kontextualisiert? Trägt die Quelle genau die Aussage? Ist erkennbar, wo vereinfacht wird? Kann eine Gegenfrage das Verständnis prüfen? Hat jedes Bild einen Lernzweck und eine Textalternative? Können Leser ohne LLM die Aufgabe lösen und die Rückmeldung verstehen?
+Sind neue Begriffe verständlich eingeführt? Sind Zahlen notwendig und kontextualisiert? Trägt die Quelle genau die Aussage? Ist erkennbar, wo vereinfacht wird? Kann eine Gegenfrage das Verständnis prüfen? Hat jedes Bild einen Lernzweck und eine Textalternative? Können Leser ohne LLM die Aufgabe lösen und die Rückmeldung verstehen?
 
 ## Umfang und Copyright
 

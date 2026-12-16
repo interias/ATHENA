@@ -1,5 +1,7 @@
 # 12 — ATHENA: Stilrichtungen für die Design- und Schreibstil-Exploration
 
+> Historischer Stand. Für die heutige Produktarbeit gelten der [Einstieg](../README.md) und die [Redaktionsziele](../docs/05_EDITORIAL_STYLE.md).
+
 ## Zweck dieses Dokuments
 
 ATHENA soll inhaltlich wissenschaftlich sauber wirken, aber visuell und emotional eine eigene Identität haben. Der Name lädt zu einer griechisch-römisch inspirierten Gestaltung ein, ohne in Kitsch, Spielzeugoptik oder Fantasy-Überladung abzurutschen.
@@ -479,4 +481,3 @@ ATHENA gewinnt gestalterisch, wenn die Oberfläche:
 - **längeres Lesen angenehm** macht,
 - **Bilder funktional** einsetzt,
 - und **griechisch-römische Anklänge als Charakter** nutzt, ohne zur Kostümparty zu werden.
-

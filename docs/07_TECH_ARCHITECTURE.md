@@ -1,5 +1,7 @@
 # 07 — Technische Architektur
 
+> Historischer Stand. Für die heutige Produktarbeit gelten der [Einstieg](../README.md) und die [Redaktionsziele](../docs/05_EDITORIAL_STYLE.md).
+
 ## Zielarchitektur
 
 ```text
