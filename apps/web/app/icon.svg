@@ -1,5 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#291814"/>
-  <circle cx="32" cy="32" r="23" fill="none" stroke="#cba668" stroke-width="2"/>
-  <text x="32" y="42" fill="#f3d89d" font-family="Georgia, serif" font-size="32" font-weight="700" text-anchor="middle">A</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ATHENA">
+  <defs>
+    <linearGradient id="gold" x2="0" y2="1">
+      <stop stop-color="#fff1ba"/>
+      <stop offset="1" stop-color="#e3a23d"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#0c3537"/>
+  <path fill="url(#gold)" d="M7 10Q23 11 32 21Q41 11 57 10L53 22Q57 28 54 37Q50 49 32 57Q14 49 10 37Q7 28 11 22Z"/>
+  <path fill="#0c3537" d="M12 17Q26 19 32 28Q38 19 52 17L49 23A11 11 0 1 1 32 31A11 11 0 1 1 15 23Z"/>
+  <g fill="#ffdf8c">
+    <circle cx="21" cy="31" r="7"/>
+    <circle cx="43" cy="31" r="7"/>
+    <path d="M32 29L36 39L32 46L28 39Z"/>
+  </g>
+  <g fill="#0c3537">
+    <circle cx="22" cy="30" r="3.5"/>
+    <circle cx="42" cy="30" r="3.5"/>
+    <path d="M24 44L32 48L40 44L32 52Z"/>
+  </g>
 </svg>
