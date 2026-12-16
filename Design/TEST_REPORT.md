@@ -82,3 +82,25 @@ Für diese reine Pfadumstellung wurde kein neuer Browserlauf ausgeführt.
 - M0 ist inzwischen getrennt vom Labor implementiert; sein Prüfstand steht im
   [M0-Abnahmebericht](../docs/reviews/m0-07-pilot-feedback.md). Die obigen
   D0-Browserergebnisse prüfen diese Produktstrecke nicht mit.
+
+## Vergleich dreier Wegwerfprototypen · 16.12.2026
+
+[Magazin, Lernatlas und Workshop](../prototypen/athena-prototyp.html) vergleichen
+Bildstrecke, räumliche Navigation und Arbeitsfläche mit derselben Pilotlektion
+0.2.0. Offen bleibt, welche Form beim Lesen und Bearbeiten am besten hilft.
+Die Datei lässt sich lokal öffnen. Der Parameter `design` akzeptiert `mag`,
+`atlas` und `work`. Die Leiste wechselt im gleichen Lernschritt.
+
+Die Momentaufnahme enthält Text, Interaktion und Aufgaben aus `content/ch01`
+sowie S05/S06 aus dem Quellenregister. Bilder sind komprimierte Kopien von
+`scene-forum-night.png`, `scene-palaestra.png` aus dem Labor und den drei
+L1-Illustrationen aus `apps/web/public/images/lessons`.
+
+Playwright mit Chromium bei 1440 × 900, 390 × 844 und 320 × 844 prüfte alle
+drei Wege von der Titelseite bis zum Fazit, die drei Antwortpfade beider
+Auswahlen, den Vergleich mit der Musterlösung, Selbstprüfung und Wechsel mit
+eingegebenem Text. Nach Korrektur der Antwortzuordnung bestanden alle neun
+Durchläufe. Das getrennte Agentenreview prüfte Quellenbezug und Darstellung.
+Die Nachprüfung bestätigte sichtbare Stationsnamen auf Mobilgeräten, den Link
+zum Laufvergleich und den Erhalt der Antworten beim Klick aufs Logo.
+Keine Geräteprüfung, Fachfreigabe oder Entscheidung für eine Produktgestaltung.
