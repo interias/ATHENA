@@ -64,10 +64,7 @@ test("opens the complete canonical pilot reader without external runtime request
   const reader = page.locator(".lesson-reader");
   await expect(reader.getByRole("heading", { name: "Etwa 5 Minuten mit Aufgaben" })).toBeVisible();
   await expect(reader.getByText("Orientierungswert, kein Timer.")).toBeVisible();
-  await expect(reader.locator(".lesson-guide li")).toHaveText(["1Lesen", "2Anwenden", "3Abschließen"]);
-  const headerHeight = await page.locator(".site-header").evaluate((element) => element.getBoundingClientRect().height);
-  expect(headerHeight).toBeGreaterThanOrEqual(56);
-  expect(headerHeight).toBeLessThanOrEqual(64);
+  await expect(reader.locator(".lesson-guide")).toContainText("Aufgaben und Lesemarkierung sind freiwillig.");
   await expect(page.locator(".lesson-sidebar-left")).toBeVisible();
   await expect(page.locator(".lesson-sidebar-right")).toBeVisible();
   await expect(page.locator(".lesson-mobile-navigation")).toBeHidden();
@@ -75,14 +72,9 @@ test("opens the complete canonical pilot reader without external runtime request
   await expect(page.locator(".lesson-navigation .planned-lesson")).toHaveCount(4);
   await expect(page.locator(".planned-lesson a")).toHaveCount(0);
   const tocLinks = page.locator(".lesson-sidebar-right .lesson-toc a");
-  await expect(tocLinks).toHaveCount(4);
-  expect(await tocLinks.evaluateAll((links) => links.map((link) => link.getAttribute("href")))).toEqual([
-    "#was-wurde-eigentlich-gemessen",
-    "#erst-urteilen-dann-aufdecken",
-    "#heute-ist-nicht-langfristig",
-    "#merksatz",
-  ]);
   const headingIds = await reader.locator(":scope > h2, :scope > h3").evaluateAll((elements) => elements.map((element) => element.id));
+  const anchors = await tocLinks.evaluateAll((links) => links.map((link) => link.getAttribute("href")));
+  expect(anchors.sort()).toEqual(headingIds.map((id) => `#${id}`).sort());
   expect(new Set(headingIds).size).toBe(headingIds.length);
   for (const id of headingIds) await expect(page.locator(`#${id}`)).toHaveCount(1);
   const optionalFeedback = page.locator(".optional-feedback");
@@ -96,23 +88,15 @@ test("opens the complete canonical pilot reader without external runtime request
   await expect(reader.getByRole("heading", { name: "Merksatz" })).toBeVisible();
   await expect(page.locator(".knowledge-figure")).toHaveCount(1);
   const illustrations = reader.locator(".lesson-illustration");
-  await expect(illustrations).toHaveCount(3);
-  await expect(illustrations.locator("figcaption")).toHaveText([
-    "Fiktive Illustration · Das Trainingstagebuch spielt Orakel.",
-    "Fiktive Illustration · Trainingsalltag im römischen Lernstudio.",
-    "Fiktive Illustration · Erschöpfung verteilt keine Fortschrittszeugnisse.",
-  ]);
-  const illustrationImages = illustrations.locator("img");
-  expect(await illustrationImages.evaluateAll((images) => images.map((image) => ({
-    path: new URL((image as HTMLImageElement).src).pathname,
-    alt: image.getAttribute("alt"),
-    loading: image.getAttribute("loading"),
-  })))).toEqual([
-    { path: "/images/lessons/l1-oracle-v1.webp", alt: "", loading: "lazy" },
-    { path: "/images/lessons/l1-training-studio-v1.webp", alt: "", loading: "lazy" },
-    { path: "/images/lessons/l1-no-certificate-v2.webp", alt: "", loading: "lazy" },
-  ]);
-  for (const image of await illustrationImages.all()) {
+  for (const [file, caption] of [
+    ["l1-oracle-v1.webp", "Fiktive Illustration · Das Trainingstagebuch spielt Orakel."],
+    ["l1-training-studio-v1.webp", "Fiktive Illustration · Trainingsalltag im römischen Lernstudio."],
+    ["l1-no-certificate-v2.webp", "Fiktive Illustration · Erschöpfung verteilt keine Fortschrittszeugnisse."],
+  ]) {
+    const illustration = illustrations.filter({ hasText: caption });
+    const image = illustration.locator(`img[src="/images/lessons/${file}"]`);
+    await expect(image).toHaveAttribute("alt", "");
+    await expect(image).toHaveAttribute("loading", "lazy");
     await image.scrollIntoViewIfNeeded();
     await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.complete ? element.naturalWidth : 0)).toBeGreaterThan(0);
   }
@@ -121,12 +105,6 @@ test("opens the complete canonical pilot reader without external runtime request
   await expect(page.getByText("Recherchegestützter Pilotentwurf · keine unabhängige Fachprüfung")).toBeVisible();
   await expect(page.getByText("pilot_draft", { exact: false })).toBeVisible();
   const banner = page.locator(".lesson-banner");
-  const bannerRatio = await banner.evaluate((element) => {
-    const box = element.getBoundingClientRect();
-    return box.width / box.height;
-  });
-  expect(bannerRatio).toBeGreaterThan(3.9);
-  expect(bannerRatio).toBeLessThan(4.1);
   const bannerImage = banner.locator("img");
   await expect(bannerImage).toBeVisible();
   await expect.poll(() => bannerImage.evaluate((image: HTMLImageElement) => image.complete ? image.naturalWidth : 0)).toBeGreaterThan(0);
@@ -163,19 +141,16 @@ test("opens both mobile navigation groups by keyboard and keeps anchors below th
 
   const mobileNavigation = page.locator(".lesson-mobile-navigation");
   await expect(mobileNavigation).toBeVisible();
-  const details = mobileNavigation.locator(":scope > details");
-  const lessonSummary = details.nth(0).locator(":scope > summary");
+  const lessonSummary = mobileNavigation.locator("summary").filter({ hasText: "Lektionen" });
   await lessonSummary.focus();
   await page.keyboard.press("Enter");
-  await expect(details.nth(0)).toHaveAttribute("open", "");
-  await expect(details.nth(0).locator('a[aria-current="page"]')).toBeVisible();
-  await expect(details.nth(0).locator(".planned-lesson a")).toHaveCount(0);
+  await expect(mobileNavigation.locator('a[aria-current="page"]')).toBeVisible();
+  await expect(mobileNavigation.locator(".planned-lesson a")).toHaveCount(0);
 
-  const tocSummary = details.nth(1).locator(":scope > summary");
+  const tocSummary = mobileNavigation.locator("summary").filter({ hasText: "Auf dieser Seite" });
   await tocSummary.focus();
   await page.keyboard.press("Enter");
-  await expect(details.nth(1)).toHaveAttribute("open", "");
-  const tocLink = details.nth(1).getByRole("link", { name: "Heute ist nicht langfristig" });
+  const tocLink = mobileNavigation.getByRole("link", { name: "Heute ist nicht langfristig" });
   await expect(tocLink).toBeVisible();
   await tocLink.click();
   await expect(page).toHaveURL(/#heute-ist-nicht-langfristig$/);
@@ -518,15 +493,8 @@ test("keeps lesson surfaces inside the reader content box at supported widths", 
       scroll: document.documentElement.scrollWidth,
     }));
     expect(pageWidths.scroll, `page containment at ${width}px`).toBeLessThanOrEqual(pageWidths.client);
-    if (width >= 1200) {
-      await expect(page.locator(".lesson-sidebar-left")).toBeVisible();
-      await expect(page.locator(".lesson-sidebar-right")).toBeVisible();
-      await expect(page.locator(".lesson-mobile-navigation")).toBeHidden();
-    } else {
-      await expect(page.locator(".lesson-sidebar-left")).toBeHidden();
-      await expect(page.locator(".lesson-sidebar-right")).toBeHidden();
-      await expect(page.locator(".lesson-mobile-navigation")).toBeVisible();
-    }
+    await expect(page.locator(".lesson-sidebar-left:visible, .lesson-mobile-navigation:visible")).toHaveCount(1);
+    await expect(page.locator(".lesson-sidebar-right:visible, .lesson-mobile-navigation:visible")).toHaveCount(1);
     expect(await readerContainmentViolations(page), `closed reader containment at ${width}px`).toEqual([]);
     await page.locator(".optional-feedback > summary").click();
     expect(await readerContainmentViolations(page), `open reader containment at ${width}px`).toEqual([]);

@@ -19,7 +19,7 @@ test("opens both new lessons while planned lesson identities stay inaccessible",
     await expect(page.locator(".lesson-reader > header h1")).toBeVisible();
     await expect(page.locator(".exercise-card")).toHaveCount(1);
     await expect(page.locator(".exercise-preview")).toHaveCount(0);
-    await expect(page.locator(".lesson-content-list").first().locator(":scope > li")).toHaveCount(3);
+    await expect(page.locator(".lesson-content-list > li").first()).toBeVisible();
     const image = page.locator(`.lesson-illustration img[src*="${lesson.image}"]`);
     await expect(image).toBeVisible();
     await expect(image).not.toHaveAttribute("alt", "");
@@ -79,6 +79,20 @@ test("reveals optional depth and recall answers only after keyboard activation",
   await page.keyboard.press("Enter");
   await expect(recall).toHaveAttribute("open", "");
   await expect(recall.locator(".lesson-details-body")).toBeVisible();
+});
+
+test("opens all lesson sources without completing exercises or expanding optional sections", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/lessons/ch01-l05");
+  const opener = page.getByRole("button", { name: "Alle Quellen der Lektion" });
+  await opener.click();
+  const panel = page.getByRole("dialog");
+  for (const id of ["S04", "S32", "S33", "S35", "S36", "S37"]) {
+    await expect(panel.getByRole("heading", { name: new RegExp(`^\\[${id}\\]`) })).toBeVisible();
+  }
+  await page.keyboard.press("Escape");
+  await expect(opener).toBeFocused();
+  await expect(page.locator(".lesson-details[open]")).toHaveCount(0);
 });
 
 test("keeps the validated lesson number when curriculum navigation fails", async ({ page }) => {

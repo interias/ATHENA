@@ -403,7 +403,7 @@ function LessonDetails({
     <details className={`lesson-details ${block.label === "Kurzabruf" ? "lesson-recall" : "lesson-deepening"}`}>
       <summary>
         <span className="figure-number">
-          {block.label === "Vertiefung" ? "Vertiefung · optional · zusätzliche Zeit" : "Kurzabruf"}
+          {block.label === "Vertiefung" ? "Vertiefung · optional · zusätzliche Zeit" : "Kurzabruf · optional"}
         </span>
         <strong>{block.title}</strong>
       </summary>
@@ -1009,6 +1009,7 @@ export function LessonReader({ lessonId }: { lessonId: string }) {
   if (state.kind === "error") return <main className="lesson-shell"><SiteHeader current="lesson" /><div className="state-card error-card" role="alert"><h1>Lektion nicht verfügbar</h1><p>{state.message}</p><button type="button" onClick={() => void loadLesson()}>Erneut versuchen</button></div></main>;
 
   const { lesson, progress, curriculum } = state;
+  const chapter = curriculum?.chapters.find((item) => item.lessons.some((entry) => entry.id === lesson.id));
   const figures = new Map(lesson.figures.map((figure) => [figure.id, figure]));
   const interactions = new Map(lesson.interactions.map((interaction) => [interaction.id, interaction]));
   const exercises = new Map(lesson.exercises.map((exercise) => [exercise.id, exercise]));
@@ -1074,7 +1075,7 @@ export function LessonReader({ lessonId }: { lessonId: string }) {
             <Link href="/">Kapitelübersicht</Link><span aria-hidden="true">›</span><span aria-current="page">Lektion {String(lesson.order).padStart(2, "0")}</span>
           </nav>
           <header className="lesson-heading">
-            <p className="eyebrow">Kapitel 01 · Wie Training wirkt</p>
+            {chapter && <p className="eyebrow">Kapitel {String(chapter.order).padStart(2, "0")} · {chapter.title}</p>}
             <h1>{lesson.title}</h1>
             <p className="lesson-status">Recherchegestützter Pilotentwurf · keine unabhängige Fachprüfung</p>
             <p className="lesson-version">Inhalt {lesson.content_version} · {lesson.status}</p>
@@ -1101,11 +1102,16 @@ export function LessonReader({ lessonId }: { lessonId: string }) {
               <h2 id="lesson-guide-title">Etwa 5 Minuten mit Aufgaben</h2>
               <p>Orientierungswert, kein Timer.</p>
             </div>
-            <ol>
-              <li><span>1</span><strong>Lesen</strong></li>
-              <li><span>2</span><strong>Anwenden</strong></li>
-              <li><span>3</span><strong>Abschließen</strong></li>
-            </ol>
+            <p>Du kannst die Abschnitte frei wählen. Aufgaben und Lesemarkierung sind freiwillig.</p>
+            {lesson.sources.length > 0 && (
+              <button
+                type="button"
+                className="source-link"
+                onClick={(event) => openSources(lesson.sources.map((source) => source.id), event.currentTarget)}
+              >
+                Alle Quellen der Lektion
+              </button>
+            )}
           </section>
           {lesson.blocks.map((block, index) => {
             return (
