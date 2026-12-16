@@ -135,3 +135,13 @@ Die überarbeitete Spielansicht nutzt die Karte bildschirmfüllend. Kurzcheck
 bei 1440 und 390 Pixeln mit Hafen, Kartenrückkehr, Vergleichstabelle auf der
 Laufbahn und Escape zum aktiven Ort. Die separate Sichtprüfung der aktualisierten
 Karte und Hafenansicht ergab keine verdeckten Bedienelemente.
+
+### Innenansichten · 16.12.2026
+
+Asteria bettet zusätzlich vorhandene Motive aus `Design/public/images` ein.
+`scene-forum-night.png` hinterlegt das Sternbild, `scene-marble.png` das
+Archiv und das Journal. Keine neue Bildgenerierung. Chromium-Kurzcheck
+bei 1440 und 390 Pixeln mit Hafen, Quellenwechsel, Talentwahl, Laufvergleich,
+Rückkehr zur Laufbahn, Logbuch, Wochenwechsel und Wegweiser.
+Das getrennte Agentenreview empfahl einen größeren Wochenhinweis und den
+Menünamen „Talente“ am Sternbild. Die Sichtprüfung bestätigte beide Korrekturen.
