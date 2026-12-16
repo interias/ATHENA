@@ -4,6 +4,36 @@ Diese Regeln gelten für neue und überarbeitete Spielansichten und Produktoberf
 [Asteria](../prototypen/asteria-prototyp.html) zeigt die Richtung. Der Prototyp
 bleibt separat. Historische Entwürfe und das D0-Labor dienen dem Vergleich.
 
+## Visuell lernen und selbst ausprobieren
+
+ATHENA ist durchgehend ein interaktives Lernspiel. In allen Kapiteln haben
+visuelle Erklärungen Vorrang. Wähle die Darstellung nach der fachlichen Frage.
+Eine Grafik, ein aussagekräftiger Bildvergleich, ein Diagramm oder eine
+belegte Kennzahl trägt die Erklärung. Ein Schmuckbild neben einem langen
+Text erfüllt dieses Ziel nicht. Wo die Aussage allein in Worten präzise
+bleibt, reicht eine kurze Szene oder Entscheidung.
+
+- Lass Lernende selbst etwas ändern und die Wirkung sehen. Eine Messgröße
+  wählen, eine Beobachtung aufdecken oder zwei Zustände vergleichen.
+  Eingaben, Bezug und Ergebnis müssen erkennbar zusammengehören. Erneutes
+  Ausprobieren bleibt möglich. Keine Aufgabe blockiert den freien Lernweg.
+- Zeige Einheiten, Vergleichsbasis, Quellen und Aussagegrenzen bei der Grafik.
+  Kennzeichne fiktive Fälle. Ergänze keine erfundenen Zeitreihen, Messpunkte,
+  Muskelaktivierungen oder persönlichen Vorhersagen. Beschreibe die Aussage
+  und Änderungen auch in Textform. Originaltexte und Quellenmarker erhalten
+  und als freiwillige Vertiefung direkt zugänglich machen.
+- Bei Anatomie und Übungen Bewegung animieren, wenn sie fachlich sinnvoll
+  darstellbar ist. Eine steuerbare Animation braucht erkennbare Phasen,
+  Abspielen, Pause, einen direkt bedienbaren Regler und eine Vergleichslage.
+  Eine Entscheidung zur beobachteten Bewegung erhält unmittelbare Rückmeldung.
+  Ohne automatischen Start arbeiten. Bei reduzierter Bewegung Standbilder
+  und manuelle Schritte anbieten.
+- Perspektive, Körperseite, Gelenkführung und relevante Lasten prüfen.
+  Reicht der Beleg nur für einen Ausschnitt, genau diesen zeigen und die
+  Auslassungen benennen. Keine generierten Bilder zur Simulation verformen.
+  Modellweg und Drehpunkt nicht als gemessene Anatomie ausgeben. Fachgrafiken
+  mit getrenntem Ersteller- und Agentenreview prüfen.
+
 ## Spielwelt und Karte
 
 - Die Welt füllt den verfügbaren Bildschirm. Bedienelemente sitzen am Ort der
@@ -18,6 +48,11 @@ bleibt separat. Historische Entwürfe und das D0-Labor dienen dem Vergleich.
 - Kapitel dürfen sich über Monate oder Jahre erstrecken. Anzahl, Reihenfolge
   und Dauer der Orte ergeben sich aus dem jeweiligen Inhalt. Eine Karte
   darf auch nur einen Ausschnitt eines Kapitels zeigen.
+- Welt, Akte, Kapitel und Nahansicht teilen ein Koordinatensystem. Gelände
+  und Sichtweite gehen weich ineinander über. Bei Erweiterungen vorhandene
+  [Anschlussstellen](asteria-weltkarte.md) nutzen. Erkundung darf lokal
+  erhalten bleiben und bleibt vom Lernstand getrennt. Der Atlas führt auch
+  durch Nebel direkt zu veröffentlichten Lektionen.
 
 ## Innenansichten
 

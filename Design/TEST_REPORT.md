@@ -145,3 +145,21 @@ bei 1440 und 390 Pixeln mit Hafen, Quellenwechsel, Talentwahl, Laufvergleich,
 Rückkehr zur Laufbahn, Logbuch, Wochenwechsel und Wegweiser.
 Das getrennte Agentenreview empfahl einen größeren Wochenhinweis und den
 Menünamen „Talente“ am Sternbild. Die Sichtprüfung bestätigte beide Korrekturen.
+
+### Weltkarte und visuelle Proben · 16.12.2026
+
+Die Karte übernimmt 93 Orts-IDs und Querverweise aus dem parallelen
+Lehrplanstand. Chromium bei 1440 und 390 Pixeln mit Kartenreise, Erkundung
+nach Neuladen, Direktreise und Messgrößenwahl. Die weiteren zwei Lektionen
+öffneten im Desktop-Atlas. Die Modellprobe zeigt eine isolierte Drehung der
+Schulterblattgeometrie 0.1.0 beim Armheben. Regler, Wiedergabe, Pause,
+Standbild bei Bewegungsreduktion und Richtungsfrage wurden kurz geprüft.
+
+Verwendet wurden die vorhandenen Illustrationen `l2-target-metric-v2.webp`
+und `l3-progression-v2.webp`. Die neuen SVG-Entwürfe entstanden im Code.
+Separates Agentenreview der Kartenzuordnung, Laufkarten, Bildvergleiche und
+Schulterbewegung anhand der in der Probe genannten Quellen. Die Nachprüfung
+bestätigte den korrigierten Distanzhinweis, den Kontrast des aktiven Schalters
+und die sichtbaren Bezugspunkte in der mobilen Schulteransicht. Die Rotation
+ist ein didaktischer Ausschnitt mit frei gewähltem Drehpunkt. Keine fachliche
+Freigabe einer vollständigen Übungsbewegung.

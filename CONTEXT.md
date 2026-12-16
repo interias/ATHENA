@@ -12,8 +12,9 @@ _Vermeiden_: Produktplattform, M0 als Bezeichnung für das Labor.
 **Pilotlektion**: „Gleiche Aufgabe, andere Reaktion“, die erste von drei verfügbaren
 Produktlektionen und die gemeinsame Textgrundlage der Designentwürfe.
 
-**Prototyp**: eigenständiger, vorläufiger Entwurf. Spielstand und Notizen in
-Asteria gehören ausschließlich zur offenen HTML-Datei.
+**Prototyp**: eigenständiger, vorläufiger Entwurf. Asteria speichert
+erkundete Regionen lokal im Browser. Notizen und Antworten bleiben in der
+offenen HTML-Datei. Der Produktlernstand ist davon unabhängig.
 
 **Kanonischer Lerntext**: Maßgebliche Originalfassung einer Lektion mit ihren Quellenmarkern; kanonisch bedeutet nicht fachlich freigegeben.
 _Vermeiden_: geprüfter Lehrtext als Synonym für kanonisch.

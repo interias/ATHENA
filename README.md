@@ -90,8 +90,9 @@ frühestens mit einem beauftragten M1.
 Die Offline-Entwürfe per Doppelklick öffnen. [Asteria](prototypen/asteria-prototyp.html)
 verbindet eine frei erkundbare Karte mit Magazinlektüre. Der
 [Vergleich](prototypen/athena-prototyp.html) wechselt zwischen Magazin, Lernatlas
-und Workshop. Beide benutzen nur den Arbeitsspeicher. Eine Produktentscheidung
-steht aus.
+und Workshop. Asteria merkt sich die [erkundeten Regionen](docs/asteria-weltkarte.md)
+im Browser. Antworten und Notizen bleiben bis zum Neuladen erhalten. Eine
+Produktentscheidung steht aus.
 
 Das [Design Lab](Design/README.md) dokumentiert die frühere D0-Erkundung.
 Die [D0-Spezifikation](docs/specs/d0-design-lab.md) gilt nur dort.

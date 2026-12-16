@@ -1,0 +1,51 @@
+# Asteria erweitern
+
+Die [Offline-Datei](../prototypen/asteria-prototyp.html) enthält im JSON-Element
+`atlas-data` einen Stand des Lernatlas vom 16.12.2026. `source` ist der SHA-256
+der verwendeten Datei `docs/plans/lernatlas.md` aus dem parallelen Lehrplanstand.
+Der Prototyp liest beim Öffnen keine externen Dateien.
+
+## Plan und Status
+
+`acts` enthält die vier Aktnamen. `regions` ordnet die Kapitel den Akten zu.
+`units` enthält 81 Einheiten und 12 Extras in Dokumentreihenfolge. Für den
+Hauptweg die Extras überspringen, für einen Nebenweg das Ziel hinter `Extra`
+als Abzweig und Rückkehr verwenden. `cross` bezeichnet einen gerichteten
+Querverweis. IDs auch bei neuer Reihenfolge beibehalten. Nur `verfügbar`
+öffnet eine Lektion. Aktuell sind das `ch01-l01`, `ch01-l02` und `ch01-l05`.
+Die fünf Spielszenen der ersten Lektion teilen sich deren ID.
+
+## Kartengeometrie
+
+Die Grundfläche misst 2400 × 1500 Welteinheiten. Der Ursprung liegt links
+oben, x steigt nach Osten, y nach Süden. Alle Stufen nutzen dieselben
+Koordinaten. Der Leuchtturm steht bei (178, 613). Das Hafenbild liegt auf
+(120, 416,67) mit Breite 400 und Höhe 266,66. Weiche Randmasken verbinden
+es mit der Übersicht. Beschriftungen liegen in einer eigenen Ebene.
+
+Jede Region reserviert vier offene Anschlüsse in `ports`. Beispiel für
+die westliche Fährlinie des Hafenviertels
+
+```json
+{"id":"ch01-W","x":145,"y":550,"direction":"W","kind":"Fähre","target":null}
+```
+
+1. Einen freien Anschluss nach Lage, Gelände und Typ auswählen. `null`
+   kennzeichnet eine Reserve. Die Reserven sind keine fertigen Verkehrswege.
+2. Im neuen Segment einen passenden Gegenanschluss anlegen. Die Richtung
+   zeigt jeweils aus der Region heraus. Den ersten Abschnitt in dieser
+   Richtung fortsetzen und den gegenüberliegenden tangential erreichen.
+   Die beiden Anschluss-IDs wechselseitig in `target` eintragen.
+3. Den Verbindungsweg als eigene SVG-Ebene hinzufügen. Land, Wasser und
+   Schatten überlappen lassen und die Detailränder weich ausblenden.
+   Vorhandene Regionen und Landmarken bleiben an ihren Koordinaten.
+4. Beim Erweitern über den bisherigen Rand die Kameragrenzen und die
+   Weltübersicht anpassen. Bei der betroffenen Zoomstufe kurz prüfen,
+   dass Beschriftung, Motiv und Trefffläche zusammenbleiben.
+
+## Erkundung
+
+Nur besuchte Regions-IDs landen unter `athena.asteria.explored.v1` im
+lokalen Browserspeicher. Ein anderes Profil oder ein anderer Dateipfad
+kann eine eigene Erkundung beginnen. Ohne Speicher bleibt der Nebelstatus
+für die offene Sitzung erhalten. Der Lernstand der Produkt-App bleibt getrennt.
