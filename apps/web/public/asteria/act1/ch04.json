@@ -1,0 +1,427 @@
+[
+  {
+    "id": "ch04-l01",
+    "lead": "Fiktive Szene · Am Signalposten hebt Myra einen Becher zum Mund. Der Oberarm bleibt seitlich am Körper, der Unterarm schwenkt nach oben. Auf halbem Weg hält sie inne. Hat der Muskel jetzt Feierabend?",
+    "paragraphs": [
+      "Verfolge zunächst nur das, was von außen sichtbar ist. Der Winkel zwischen Oberarm und Unterarm wird kleiner. Am Ellenbogen heißt diese Gelenkaktion Beugung. Mehrere Muskeln können dazu beitragen, darunter der Bizeps und ein tiefer gelegener Beuger, der Brachialis. Aus der sichtbaren Bewegung allein lässt sich der Beitrag der einzelnen Muskeln nicht ablesen. [H04]",
+      "Nun wechsle den Maßstab. Ein elektrisches Signal erreicht das Ende einer motorischen Nervenzelle. Dort vermittelt ein Botenstoff namens Acetylcholin die Nachricht an die Muskelfaser. Die spezialisierte Seite der Muskelfaser an dieser Kontaktstelle heißt motorische Endplatte. Bei ausreichender Erregung entsteht in der Muskelfaser ein eigenes elektrisches Signal. [H02]",
+      "Dieses Signal breitet sich über die Hülle der Faser und ihre Einstülpungen aus. Im Inneren setzen Speicher Kalziumionen frei. Damit kann das Zusammenspiel der Eiweiße Aktin und Myosin Kraft erzeugen. Das Bindeglied zwischen elektrischer Erregung und Kraftentwicklung heißt Erregungs-Kontraktions-Kopplung. [H03] [H06]",
+      "Was folgt daraus für unser vereinfachtes Modell? Der Becher bleibt kurz in der Luft. Sein Gewicht zieht weiter nach unten. Damit Myra die Stellung halten kann, müssen sich die Drehwirkungen am Ellenbogen ausgleichen. Eine solche Kraftentwicklung bei festgehaltenem Gelenkwinkel nennt man hier isometrische Haltearbeit. Das Standbild verrät also wenig darüber, wie viel gerade in den Muskelfasern passiert. [H04]"
+    ],
+    "visual": {
+      "title": "Vom Nervenende bis zum Becher",
+      "cards": [
+        {
+          "label": "Kontakt",
+          "text": "Acetylcholin überträgt die Nachricht an der motorischen Endplatte. Die Muskelfaser wird elektrisch erregt. [H02]"
+        },
+        {
+          "label": "Muskelfaser",
+          "text": "Elektrische Erregung löst die Freisetzung von Kalziumionen aus. Kraftentwicklung wird möglich. [H03]"
+        },
+        {
+          "label": "Gelenk",
+          "text": "Beim Anheben beugt sich der Ellenbogen. Beim Halten bleibt der Winkel gleich, obwohl Kraft nötig ist. [H04]"
+        }
+      ],
+      "note": "Funktionskette am fiktiven Becher. Die Darstellung lässt weitere Muskeln und die Steuerung im Gehirn aus."
+    },
+    "prompt": "Wie kann Myra den Becher mit unverändertem Ellenbogenwinkel frei vor sich halten?",
+    "options": [
+      "Die Kraft der Beuger ist auf null gefallen, weil sich der Winkel nicht ändert.",
+      "Der Botenstoff hält die Knochen im Gelenk mechanisch fest.",
+      "Muskelkraft kann die Drehwirkung der Last ausgleichen, während der Winkel gleich bleibt."
+    ],
+    "correct": 2,
+    "feedback": [
+      "Ohne eine entgegenwirkende Kraft würde das Gewicht den Unterarm hier nach unten drehen.",
+      "Acetylcholin vermittelt ein Signal zwischen Nerv und Muskelfaser. Es verankert keine Gelenke.",
+      "Genau das zeigt die Haltephase. Am Gelenk siehst du die Wirkung aller beteiligten Kräfte gemeinsam."
+    ],
+    "task": "Der Becher wird durch eine volle Kanne ersetzt. Erkläre in drei Stationen, wie das Anheben bei gleichbleibendem Oberarm möglich wird. Was bleibt beim Zuschauen unsichtbar?",
+    "model": "Der motorische Nerv erregt über die Endplatte Muskelfasern. Kalzium wird freigesetzt, und die Fasern können Kraft entwickeln. Die Beuger tragen dazu bei, den Unterarm im Ellenbogen anzuheben. Die Kraft des Bizeps allein kann ich beim Zuschauen nicht bestimmen.",
+    "criteria": [
+      "Nerv und Muskelfaser über die Endplatte verbinden.",
+      "Kalziumfreisetzung mit Kraftentwicklung verknüpfen.",
+      "Ellenbogenbeugung benennen und eine Grenze der Beobachtung erklären."
+    ],
+    "sources": [
+      {
+        "label": "[H04] Ellenbogenbeugung und Muskelaktivität",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13777703/"
+      },
+      {
+        "label": "[H02] Motorische Endplatte und Signalübertragung",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10461538/"
+      },
+      {
+        "label": "[H03] Elektrische Erregung und Kalziumfreisetzung",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5425715/"
+      },
+      {
+        "label": "[H06] Aktin, Myosin und der Zyklus der Querbrücken",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6514470/"
+      }
+    ]
+  },
+  {
+    "id": "ch04-l02",
+    "lead": "Fiktives Rätsel · Im Münzhof zeigt der Kassenwart zwei gleich hohe Bestände. „Vor und nach der Arbeit fast gleich viel ATP. Dann wurde wohl kaum welches benutzt.“ Myra fragt nach den Buchungen zwischen den beiden Zählungen.",
+    "paragraphs": [
+      "Adenosintriphosphat, kurz ATP, ist ein Molekül mit drei Phosphatgruppen. Bei seiner Spaltung mit Wasser entstehen unter anderem Adenosindiphosphat, kurz ADP, und freies Phosphat. Unter den Bedingungen in der Muskelzelle kann diese Reaktion andere Vorgänge antreiben. [H05]",
+      "Stell dir eine Nahaufnahme vor. Ein Myosinkopf sitzt gerade am Aktin. Bindet frisches ATP, kann sich der Kopf lösen. Die Spaltung von ATP bereitet ihn auf einen weiteren Arbeitszyklus vor. Viele solcher kleinen Zyklen tragen zur Kraftentwicklung bei. Sogar das Zurückpumpen von Kalziumionen in den Speicher benötigt ATP. [H06] [H05]",
+      "Die Muskelzelle bildet währenddessen laufend ATP nach. Ein schneller Weg nutzt Kreatinphosphat. Es kann eine Phosphatgruppe auf ADP übertragen. Daneben tragen der Abbau von Zucker und die Energieumwandlung in den Mitochondrien, spezialisierten Bereichen der Zelle, zur Neubildung bei. [H07]",
+      "Zur Kasse zurück. Der Bestand beschreibt die gerade vorhandene Menge. Der Umsatz beschreibt, wie viel pro Zeit eingesetzt wird. Solange die Neubildung Schritt hält, kann trotz hohen Umsatzes fast gleich viel ATP vorhanden bleiben. Gerade das macht die Schlussfolgerung des Kassenwarts so verführerisch. [H05]"
+    ],
+    "visual": {
+      "title": "Drei Buchungen im Muskel",
+      "cards": [
+        {
+          "label": "Myosinkopf",
+          "text": "ATP bindet, der Kopf löst sich vom Aktin. Die anschließende Spaltung gehört zum nächsten Zyklus. [H06]"
+        },
+        {
+          "label": "Kalziumpumpe",
+          "text": "Mit Energie aus der ATP-Spaltung gelangen Kalziumionen zurück in den Speicher. [H05]"
+        },
+        {
+          "label": "Kreatinphosphat",
+          "text": "Eine Phosphatgruppe wechselt auf ADP. Dadurch entsteht wieder ATP. [H07]"
+        }
+      ],
+      "note": "Arbeitsmodell für Verbrauch und Neubildung. Die Buchungen können gleichzeitig stattfinden. Die Münzen sind eine Analogie."
+    },
+    "prompt": "Welche Buchung gehört auf die Seite „ATP neu gebildet“?",
+    "options": [
+      "Kreatinphosphat überträgt eine Phosphatgruppe auf ADP.",
+      "Ein Myosinkopf bindet ein schon vorhandenes ATP-Molekül.",
+      "Eine Pumpe spaltet ATP beim Rücktransport von Kalzium."
+    ],
+    "correct": 0,
+    "feedback": [
+      "Aus ADP entsteht ATP. Das Kreatinphosphat gibt dabei seine Phosphatgruppe ab.",
+      "Die Bindung ermöglicht das Ablösen vom Aktin. Sie stellt kein neues ATP her.",
+      "Hier wird ATP zum Betrieb der Pumpe eingesetzt."
+    ],
+    "task": "Erkläre dem Kassenwart, wie ein nahezu unveränderter ATP-Bestand zu einem viel beschäftigten Muskel passt. Nenne je einen konkreten Vorgang auf beiden Seiten.",
+    "model": "Myosinköpfe setzen ATP um. Gleichzeitig kann über Kreatinphosphat wieder ATP aus ADP entstehen. Sind Verbrauch und gesamte Neubildung annähernd gleich groß, bleibt der Bestand fast konstant, auch wenn beide Raten hoch sind.",
+    "criteria": [
+      "Bestand von Umsatz pro Zeit trennen.",
+      "Eine konkrete Verwendung von ATP erklären.",
+      "Einen Weg der Neubildung nennen und die Bilanz begründen."
+    ],
+    "sources": [
+      {
+        "label": "[H05] Energieumsatz im arbeitenden Muskel",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5932573/"
+      },
+      {
+        "label": "[H06] Aktin, Myosin und der Zyklus der Querbrücken",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6514470/"
+      },
+      {
+        "label": "[H07] Wege der ATP-Bereitstellung bei intensiver Arbeit",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3005844/"
+      }
+    ]
+  },
+  {
+    "id": "ch04-l03",
+    "lead": "Fiktiver Schauplatz · Unter drei Bögen des Aquädukts steht jeweils ein Name. Kreatinphosphat. Glykolyse. Oxidative Energiebereitstellung. Myra läuft los. An welchem Bogen müsste sie anhalten, um das System zu wechseln?",
+    "paragraphs": [
+      "Bei der Frage sind zwei Eigenschaften durcheinandergeraten. Wie schnell lässt sich ATP nachbilden? Und wie viel lässt sich über einen längeren Abschnitt insgesamt bereitstellen? Wer im ersten Moment sehr schnell liefern kann, muss über den ganzen Lauf noch lange nicht den größten Beitrag leisten. [H08]",
+      "Über Kreatinphosphat lässt sich ATP besonders rasch erneuern. Der direkt verfügbare Vorrat an Kreatinphosphat ist begrenzt. Auch die Glykolyse liefert schnell ATP. So heißt eine Reaktionsfolge, die Zucker schrittweise abbaut. Ihre ATP-Bildung braucht direkt keinen Sauerstoff. Sie läuft auch dann ab, wenn Sauerstoff zur Verfügung steht. [H07]",
+      "In den Mitochondrien lässt sich mit Sauerstoff über längere Zeit viel ATP bereitstellen. Diesen Anteil nennen wir oxidativ. Dafür können unter anderem Abbauprodukte von Kohlenhydraten und Fetten genutzt werden. Bei einem abrupten Start erreicht dieser Weg seinen hohen Umsatz weniger schnell als die unmittelbare Bereitstellung über Kreatinphosphat. [H07] [H08]",
+      "Zeichne in Gedanken für jeden Weg eine Spur. Beim explosiven Antritt betonst du die schnelle Bereitstellung. Beim längeren gleichmäßigen Laufen gibst du der oxidativen Spur mehr Gewicht. Lass die Spuren überlappen. Aus der bloßen Uhrzeit ergibt sich weder ein genauer Wechselpunkt noch ein persönlicher Anteil. [H08]"
+    ],
+    "visual": {
+      "title": "Ein Lauf, drei Ausschnitte",
+      "cards": [
+        {
+          "label": "Antritt",
+          "text": "Hoher Bedarf in kurzer Zeit. Kreatinphosphat kann rasch beitragen. Auch die anderen Wege sind beteiligt."
+        },
+        {
+          "label": "Gleichmäßiger Abschnitt",
+          "text": "Über längere Zeit trägt die oxidative Bereitstellung viel bei. Auch der Zuckerabbau läuft weiter."
+        },
+        {
+          "label": "Endspurt",
+          "text": "Der Bedarf pro Sekunde steigt erneut. Schnelle Wege ergänzen die bereits laufende oxidative Bereitstellung."
+        }
+      ],
+      "note": "Qualitatives Arbeitsmodell für einen fiktiven Lauf. Die Karten zeigen Abschnitte einer Aufgabe, keine gemessenen Stoffwechselanteile. [H07] [H08]"
+    },
+    "prompt": "Wie kann im Endspurt die oxidative Bereitstellung hoch bleiben und ihr Anteil am Gesamtumsatz trotzdem sinken?",
+    "options": [
+      "Sobald Glykolyse einsetzt, endet die Sauerstoffnutzung.",
+      "Der gesamte ATP-Umsatz kann stärker steigen als der oxidative Beitrag.",
+      "Ein kleinerer Anteil bedeutet zwingend eine kleinere absolute Menge pro Sekunde."
+    ],
+    "correct": 1,
+    "feedback": [
+      "Glykolyse und oxidative Bereitstellung können gleichzeitig beitragen.",
+      "Der Anteil ist ein Verhältnis. Wenn der Gesamtumsatz stärker wächst, kann der Anteil trotz hoher oxidativer Rate sinken.",
+      "Vergleiche erst die Bezugsgrößen. Eine gleich große Menge kann Teil eines größeren Ganzen sein."
+    ],
+    "task": "Beschreibe einem Zeichner die drei Spuren für einen kurzen maximalen Antritt und einen längeren ruhigen Lauf. Welche Beschriftung wäre irreführend?",
+    "model": "Beim Antritt zeichne ich eine kräftige Spur für Kreatinphosphat, daneben Glykolyse und einen schon beteiligten oxidativen Weg. Beim längeren ruhigen Lauf betone ich die oxidative Bereitstellung. Eine Linie mit „Ab hier ausschließlich Sauerstoff“ würde einen falschen Schalter einzeichnen.",
+    "criteria": [
+      "Alle drei Wege einordnen.",
+      "Schnelle Bereitstellung von längerfristiger Kapazität unterscheiden.",
+      "Überlappung zeigen und feste Umschaltzeiten vermeiden."
+    ],
+    "sources": [
+      {
+        "label": "[H08] Gastin · Zusammenspiel bei maximalen Belastungen",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/11547894/"
+      },
+      {
+        "label": "[H07] Wege der ATP-Bereitstellung bei intensiver Arbeit",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3005844/"
+      }
+    ]
+  },
+  {
+    "id": "ch04-l04",
+    "lead": "Fiktive Reportage · Auf dem Dach des Pumpenhauses holt Myra tief Luft. „Einmal bis in den Oberschenkel, bitte.“ Du begleitest ein Sauerstoffmolekül vom Einatmen bis zu seinem Einsatz in einer arbeitenden Muskelzelle.",
+    "paragraphs": [
+      "Der erste Abschnitt ist eine Fahrt mit der Luft. Beim Einatmen gelangt frische Luft bis in die Lungenbläschen, die Alveolen. Unmittelbar daneben fließt Blut durch sehr feine Gefäße, die Kapillaren. Nun geht es durch eine dünne Trennschicht. Sauerstoff bewegt sich entlang eines Unterschieds im Sauerstoffteildruck aus dem Bläschen ins Blut. Dieser Übergang heißt Diffusion. [H09]",
+      "Im Blut reist der größte Teil des Sauerstoffs gebunden an Hämoglobin, den roten Blutfarbstoff in den roten Blutkörperchen. Das sauerstoffreiche Blut kommt von der Lunge zur linken Herzhälfte. Von dort gelangt es durch die Arterien bis in die kleinen Gefäße des arbeitenden Muskels. [H09]",
+      "Dort steht ein zweiter kurzer Weg durch Gewebe an. Sauerstoff wird vom Hämoglobin abgegeben und gelangt durch Diffusion in die Muskelfaser. In den Mitochondrien wird er bei der oxidativen Energiebereitstellung genutzt. Damit schließt sich der Weg zum Münzhof und zur Neubildung von ATP. [H09] [H05]",
+      "Die Route erklärt, warum eine Atemzählung allein die Frage nach dem Sauerstoffverbrauch des Oberschenkels offenlässt. Wie viel Luft mit jedem Atemzug ankommt, was das Blut transportiert und wie viel Sauerstoff der Muskel daraus aufnimmt, sind verschiedene Fragen."
+    ],
+    "visual": {
+      "title": "Reisetagebuch eines Sauerstoffmoleküls",
+      "cards": [
+        {
+          "label": "Lunge",
+          "text": "Atemluft → Lungenbläschen → Blut der Lungenkapillaren. Der Übergang ins Blut erfolgt durch Diffusion."
+        },
+        {
+          "label": "Kreislauf",
+          "text": "Lunge → linkes Herz → Arterien → Muskelkapillaren. Hämoglobin transportiert den größten Teil des Sauerstoffs."
+        },
+        {
+          "label": "Muskel",
+          "text": "Muskelkapillare → Gewebe → Muskelfaser → Mitochondrien. Hier wird Sauerstoff bei der oxidativen ATP-Bildung genutzt."
+        }
+      ],
+      "note": "Vereinfachte Wegskizze einer Route zum Muskel. Der Rückweg des Blutes und die Abgabe von Kohlendioxid fehlen. [H09]"
+    },
+    "prompt": "Wo wechselt das Molekül auf seiner Reise vom Blutstrom in Richtung arbeitende Muskelfaser?",
+    "options": [
+      "An den Kapillaren des Muskels",
+      "Beim Eintritt ins linke Herz",
+      "An den Lungenbläschen beim Einatmen"
+    ],
+    "correct": 0,
+    "feedback": [
+      "Dort wird Sauerstoff abgegeben und diffundiert ins Gewebe.",
+      "An dieser Stelle wird sauerstoffreiches Blut weitertransportiert. Der Oberschenkel ist noch nicht erreicht.",
+      "Hier verläuft der gesuchte Übergang in der anderen Richtung, aus der Atemluft ins Blut."
+    ],
+    "task": "Eine Uhr zeigt nur die Atemfrequenz. Erkläre anhand der Route, warum das keine Messung der Sauerstoffnutzung im Bein ist. Wo wird der Sauerstoff genutzt?",
+    "model": "Die Frequenz zählt Atemzüge. Sie sagt mir weder das Luftvolumen pro Atemzug noch, wie viel Sauerstoff mit dem Blut zum Bein gelangt und ins Gewebe übertritt. Die Mitochondrien nutzen ihn für die oxidative ATP-Bereitstellung.",
+    "criteria": [
+      "Atemfrequenz und Luftmenge unterscheiden.",
+      "Bluttransport und Übergang ins Gewebe einordnen.",
+      "Den Einsatz in den Mitochondrien benennen."
+    ],
+    "sources": [
+      {
+        "label": "[H09] Sauerstofftransport unter Belastung",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8026750/"
+      },
+      {
+        "label": "[H05] Energieumsatz im arbeitenden Muskel",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5932573/"
+      }
+    ]
+  },
+  {
+    "id": "ch04-l05",
+    "lead": "Fiktiver Fall · Von der Aussichtsterrasse führt eine Treppe zur Laufbahn. Unten angekommen trabt Daria los. Nach wenigen Minuten atmet sie schneller, ihr Puls steigt. „Da ist er ja“, sagt Myra, „der Trainingseffekt.“ Welchen meint sie?",
+    "paragraphs": [
+      "Für die erste Geschichte brauchst du nur diesen einen Lauf. Wie oft schlägt Darias Herz pro Minute? Diese Zahl heißt Herzfrequenz. Wie viel Blut verlässt die linke Herzkammer mit einem Schlag? Das ist das Schlagvolumen. Multiplizierst du beide Größen, erhältst du das pro Minute ausgeworfene Blutvolumen, das Herzzeitvolumen. [H09]",
+      "Bei dynamischer Belastung wie Laufen kann das Herzzeitvolumen steigen. Dazu können sowohl die höhere Schlagfrequenz als auch ein größeres Schlagvolumen beitragen. Der Puls allein liefert nur einen Faktor der Rechnung. Selbst das Blutvolumen pro Minute sagt noch nicht, wie viel Sauerstoff ein bestimmter Muskel nutzt. [H09]",
+      "Die zweite Geschichte braucht mehr Zeit. Verändert sich nach mehreren Wochen, wie rasch der Puls beim Übergang vom Sitzen zu einer festgelegten Belastung steigt und danach wieder fällt? Eine Trainingsstudie fand unter anderem eine schnellere Umstellung der Herzfrequenz. Das ist ein Befund zu einem zeitlichen Verlauf in dieser Untersuchung. Darias einzelner Pulswert kann diese Frage nicht beantworten. [H10]",
+      "Achte beim Lesen auf die Vergleichsachse. „Vor und während des Laufs“ beschreibt die unmittelbare Reaktion. „Vor und nach mehreren Wochen bei derselben Aufgabe“ eröffnet die Frage nach Anpassung. Dafür sind wiederholte Beobachtungen unter vergleichbaren Bedingungen sinnvoll. [S06] [S33]"
+    ],
+    "visual": {
+      "title": "Welche Größe fehlt?",
+      "cards": [
+        {
+          "label": "Schläge pro Minute",
+          "text": "Die Herzfrequenz verrät, wie oft das Herz schlägt. Daria meldet einen Anstieg."
+        },
+        {
+          "label": "Milliliter pro Schlag",
+          "text": "Das Schlagvolumen wäre der zweite Faktor. Darias Uhr nennt hier keinen Wert."
+        },
+        {
+          "label": "Milliliter pro Minute",
+          "text": "Herzfrequenz × Schlagvolumen ergibt das Herzzeitvolumen. Die Einheit „Schlag“ kürzt sich heraus."
+        }
+      ],
+      "note": "Rechenmodell am fiktiven Beispiel. Ohne Schlagvolumen fehlt ein Faktor. Die Anzeige berechnet keine persönliche Belastbarkeit. [H09]"
+    },
+    "prompt": "Welche Aufzeichnung passt zur Frage, ob sich die Geschwindigkeit der Kreislaufreaktion über mehrere Wochen verändert hat?",
+    "options": [
+      "Nur der höchste Puls beim ersten Lauf und die Zeit im Ziel beim zweiten",
+      "Wiederholte Pulskurven beim gleichen Belastungsbeginn und in der Erholung, vor und nach dem Zeitraum",
+      "Die Zahl aller Schritte im Verlauf der Wochen"
+    ],
+    "correct": 1,
+    "feedback": [
+      "Die beiden Werte erfassen verschiedene Größen. Keiner zeigt, wie schnell der Puls sich umstellt.",
+      "Hier lässt sich der zeitliche Verlauf innerhalb der Aufgabe über mehrere Termine vergleichen. Die Ursache bleibt gesondert zu prüfen.",
+      "Die Schrittzahl beschreibt einen Teil der Aktivität. Den Wechsel der Herzfrequenz siehst du darin nicht."
+    ],
+    "task": "Myra möchte schreiben „Der Puls steigt, das Herz ist besser trainiert“. Verfasse eine kurze Korrektur mit einer Beobachtung und einer prüfbaren Langzeitfrage.",
+    "model": "Beim Übergang zum Laufen stieg Darias Herzfrequenz. Das ist eine akute Reaktion. Verändert sich über mehrere Wochen, wie schnell sie bei demselben Tempo nach dem Start ansteigt und nach dem Ende zurückgeht?",
+    "criteria": [
+      "Die unmittelbare Reaktion zeitlich zuordnen.",
+      "Einen längerfristigen Vergleich der gleichen Größe beschreiben.",
+      "Aus der Einzelbeobachtung keine Anpassung behaupten."
+    ],
+    "sources": [
+      {
+        "label": "[H09] Sauerstofftransport unter Belastung",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8026750/"
+      },
+      {
+        "label": "[H10] Reaktionen auf eine konstante Belastung vor und nach Training",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/7364606/"
+      },
+      {
+        "label": "[S06] Jeffries et al. · Konzept für Trainingseffekte",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34519982/"
+      },
+      {
+        "label": "[S33] Hopkins · Zuverlässigkeit wiederholter Messungen",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/10907753/"
+      }
+    ]
+  },
+  {
+    "id": "ch04-l06",
+    "lead": "Fiktive Bildreportage · Zwei Aufnahmen liegen am Überlauf. Links stemmt Daria in einem kurzen, sehr anstrengenden Satz eine Last. Rechts beschleunigt sie nach mehreren Minuten gleichmäßigen Laufens für die letzte Runde. Unter beiden Bildern steht „Jetzt geht die Luft aus“.",
+    "paragraphs": [
+      "Ein Standbild zeigt keine Stoffwechselrate. Gib jedem Bild deshalb zuerst seine Zeit zurück. Links beginnt die Anstrengung nach einer ruhigen Pause und verlangt rasch viel Kraft. Rechts beginnt die Beschleunigung mitten in einer bereits laufenden Belastung. Beide Male steigt der Bedarf an ATP pro Zeit. Die Ausgangslage unterscheidet sich. [H05] [H08]",
+      "Für das erste Bild lohnt sich eine Nahaufnahme. Myosinköpfe setzen ATP um, Kalziumpumpen ebenfalls. Über Kreatinphosphat kann ATP besonders rasch neu gebildet werden. Auch der Zuckerabbau und die oxidative Bereitstellung können beitragen. Wie viel jeder Weg liefert, verrät das Wort „Kraftsatz“ nicht. [H05] [H07]",
+      "Beim zweiten Bild beginnt die Geschichte vor der Schlussrunde. Während des längeren gleichmäßigen Abschnitts arbeitet die oxidative Bereitstellung bereits. Mit der Beschleunigung kann der ATP-Bedarf schneller zunehmen als der oxidative Beitrag. Die schnellen Wege können die zusätzliche Nachfrage mit abdecken. Der Sauerstofftransport über Lunge, Herz und Blut läuft dabei weiter. [H08] [H09]",
+      "„Jetzt geht die Luft aus“ kann als Zitat das Empfinden einer Person wiedergeben. Als Erklärung für die Leistungsgrenze müsste der Satz viel mehr leisten. Aus einem Bild oder einem Atemgeräusch lässt sich weder der begrenzende Prozess bestimmen noch eine Aufteilung der Energiebereitstellung in Prozent."
+    ],
+    "visual": {
+      "title": "Die fehlenden Sekunden vor der Aufnahme",
+      "cards": [
+        {
+          "label": "Links · Kraftsatz",
+          "text": "Nach einer Pause beginnt ein kurzer, sehr anstrengender Satz. Von Beginn an muss rasch ATP nachgebildet werden."
+        },
+        {
+          "label": "Rechts · Lauf",
+          "text": "Vor dem Endspurt lagen bereits mehrere Minuten gleichmäßigen Laufens. Die oxidative Bereitstellung ist im Gang."
+        },
+        {
+          "label": "Beide · neue Nachfrage",
+          "text": "Bei höherem Bedarf können schnelle Wege und oxidative Bereitstellung gleichzeitig beitragen. Die Ausgangslagen sind verschieden."
+        }
+      ],
+      "note": "Zwei fiktive Belastungsprofile. Keine gemessenen Stoffwechselraten und keine individuellen Anteile. [H07] [H08]"
+    },
+    "prompt": "Welche Deutung passt zur Schlussrunde?",
+    "options": [
+      "Die anhaltende Atmung belegt, dass die oxidative Bereitstellung den Mehrbedarf allein deckt.",
+      "Die letzte Runde ist kurz, also hat die vorherige Belastung keine Bedeutung.",
+      "Bei der Beschleunigung können schnelle Wege die bereits laufende oxidative Bereitstellung ergänzen."
+    ],
+    "correct": 2,
+    "feedback": [
+      "Die Atmung läuft weiter, während auch schnelle Wege ATP liefern können. Ihre Anteile sind daraus nicht ablesbar.",
+      "Hier wird die letzte Runde wie ein isolierter Start aus Ruhe behandelt. Die vorausgegangene Arbeit gehört zum Profil.",
+      "Der Ausgangszustand unterscheidet den Endspurt vom ersten Antritt. Die zusätzlichen Beiträge bleiben offen."
+    ],
+    "task": "Verfasse je eine Bildunterschrift für Kraftsatz und Schlussrunde. Ergänze einen gemeinsamen Satz dazu, was du nicht beziffern kannst.",
+    "model": "Kurzer schwerer Satz nach einer Pause, rasche ATP-Neubildung unter anderem über Kreatinphosphat. In der Schlussrunde ergänzen schnelle Wege die während des Laufs schon aktive oxidative Bereitstellung. Aus Dauer und Anstrengung allein kann ich Darias einzelne Anteile nicht in Prozent angeben.",
+    "criteria": [
+      "Dauer oder Vorgeschichte und Intensität in beiden Bildern berücksichtigen.",
+      "Die schnelle ATP-Bereitstellung und die oxidative Beteiligung verbinden.",
+      "Persönliche Anteile und Leistungsgrenzen offenlassen."
+    ],
+    "sources": [
+      {
+        "label": "[H05] Energieumsatz im arbeitenden Muskel",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5932573/"
+      },
+      {
+        "label": "[H08] Gastin · Zusammenspiel bei maximalen Belastungen",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/11547894/"
+      },
+      {
+        "label": "[H07] Wege der ATP-Bereitstellung bei intensiver Arbeit",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3005844/"
+      },
+      {
+        "label": "[H09] Sauerstofftransport unter Belastung",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8026750/"
+      }
+    ]
+  },
+  {
+    "id": "ch04-x01",
+    "lead": "Fiktive Nebenquest · Der Mosaikleger hat drei wunderschöne Tanks gesetzt. Ein Pfeil führt vom leeren ersten Tank zum vollen zweiten und von dort zum dritten. Myra bestellt schon den Meißel. Welches Detail muss weg?",
+    "paragraphs": [
+      "Das Bild hat eine Stärke. Es erinnert daran, dass ein Weg ATP sehr schnell und ein anderer über längere Zeit in großer Menge liefern kann. Für diese beiden Fragen brauchst du verschiedene Begriffe. Die Rate beschreibt die Menge pro Zeit. Die Kapazität beschreibt die insgesamt bereitstellbare Menge unter den betrachteten Bedingungen. [H08]",
+      "Die Pfeile fügen eine dritte Behauptung hinzu. Erst wenn ein Tank leer sei, dürfe der nächste liefern. Gerade das führt in die Irre. Bei einem intensiven Antritt können Kreatinphosphat, Glykolyse und oxidative Prozesse überlappend zur ATP-Bildung beitragen. Ihre relativen Beiträge können sich verschieben. [H07] [H08]",
+      "Was würdest du setzen, wenn nur die Pfeile ausgetauscht werden dürfen? Drei Wege zu einem gemeinsamen Ziel sind ein Anfang. Dass die Wege gleichzeitig offen sind, heißt noch lange nicht, dass sie gleich viel liefern. Lass in deiner Legende Platz für diesen Unterschied."
+    ],
+    "visual": {
+      "title": "Fehlersuche im fiktiven Mosaik",
+      "cards": [
+        {
+          "label": "Linker Tank",
+          "text": "Aufschrift „Kreatinphosphat liefert rasch“. Das ist eine Aussage zur Rate. [H07]"
+        },
+        {
+          "label": "Pfeil zum mittleren Tank",
+          "text": "Aufschrift „Glykolyse erst nach Leerstand“. Prüfe die Bedingung im Wort „erst“."
+        },
+        {
+          "label": "Pfeil zum rechten Tank",
+          "text": "Aufschrift „Oxidative Bereitstellung erst ganz am Ende“. Was wäre dann während eines längeren Laufs vor dem Ziel geschehen?"
+        }
+      ],
+      "note": "Bewusst fehlerhafter Entwurf zur Korrektur. Das Tankbild veranschaulicht keine gemessenen Reserven. [H08]"
+    },
+    "prompt": "Welche Änderung behebt den zentralen Fehler des Mosaiks?",
+    "options": [
+      "Alle drei Wege können gleichzeitig zur ATP-Bildung beitragen. Die Pfeile führen zum selben Ziel.",
+      "Die Tanks behalten ihre Reihenfolge und erhalten minutengenaue Startzeiten.",
+      "Die drei Tanks werden gleich groß, damit jeder Weg genau ein Drittel liefert."
+    ],
+    "correct": 0,
+    "feedback": [
+      "So entfällt die Bedingung, dass ein Weg erst nach dem Versiegen eines anderen beginnt.",
+      "Die Zeitangaben würden eine unzutreffende Trennung präziser aussehen lassen.",
+      "Gleichzeitige Beteiligung bedeutet keine gleich großen Anteile."
+    ],
+    "task": "Formuliere die neue Bildlegende in zwei Sätzen. Trenne dabei den zeitlichen Ablauf von der Größe der Beiträge.",
+    "model": "Die drei Wege können sich bei der ATP-Bereitstellung zeitlich überlappen. Wie viel jeder Weg beiträgt, hängt unter anderem von Intensität und Dauer ab.",
+    "criteria": [
+      "Den Leerstand als falsche Startbedingung entfernen.",
+      "Gleichzeitige Beiträge ohne feste Anteile beschreiben."
+    ],
+    "sources": [
+      {
+        "label": "[H08] Gastin · Zusammenspiel bei maximalen Belastungen",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/11547894/"
+      },
+      {
+        "label": "[H07] Wege der ATP-Bereitstellung bei intensiver Arbeit",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3005844/"
+      }
+    ]
+  }
+]

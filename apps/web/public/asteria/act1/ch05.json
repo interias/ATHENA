@@ -1,0 +1,459 @@
+[
+  {
+    "id": "ch05-l01",
+    "lead": "Fiktiver Fall · Am Wettkampfportal soll Daria zwei Siegerkränze vergeben. Einen für die größte Verbesserung im Krafttest, einen für den größten Muskelzuwachs. Der Schreiber hat nur eine Liste dabei.",
+    "paragraphs": [
+      "Auf der Liste steht, welche Masse die Teilnehmerinnen mit beiden Beinen einmal an derselben Beinpresse bewegt haben. Sitzposition, Tiefe und Regeln für eine gültige Wiederholung blieben gleich. Für den ersten Kranz hat Daria eine klare Regel vereinbart. Es zählt die Differenz in Kilogramm. Wer am Ende am meisten bewegt, kann trotzdem bei der Verbesserung hinten liegen.",
+      "Für den zweiten Kranz braucht sie einen anderen Vergleich. Eine Zunahme der Muskelgröße heißt Hypertrophie. Hier soll es um das Volumen des vorderen Oberschenkelmuskels gehen, des Quadrizeps. Dazu müsste Daria diesen Muskel zu Beginn und am Ende mit einer passenden Methode erfassen lassen. Schon ein einziges Bild vom Endtag ließe offen, wie groß er zu Beginn war. [S35]",
+      "Warum reicht die Kraftliste nicht für beide Kränze? Bei Kraftzuwächsen können sowohl Muskelwachstum als auch eine veränderte nervale Ansteuerung mitspielen. Balshaw und Kollegen erhoben bei jungen Männern das Volumen des Quadrizeps per Magnetresonanztomografie und untersuchten die Ansteuerung gesondert. Der Krafttest allein legt die jeweiligen Beiträge für eine einzelne Person nicht offen. [S35]",
+      "Im Wettkampfprotokoll bleibt der zweite Kranz deshalb am Haken. Daria kann trotzdem ein präzises Ergebnis drucken."
+    ],
+    "visual": {
+      "title": "Beinpresse · höchste gültige Last für eine Wiederholung",
+      "labels": [
+        "Eleni · Start",
+        "Eleni · Ende",
+        "Iris · Start",
+        "Iris · Ende"
+      ],
+      "values": [
+        100,
+        115,
+        120,
+        130
+      ],
+      "unit": "kg",
+      "note": "Fiktive Testwerte. Vergleiche die Änderung innerhalb jeder Person. Muskelvolumen wurde nicht erhoben. [S35]"
+    },
+    "prompt": "Welche Entscheidung folgt aus den vereinbarten Regeln?",
+    "options": [
+      "Iris gewinnt den ersten Kranz, weil 130 kg den höchsten Endwert darstellen.",
+      "Eleni gewinnt den ersten Kranz mit 15 kg Zuwachs. Der zweite bleibt offen.",
+      "Eleni gewinnt beide Kränze, weil sie sich auch prozentual stärker verbessert hat."
+    ],
+    "correct": 1,
+    "feedback": [
+      "130 kg ist der höchste Endwert. Der Wettbewerb zählt den Abstand zum eigenen Startwert.",
+      "Eleni gewinnt 15 kg hinzu, Iris 10 kg. Für den Größenvergleich fehlen beide Messzeitpunkte.",
+      "Auch ein korrekt berechneter prozentualer Kraftzuwachs bleibt eine Aussage über den Krafttest."
+    ],
+    "task": "Der Schreiber liefert zwei Bilder von Elenis rechtem Oberschenkel, beide vom Endtag. Was würdest du vor einer Aussage über Wachstum nachfordern?",
+    "model": "Mir fehlt eine vergleichbare Ausgangsmessung desselben Muskels. Ich würde außerdem klären, ob beide Untersuchungen mit derselben Methode das gesamte vereinbarte Muskelvolumen erfasst haben.",
+    "criteria": [
+      "Ausgangswert gefordert",
+      "Muskel und Messgröße benannt",
+      "Vergleichbare Erhebung begründet"
+    ],
+    "sources": [
+      {
+        "label": "[S35] Balshaw et al. · Kraft, Muskelvolumen und Ansteuerung",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28239775/"
+      }
+    ]
+  },
+  {
+    "id": "ch05-l02",
+    "lead": "Fiktiver Fall · In der Gewichthalle liegen 60 kg auf der einen und 72 kg auf der anderen Seite. „Wer hebt schwerer?“ fragt Myra. Daria schreibt zwei verschiedene Namen auf.",
+    "paragraphs": [
+      "Die erste Antwort steckt auf den Scheiben. Eleni bewegt 60 kg, Iris 72 kg. Diese Angabe in Kilogramm beschreibt die absolute Last. Für die zweite Antwort braucht Daria eine Bezugsgröße. Sie nimmt die höchste Last, die jede der beiden in derselben Übung einmal regelgerecht bewältigt hat. Dieses Einermaximum wird oft als 1RM bezeichnet, kurz für One-Repetition Maximum. [K01]",
+      "Teile die verwendete Last durch das jeweilige Einermaximum und multipliziere mit 100. So erhältst du die relative Last in Prozent dieses Testwerts. Eleni hat 75 kg als Einermaximum, Iris 100 kg. Aus 60 geteilt durch 75 werden 80 Prozent. Aus 72 geteilt durch 100 werden 72 Prozent. Die Reihenfolge dreht sich um.",
+      "Die Rechnung behält ihre Bedeutung nur mit passendem Nenner. Wäre Iris’ Referenz aus einer anderen Übung, würde der Bruch eine andere Frage beantworten. Ein Monate alter Test kann als historischer Bezug dienen. Ob er die heutige Fähigkeit trifft, bleibt dann offen.",
+      "Noch eine Lesart von „schwer“ wartet im Spiegelhof. Wie anstrengend eine Person den ganzen Satz fand, müsste sie selbst berichten. Die Last allein verrät noch nicht einmal, wie viele Wiederholungen sie ausgeführt hat. [K02]"
+    ],
+    "visual": {
+      "title": "Welcher Bezug steht unter dem Bruchstrich?",
+      "cards": [
+        {
+          "label": "Eleni",
+          "text": "60 kg im Satz. Ihr Einermaximum in derselben Übung beträgt 75 kg."
+        },
+        {
+          "label": "Iris",
+          "text": "72 kg im Satz. Ihr Einermaximum in derselben Übung beträgt 100 kg."
+        },
+        {
+          "label": "Kontrollfrage",
+          "text": "Sind Übung, Bewegungsumfang und Bezugszeitpunkt für beide Rechnungen passend?"
+        }
+      ],
+      "note": "Fiktives Rechenbeispiel. Die Prozentwerte beziehen sich auf das jeweilige Einermaximum. [K01]"
+    },
+    "prompt": "Wer arbeitet mit der höheren relativen Last?",
+    "options": [
+      "Eleni mit 80 % ihres Einermaximums.",
+      "Iris mit 72 kg auf der Stange.",
+      "Das geht erst mit dem Körpergewicht beider Personen."
+    ],
+    "correct": 0,
+    "feedback": [
+      "60 ÷ 75 ergibt 0,8. Iris erreicht 0,72 ihres Referenzwerts.",
+      "Iris bewegt absolut mehr. Ihre Referenz ist ebenfalls größer.",
+      "Eine Rechnung pro Kilogramm Körpergewicht hätte einen anderen Nenner."
+    ],
+    "task": "Auf einer dritten Tafel steht „50 kg, 80 %“. Ergänze die fehlende Bezugsgröße unter unserer Konvention und stelle eine Rückfrage.",
+    "model": "Das zugrunde gelegte Einermaximum beträgt 50 ÷ 0,8 = 62,5 kg. Wurde es in derselben Übung mit denselben Regeln ermittelt?",
+    "criteria": [
+      "62,5 kg hergeleitet",
+      "Einermaximum als Bezug genannt",
+      "Passung des Tests hinterfragt"
+    ],
+    "sources": [
+      {
+        "label": "[K01] Last und Einermaximum · Begriffsgrundlage",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35790622/"
+      },
+      {
+        "label": "[K02] Petro et al. · Anstrengungsskalen im Krafttraining",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11569527/"
+      }
+    ]
+  },
+  {
+    "id": "ch05-l03",
+    "lead": "Fiktiver Fall · Im Spiegelhof bricht Iris nach acht Wiederholungen ab. Im Protokoll stehen eine Acht, eine Neun und eine Eins. Alle drei Einträge gehören zu demselben Satz.",
+    "paragraphs": [
+      "Acht Wiederholungen hat der Schreiber gezählt. Auf Nachfrage meint Iris, eine weitere hätte sie noch mit der vereinbarten Technik geschafft. Diese Einschätzung nennt man Wiederholungen in Reserve, englisch Repetitions in Reserve oder RIR. Der Eintrag lautet also 1 RIR. Wie viele zusätzliche Wiederholungen tatsächlich gelungen wären, ist in diesem Satz unbeobachtet geblieben. [K03]",
+      "Neben der Eins steht die Neun für die empfundene Anstrengung, englisch Rating of Perceived Exertion oder RPE. Die Halle verwendet dafür eine spezielle, an der verbleibenden Wiederholungszahl ausgerichtete Skala. Auf dieser Skala entspricht eine Neun einer geschätzten weiteren Wiederholung. Eine Zehn steht für maximale Anstrengung. Andere Anstrengungsskalen können anders beschriftet sein. [K02]",
+      "Die beiden Einträge lesen sich wie unabhängige Zeugenaussagen. Hier stammen sie aus derselben Einschätzung. Wer aus der Neun die Eins übersetzt, bekommt dadurch keine zweite Bestätigung.",
+      "Wie verlässlich ist die Schätzung? Eine Auswertung von Untersuchungen zum Satzende fand im Mittel eine Tendenz, die verbleibende Zahl zu unterschätzen. Ein Gruppentrend liefert für Iris keinen festen Korrekturwert. Bei ihrer nächsten Notiz lohnt sich die Frage, was überhaupt als gültige weitere Wiederholung gelten würde. [K03]"
+    ],
+    "visual": {
+      "title": "Drei Einträge, zwei Informationsquellen",
+      "cards": [
+        {
+          "label": "Zählung",
+          "text": "Der Schreiber hat 8 ausgeführte Wiederholungen gesehen."
+        },
+        {
+          "label": "Aussage",
+          "text": "Iris schätzt nach dem Satz noch 1 gültige Wiederholung in Reserve."
+        },
+        {
+          "label": "Skalenwert",
+          "text": "RPE 9 auf der reservebasierten Skala der Halle."
+        }
+      ],
+      "note": "Fiktiver Satz. Die reservebasierte Skala gilt für diese Aufgabe. [K02] [K03]"
+    },
+    "prompt": "Welche Formulierung taugt für die Auswertung?",
+    "options": [
+      "Neun Wiederholungen sind als persönliche Höchstleistung gemessen.",
+      "Die beiden Skalen bestätigen unabhängig, dass Iris genau eine Wiederholung schaffen konnte.",
+      "Gezählt wurden acht. Die neunte bleibt eine Einschätzung von Iris."
+    ],
+    "correct": 2,
+    "feedback": [
+      "Die neunte wurde hier gar nicht ausgeführt.",
+      "Beide Angaben drücken in diesem Protokoll dieselbe Einschätzung aus.",
+      "Du trennst das beobachtete Satzende von der Schätzung über den möglichen weiteren Verlauf."
+    ],
+    "task": "Eine zweite Person schreibt „9 von 10“ unter die gesamte Einheit. Darfst du daraus 1 RIR für den letzten Satz ableiten?",
+    "model": "Ich würde nach der Skala und ihrem Bezug fragen. Eine Bewertung der ganzen Einheit kann mehrere Sätze zusammenfassen. Die Zuordnung zu 1 RIR setzt die passende reservebasierte Skala für genau diesen Satz voraus.",
+    "criteria": [
+      "Bezugszeitraum geprüft",
+      "Skalenanker erfragt",
+      "Keine exakte Reserve behauptet"
+    ],
+    "sources": [
+      {
+        "label": "[K02] Petro et al. · Anstrengungsskalen im Krafttraining",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11569527/"
+      },
+      {
+        "label": "[K03] Halperin et al. · Genauigkeit geschätzter Reserven",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34542869/"
+      }
+    ]
+  },
+  {
+    "id": "ch05-l04",
+    "lead": "Fiktiver Fall · Zwei Wachstafeln im Satzarchiv tragen dasselbe Siegel „1.200“. Auf der ersten stehen drei Sätze, auf der zweiten vier. Hat der Archivar falsch gerechnet?",
+    "paragraphs": [
+      "Ein Satz ist hier eine Folge von Wiederholungen bis zur nächsten Satzpause. Für die erste Tafel zählt Myra drei Sätze mit je acht Wiederholungen bei 50 kg. Die zweite nennt vier Sätze zu je sechs Wiederholungen bei ebenfalls 50 kg. Beide Male kommen 24 Wiederholungen zusammen.",
+      "Wie viel Training war das nun? Der Ausdruck Volumen kann je nach Fragestellung verschiedene Zählweisen meinen. Wer Sätze zählt, findet einen Unterschied. Wer die Zahl aller Wiederholungen sucht, erhält Gleichstand. Der Archivar verwendet eine dritte Größe. Er addiert für jede Wiederholung die äußere Last. Bei gleicher Last und gleicher Wiederholungszahl je Satz lässt sich diese Volumenlast als Sätze × Wiederholungen × Last berechnen. [S04]",
+      "Das Siegel passt also zu beiden Tafeln. Die 1.200 kg sind die aufsummierten Lastangaben. Gleichzeitig auf dem Gerät waren jeweils 50 kg. In der Summe fehlen der Weg der Last und die Pausendauer. Das lässt sich leicht prüfen, indem du im ersten Protokoll jede Pause gedanklich verdoppelst. Keine der drei Zahlen in der Rechnung ändert sich.",
+      "Wenn der nächste Bericht behauptet, beide Einheiten hätten gleich lange gedauert, frag nach den Zeitangaben. Selbst die gleiche Übung und die gleiche Summe schließen verschiedene Pausenpläne ein."
+    ],
+    "visual": {
+      "title": "Wie kam das Siegel zustande?",
+      "cards": [
+        {
+          "label": "Tafel A",
+          "text": "3 Sätze × 8 Wiederholungen × 50 kg. Zwischen den Sätzen liegen 2 Pausen."
+        },
+        {
+          "label": "Tafel B",
+          "text": "4 Sätze × 6 Wiederholungen × 50 kg. Zwischen den Sätzen liegen 3 Pausen."
+        },
+        {
+          "label": "Rechenprobe",
+          "text": "A und B ergeben je 24 Wiederholungen und 1.200 kg Volumenlast. Die Länge der Pausen fehlt."
+        }
+      ],
+      "note": "Fiktive Protokolle derselben Übung. Die Summe folgt der hier gewählten Volumendefinition. [S04]"
+    },
+    "prompt": "Welche Information unterscheidet die Tafeln trotz gleicher Volumenlast?",
+    "options": [
+      "Die Gesamtzahl ausgeführter Wiederholungen.",
+      "Die Zahl der Sätze und der Pausen zwischen ihnen.",
+      "Die dokumentierte Pausenzeit in Minuten."
+    ],
+    "correct": 1,
+    "feedback": [
+      "3 × 8 und 4 × 6 ergeben beide 24.",
+      "Vier Sätze enthalten hier drei Zwischenpausen, drei Sätze enthalten zwei.",
+      "Die Pausen lassen sich zählen. Ihre Dauer wurde nicht festgehalten."
+    ],
+    "task": "Eine dritte Tafel nennt zwei Sätze zu zehn Wiederholungen mit je 40 kg und einen Satz zu acht mit 50 kg. Ordne sie ein.",
+    "model": "Drei Sätze, 28 Wiederholungen, 2 × 10 × 40 kg + 8 × 50 kg = 1.200 kg Volumenlast. Die Summe entspricht beiden anderen Tafeln, die Wiederholungszahl ist höher. Pausenlängen fehlen weiterhin.",
+    "criteria": [
+      "Die Teilmengen getrennt berechnet",
+      "Gleiche Summe und andere Wiederholungszahl erkannt",
+      "Eine fehlende Angabe benannt"
+    ],
+    "sources": [
+      {
+        "label": "[S04] Currier et al. · Krafttraining und Zielgrößen",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12965823/"
+      }
+    ]
+  },
+  {
+    "id": "ch05-l05",
+    "lead": "Fiktiver Fall · Am Stufenbau hat jemand die unterste Zeile beider Programme abgerissen. Auf ihr stand das Testergebnis. Daria kann trotzdem schon etwas über Progression berichten.",
+    "paragraphs": [
+      "Beide Programme beginnen mit derselben Aufgabe. Drei Sätze zu acht Wiederholungen mit je 40 kg. In Programm A bleiben acht Wiederholungen je Satz vorgesehen. Die Last steigt im zweiten Abschnitt auf 42 kg, im dritten auf 44 kg. Programm B behält die 40 kg bei und erhöht die geplante Zahl pro Satz erst auf neun, dann auf zehn.",
+      "Von Progression sprechen wir hier, wenn die Anforderung im Plan mit Blick auf ein Ziel weiterentwickelt wird. Plotkin und Kollegen untersuchten beide Wege über acht Wochen an Unterkörperübungen bei Trainingserfahrenen. Bei beiden Vorgehensweisen veränderten sich mehrere untersuchte Größen. Das macht beide zu untersuchbaren Möglichkeiten. Es garantiert weder gleiche Wirkungen in jedem Programm noch eine bestimmte Entwicklung für eine einzelne Person. [S36]",
+      "Probier einen Wechsel der Perspektive. Im letzten Abschnitt verlangt A die höhere Last je Wiederholung. B sieht mit 30 Wiederholungen die größere Gesamtzahl vor. Auch bei der aufsummierten Last liegt B mit 1.200 kg vor den 1.056 kg von A. Je nach Spalte ergibt sich ein anderer Spitzenreiter. [S04]",
+      "Auf den Tafeln steht, was vorgesehen war. Um den tatsächlichen Verlauf zu beurteilen, braucht Daria das Ausführungsprotokoll und eine wiederholte Beobachtung der Zielgröße. Die fehlende Zeile wäre ein Anfang."
+    ],
+    "visual": {
+      "title": "Geplante Volumenlast je Einheit über drei Abschnitte",
+      "labels": [
+        "A · I",
+        "A · II",
+        "A · III",
+        "B · I",
+        "B · II",
+        "B · III"
+      ],
+      "values": [
+        960,
+        1008,
+        1056,
+        960,
+        1080,
+        1200
+      ],
+      "unit": "kg",
+      "note": "Fiktive Pläne. Pro Einheit drei Sätze. A erhöht die Last, B die Wiederholungszahl. Keine Messung der Anpassung. [S04] [S36]"
+    },
+    "prompt": "Was lässt sich ohne die letzte Zeile sagen?",
+    "options": [
+      "B steigert die Wiederholungszahl und hat am Ende die höhere geplante Volumenlast.",
+      "A muss beim Abschlusstest stärker sein, weil die letzte Last höher liegt.",
+      "B enthält keine Progression, weil 40 kg stehen bleiben."
+    ],
+    "correct": 0,
+    "feedback": [
+      "Drei Sätze zu zehn mit 40 kg ergeben 1.200 kg. Das ist eine Angabe über die Aufgabe.",
+      "Dafür bräuchtest du den Abschlusstest und für den Zuwachs einen passenden Ausgangswert.",
+      "Die Wiederholungszahl kann selbst die geplante Veränderung tragen."
+    ],
+    "task": "Im Ausführungsprotokoll von B stehen zuletzt 10, 8 und 7 Wiederholungen mit 40 kg. Wie ändert sich dein Bericht?",
+    "model": "Geplant waren 30, dokumentiert sind 25 Wiederholungen. Daraus ergeben sich 1.000 statt 1.200 kg Volumenlast. Ob die Zielgröße gestiegen ist, bleibt ohne passende Vergleichsmessungen offen.",
+    "criteria": [
+      "Plan und Durchführung getrennt",
+      "Volumenlast neu berechnet",
+      "Zielaussage begrenzt"
+    ],
+    "sources": [
+      {
+        "label": "[S36] Plotkin et al. · Last oder Wiederholungen steigern",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/36199287/"
+      },
+      {
+        "label": "[S04] Currier et al. · Krafttraining und Zielgrößen",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12965823/"
+      }
+    ]
+  },
+  {
+    "id": "ch05-l06",
+    "lead": "Fiktives Arbeitsmodell · Im Gerätehof hat Myra zwei gleich schwere Gewichte an verschiebbaren Haltern entdeckt. Einmal sitzt der Halter nah am Ellenbogen, einmal weiter außen. Was verändert sich beim Beugen?",
+    "paragraphs": [
+      "Wir betrachten den rechten Arm von der Seite. Der Oberarm hängt senkrecht und bleibt ruhig. Der Unterarm bewegt sich aus 30° Beugung bis zur Waagerechten bei 90°. Die gestreckte Ausgangsrichtung nach unten zählt als 0°. Der durchlaufene Winkel beträgt also 60°. An einer Ellenbogenbeugung können unter anderem der Bizeps und der darunterliegende Oberarmmuskel Brachialis mitwirken. Das Modell zeigt nur Gelenk und Bewegung. [K05]",
+      "Verfolge die senkrechte Linie der Gewichtskraft durch den Halter. Der kürzeste Abstand vom gedachten Drehpunkt zu dieser Linie ist der äußere Hebelarm. Weil die Kraft senkrecht nach unten wirkt, kannst du diesen Abstand waagerecht ablesen. Er verändert sich beim Beugen, selbst wenn der Halter an derselben Stelle des Unterarms bleibt. [K04]",
+      "Die Drehwirkung einer Kraft heißt Drehmoment. Sein Betrag ergibt sich aus Kraft mal senkrechtem Abstand zur Wirkungslinie. Bei waagerechtem Unterarm liegen die Lastpunkte 30 cm beziehungsweise 15 cm vom Drehpunkt entfernt. Dieselbe Gewichtskraft erzeugt außen das doppelte Drehmoment. Bei 30° Beugung sind die waagerechten Abstände jeweils halb so groß wie bei 90°. [K04]",
+      "Damit ist nur der Beitrag der Zusatzlast beschrieben. Eigengewicht des Arms, Beschleunigung und die Hebel der beteiligten Muskeln fehlen. Aus dem doppelten äußeren Lastmoment folgt keine Messung der Anstrengung."
+    ],
+    "visual": {
+      "title": "Rechter Arm · zwei Positionen derselben Zusatzlast",
+      "cards": [
+        {
+          "label": "Variante A",
+          "text": "Lastpunkt 30 cm vom Ellenbogen entlang des Unterarms. Die Beugung nimmt von 30° auf 90° zu."
+        },
+        {
+          "label": "Variante B",
+          "text": "Lastpunkt 15 cm vom Ellenbogen. Gleicher Winkelbereich und gleiche Gewichtskraft."
+        },
+        {
+          "label": "Vergleich",
+          "text": "Bei 30° betragen die äußeren Hebelarme 15 und 7,5 cm. Bei 90° sind es 30 und 15 cm."
+        }
+      ],
+      "note": "Vereinfachtes Seitenmodell mit festem Drehpunkt, fiktiven Abständen und lotrechter Last. Keine gemessene Gelenkbahn. [K04] [K05]"
+    },
+    "prompt": "Welche beiden Zustände erzeugen das gleiche äußere Moment der Zusatzlast?",
+    "options": [
+      "A bei 90° und B bei 90°.",
+      "A bei 30° und B bei 30°.",
+      "A bei 30° und B bei 90°."
+    ],
+    "correct": 2,
+    "feedback": [
+      "Bei waagerechtem Unterarm liegen die Kraftlinien 30 und 15 cm vom Gelenk entfernt.",
+      "Hier stehen 15 cm gegen 7,5 cm. Die gleiche Kraft hat verschiedene Hebel.",
+      "Beide Kraftlinien verlaufen 15 cm neben dem Drehpunkt. Bei gleicher Kraft stimmt damit der Betrag des Moments überein."
+    ],
+    "task": "Ein Seil ersetzt das frei hängende Gewicht. Was müsstest du zusätzlich wissen, bevor du beide Varianten vergleichst?",
+    "model": "Ich brauche für beide Positionen die Größe der Zugkraft und ihre Richtung am Halter. Erst dann kann ich den senkrechten Abstand vom Drehpunkt zur jeweiligen Zuglinie bestimmen und mit der Kraft multiplizieren.",
+    "criteria": [
+      "Kraftrichtung hinterfragt",
+      "Kraftbetrag berücksichtigt",
+      "Senkrechten Abstand zur Zuglinie beschrieben"
+    ],
+    "sources": [
+      {
+        "label": "[K04] NASA Glenn · Drehmoment und Hebelarm",
+        "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/torque-moment/"
+      },
+      {
+        "label": "[K05] StatPearls · Ellenbogengelenk und beteiligte Muskeln",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK532948/"
+      }
+    ]
+  },
+  {
+    "id": "ch05-l07",
+    "lead": "Fiktiver Transfer · Zwei Gutachten liegen vor der Schiedsrichterloge. Das erste verspricht den höchsten Kraftzuwachs mit Programm A. Das zweite erklärt B zum Sieger beim Muskelaufbau. Beide Gutachten kosten dasselbe. Beide sind zu früh fertig.",
+    "paragraphs": [
+      "Die Wettbewerbsfrage lautet zuerst, welche Gruppe ihre höchste einmal bewältigte Last an der Beinpresse stärker verbessert. Beide Pläne enthalten diese Übung und acht Sätze pro Woche. A setzt pro Satz vier Wiederholungen mit 85 % des anfänglichen Einermaximums an. B nennt zehn mit 65 %. Diese Prozente beschreiben den Bezug zum Eingangstest. [K01]",
+      "Für die Kraftfrage hat A ein plausibles Argument. In der Übersicht des American College of Sports Medicine fanden sich für Kraftzuwächse Vorteile höherer relativer Lasten. Das ist ein Befund über untersuchte Gruppen. Ob diese beiden Programme wie geplant ausgeführt wurden und wie die Gruppen abschnitten, steht auf einem anderen Blatt. [S04]",
+      "Für die zweite Frage soll sich das Volumen des Quadrizeps verändern. B plant mehr Wiederholungen pro Woche. Die Zahl der Sätze ist gleich. Die beiden Zählweisen liefern also verschiedene Informationen. Zudem fehlen die geschätzten Reserven am Satzende. Eine höhere Wiederholungszahl allein entscheidet den Vergleich der Muskelgrößen nicht. [S04] [K03]",
+      "Nun darf die Redaktion die Gutachten neu beauftragen. Im ersten sollen die Vorher-nachher-Ergebnisse derselben Testaufgabe stehen. Im zweiten soll eine geeignete Bildgebung desselben Muskels über die Zeit ausgewertet werden. So können die beiden Fragen sogar verschiedene Sieger bekommen. [S35]"
+    ],
+    "visual": {
+      "title": "Gleiche Satzanzahl, unterschiedliche Aufgaben",
+      "cards": [
+        {
+          "label": "Programm A",
+          "text": "8 Sätze pro Woche zu 4 Wiederholungen mit 85 % des anfänglichen Einermaximums. Macht 32 geplante Wiederholungen."
+        },
+        {
+          "label": "Programm B",
+          "text": "8 Sätze pro Woche zu 10 Wiederholungen mit 65 % des anfänglichen Einermaximums. Macht 80 geplante Wiederholungen."
+        },
+        {
+          "label": "Unbesetzte Spalten",
+          "text": "Tatsächliche Durchführung, Reserve am Satzende, wiederholte Krafttests und Muskelvolumen fehlen."
+        }
+      ],
+      "note": "Fiktive Programme zur Beurteilung einer Behauptung. Die Werte sind keine persönliche Trainingsvorgabe. [S04] [K01]"
+    },
+    "prompt": "Welche Überschrift hält der Prüfung stand?",
+    "options": [
+      "Gleiche Satzanzahl bedeutet gleiche Zuwächse in beiden Wettbewerben.",
+      "A setzt höhere relative Lasten an. Für das Urteil über Muskelwachstum fehlen Messungen.",
+      "B plant 2,5-mal so viele Wiederholungen und erzielt deshalb 2,5-mal so viel Wachstum."
+    ],
+    "correct": 1,
+    "feedback": [
+      "Gleiche Satzanzahl lässt Last und Wiederholungszahl offen. Beide Ergebnisse müssten gemessen werden.",
+      "Die Lastdifferenz steht im Plan. Du lässt die fehlende Beobachtung der Zielgröße sichtbar.",
+      "Das Verhältnis 80 zu 32 beschreibt geplante Wiederholungen. Es ist kein Umrechnungsfaktor für Wachstum."
+    ],
+    "task": "Verfasse je einen Gutachtersatz zur Kraft und zum Wachstum. Nenne in jedem eine Differenz, eine offene Angabe und die Grenze des Urteils.",
+    "model": "Die höhere relative Last von A macht einen Vorteil im Krafttest plausibel, doch die Testverläufe fehlen und der Sieger bleibt offen. B plant mehr Wiederholungen, doch wir kennen die Veränderungen des Muskelvolumens nicht und können keinen Wachstumsvorteil vergeben.",
+    "criteria": [
+      "Eine passende Differenz je Ziel beschrieben",
+      "Je eine fehlende Information genannt",
+      "Beide Aussagen begrenzt"
+    ],
+    "sources": [
+      {
+        "label": "[K01] Last und Einermaximum · Begriffsgrundlage",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35790622/"
+      },
+      {
+        "label": "[S04] Currier et al. · Krafttraining und Zielgrößen",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12965823/"
+      },
+      {
+        "label": "[K03] Halperin et al. · Genauigkeit geschätzter Reserven",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34542869/"
+      },
+      {
+        "label": "[S35] Balshaw et al. · Kraft, Muskelvolumen und Ansteuerung",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28239775/"
+      }
+    ]
+  },
+  {
+    "id": "ch05-x01",
+    "lead": "Fiktive Nebenquest · Der Bildhauer hat den rechten Arm einer Statue mit einem Tuch verdeckt. Nur die Hand ist sichtbar. Sie steigt auf einem Bogen nach oben. „Das Gelenk ergänze ich später“, sagt er.",
+    "paragraphs": [
+      "Eine Hand kann ihre Höhe auf mehreren Wegen ändern. Wer nur den Weg der Hand sieht, muss zunächst offenlassen, welche Teile des Arms sich bewegt haben. Denk an zwei Möglichkeiten. Der Oberarm könnte sich mitbewegen. Oder der Unterarm könnte sich bei ruhendem Oberarm um den Ellenbogen drehen. [K05]",
+      "Die zweite Ansicht zeigt in unserem ebenen Modell den Oberarm senkrecht und den Ellenbogen ortsfest. Der Unterarm schwenkt von einer schräg nach unten gerichteten Lage bis zur Waagerechten. Der Winkel zwischen Oberarm und Unterarm wird dabei kleiner. Das heißt hier Beugung. Nach der Konvention mit 0° bei gestrecktem Arm steigt gleichzeitig der angegebene Beugewinkel. Zwei Winkelangaben können also in entgegengesetzte Richtungen laufen und denselben Vorgang beschreiben.",
+      "Die Skizze reicht für die Bewegungsbeschreibung. Für eine Aussage über die Drehwirkung einer äußeren Kraft bräuchtest du zusätzlich ihre Größe und Wirkungslinie. Welche Muskeln wie viel beitragen, bleibt aus der bloßen Lage der Segmente offen. [K04] [K05]"
+    ],
+    "visual": {
+      "title": "Erst die Hand, dann der ganze Modellarm",
+      "cards": [
+        {
+          "label": "Ausschnitt",
+          "text": "Nur die rechte Hand ist sichtbar. Sie bewegt sich auf einem Bogen aufwärts. Formuliere zwei mögliche Erklärungen."
+        },
+        {
+          "label": "Seitenansicht",
+          "text": "Der Oberarm bleibt senkrecht. Der Ellenbogen bleibt am Ort. Der Unterarm bewegt sich von 30° auf 90° Beugung."
+        },
+        {
+          "label": "Rückweg",
+          "text": "Der Unterarm kehrt in die erste Lage zurück. Der angegebene Beugewinkel nimmt ab."
+        }
+      ],
+      "note": "Fiktive Modellansichten. Die Handspur allein legt die beteiligten Gelenke nicht fest. [K05]"
+    },
+    "prompt": "Welche Beobachtung stützt im Modell die Aussage über die Ellenbogenbeugung?",
+    "options": [
+      "Der Unterarm dreht sich relativ zum feststehenden Oberarm.",
+      "Die Hand endet höher als zu Beginn.",
+      "Die Hand hält einen Gegenstand."
+    ],
+    "correct": 0,
+    "feedback": [
+      "Damit sind beide angrenzenden Segmente und ihre relative Bewegung bekannt.",
+      "Die Höhe allein sagt noch nicht, welches Gelenk die Bewegung ermöglicht.",
+      "Ein Gegenstand ändert nichts daran, dass die relative Bewegung der Segmente fehlen kann."
+    ],
+    "task": "Beschreibe Hin- und Rückweg für den Bildhauer ohne Übungsnamen. Nenne eine Information, die der erste Ausschnitt offenließ.",
+    "model": "In der rechten Seitenansicht bleibt der Oberarm senkrecht. Der Unterarm beugt sich im Ellenbogen um weitere 60° bis zur Waagerechten und bewegt sich dann wieder in Richtung Streckung bis zur Ausgangslage. Der erste Ausschnitt ließ offen, ob sich der Oberarm mitbewegt.",
+    "criteria": [
+      "Seite und ruhendes Segment benannt",
+      "Bewegung beider Phasen beschrieben",
+      "Grenze des ersten Ausschnitts genannt"
+    ],
+    "sources": [
+      {
+        "label": "[K05] StatPearls · Ellenbogengelenk und beteiligte Muskeln",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK532948/"
+      },
+      {
+        "label": "[K04] NASA Glenn · Drehmoment und Hebelarm",
+        "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/torque-moment/"
+      }
+    ]
+  }
+]

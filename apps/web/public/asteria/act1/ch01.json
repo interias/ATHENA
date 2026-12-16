@@ -1,0 +1,336 @@
+[
+  {
+    "id": "ch01-l03",
+    "lead": "Fiktiver Fall · Myra schiebt dir in der Palästra eine Tafel zu. „Zwei fehlen.“ Unter der Überschrift Beinpresse stehen nur zwei Einträge. Daria hat schon das Wort „Kraftverlust“ eingeritzt.",
+    "paragraphs": [
+      "Versuch einmal, Darias zweite Zeile laut zu lesen, ohne ein Wort hinzuzuerfinden. Acht Wiederholungen. Dass sie dabei an ihre Grenze ging, steht nirgends. Vielleicht war die achte die letzte mögliche Wiederholung. Vielleicht war sie die letzte geplante.",
+      "Ein Ergebnis gehört zu einer Aufgabe. Was als Wiederholung zählte, wie weit Daria die Beine bewegte und welche Last sie bewegte, gehört zur Beschreibung dieser Aufgabe. Wie anstrengend ihr der Satz vorkam, ist eine eigene Angabe. In der Ermüdungsforschung werden Veränderungen der Leistung und des Erlebens unterschieden, auch wenn sie zusammenhängen. [S08]",
+      "Stell dir vor, Daria sagt „Heute war es leichter“. Das widerspricht der Acht keineswegs. Auch ein leichter empfundener Satz kann früher enden. Um einen Leistungsabfall bei derselben Aufgabe zu untersuchen, müsste klar sein, dass beide Male dieselbe Anforderung und dasselbe Abbruchkriterium galten.",
+      "Ein Arbeitsmodell hilft beim Sortieren. Kurzfristige Einflüsse, längerfristige Veränderungen und der Kontext können gemeinsam zum beobachteten Ergebnis beitragen. Aus den beiden Einträgen lassen sich ihre jeweiligen Anteile nicht herausrechnen. „Bestimmt nur müde“ wäre deshalb genauso voreilig wie Darias erste Überschrift. [S06]"
+    ],
+    "visual": {
+      "title": "Beinpresse · die beiden Einträge",
+      "unit": "Wiederholungen",
+      "labels": [
+        "Zuletzt",
+        "Heute"
+      ],
+      "values": [
+        10,
+        8
+      ],
+      "note": "Fiktives Protokoll aus der Palästra. Der Abstand beträgt zwei Wiederholungen. Angaben zu Last, Tiefe und Abbruch fehlen. [S08]"
+    },
+    "prompt": "Daria ergänzt, heute seien genau acht Wiederholungen vorgesehen gewesen. Welche Deutung gewinnt dadurch an Gewicht?",
+    "options": [
+      "Ihre maximale Leistung ist um ein Fünftel gesunken.",
+      "Der Satz könnte mit dem Erreichen des Ziels geendet haben.",
+      "Daria hat heute noch mindestens zwei Wiederholungen in Reserve gehabt."
+    ],
+    "correct": 1,
+    "feedback": [
+      "Ein Fünftel weniger gezählt bedeutet nur dann etwas für eine maximale Leistung, wenn überhaupt vergleichbare Maximalversuche vorliegen.",
+      "Die geplante Zahl liefert einen möglichen Grund für das Satzende. Was darüber hinaus möglich war, bleibt unbekannt.",
+      "Die acht geplanten Wiederholungen könnten auch gerade noch möglich gewesen sein. Die Reserve wurde nicht erfasst."
+    ],
+    "task": "Formuliere die Beobachtung für Myra. Frage Daria getrennt nach ihrem Erleben, der Ausführung und einem Umstand rund um den Satz.",
+    "model": "Heute stehen acht statt zehn Wiederholungen im Protokoll. Wie anstrengend war der Satz? War die Bewegung gleich tief? Kam die Beinpresse an derselben Stelle der Einheit?",
+    "criteria": [
+      "Beide Zahlen nennen, ohne daraus einen Trend zu machen.",
+      "Das Erleben als eigene Frage behandeln.",
+      "Je eine konkrete Frage zur Ausführung und zum Kontext stellen."
+    ],
+    "sources": [
+      {
+        "label": "[S08] Enoka und Duchateau · Ermüdung und Leistung",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27015386/"
+      },
+      {
+        "label": "[S06] Jeffries et al. · Konzept für Trainingseffekte",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34519982/"
+      }
+    ]
+  },
+  {
+    "id": "ch01-l06",
+    "lead": "Fiktive Szene · An der Tür zum Badehaus hängen zwei Meldungen. „Ich habe Muskelkater, der Muskel wächst.“ Darunter steht in kleinerer Schrift „Kein Muskelkater, Training umsonst.“",
+    "paragraphs": [
+      "Die erste Meldung überspringt zwei Schritte. Sie behandelt ein Empfinden wie eine Messung von Gewebeveränderungen und leitet daraus gleich noch das spätere Wachstum ab. Prüfe jede dieser Verbindungen einzeln.",
+      "Was sagt der Muskelkater über eine Schädigung aus? Nosaka und Kollegen untersuchten Bewegungen, bei denen die aktiven Ellenbogenbeuger unter Last länger wurden. Das nennt man exzentrische Muskelarbeit. In dieser Untersuchung ließ sich am Ausmaß des Muskelkaters das Ausmaß der Schädigung nicht verlässlich ablesen. [H01]",
+      "Und was besagt eine Schädigung über das Wachstum? Damas und Kollegen betrachteten bei zehn jungen Männern unter anderem Gewebeproben aus dem Oberschenkel. Gerade zu Beginn waren die beobachteten Strukturveränderungen als Zeichen von Schädigung besonders ausgeprägt. In dieser kleinen Stichprobe ließ sich zwischen ihrem anfänglichen Ausmaß und dem späteren Zuwachs des Muskelfaserquerschnitts kein statistischer Zusammenhang nachweisen. [S07]",
+      "Zurück zur Tür. Die zweite Meldung braucht einen eigenen Beleg. Wer Wachstum ohne Muskelkater ausschließt, behauptet, Muskelkater sei eine notwendige Voraussetzung. Das folgt aus keiner der beiden Untersuchungen. Für eine Frage nach Größenveränderung wären vergleichbare Messungen der Größe über längere Zeit aussagekräftiger. Eine Gewebeprobe ist hier ein Forschungsbeispiel, keine Aufgabe für den Alltag."
+    ],
+    "visual": {
+      "title": "Was wurde jeweils erfasst?",
+      "cards": [
+        {
+          "label": "Empfinden",
+          "text": "Daria berichtet am Folgetag von Muskelkater. Das ist ihre Wahrnehmung."
+        },
+        {
+          "label": "Gewebe",
+          "text": "In einer Studie kann man Veränderungen an den Strukturen einer Muskelfaser untersuchen. [S07]"
+        },
+        {
+          "label": "Größe",
+          "text": "Der Querschnitt einer Muskelfaser beschreibt die Fläche im Schnitt quer durch diese Faser. [S07]"
+        }
+      ],
+      "note": "Darias Meldung ist fiktiv. Die Karten trennen drei Beobachtungsebenen. Sie bilden keine zwingende Abfolge ab."
+    },
+    "prompt": "Welcher Befund passt am unmittelbarsten zur Frage, ob die untersuchten Muskelfasern größer geworden sind?",
+    "options": [
+      "Der Muskelkater war nach der ersten Einheit am stärksten.",
+      "Die Übung fühlte sich zuletzt leichter an.",
+      "Bei späteren, vergleichbaren Untersuchungen war der mittlere Faserquerschnitt größer."
+    ],
+    "correct": 2,
+    "feedback": [
+      "Das vergleicht Empfindungen über die Zeit. Die Größe der Fasern fehlt.",
+      "Auch eine veränderte Ausführung könnte das Erleben beeinflussen. Eine Größenangabe liegt nicht vor.",
+      "Die Größe wird an der betreffenden Struktur erfasst. Der Befund gilt zunächst für die untersuchten Proben."
+    ],
+    "task": "Schreibe beide Meldungen so um, dass die Beobachtungen erhalten bleiben. Welche Beobachtung würde deine Frage besser beantworten?",
+    "model": "Erste Meldung · Muskelkater berichtet, Wachstum offen. Zweite Meldung · Kein Muskelkater, Wirkung weiterhin offen. Für die Frage nach Faserwachstum wären vergleichbare Querschnittsmessungen im Verlauf geeigneter.",
+    "criteria": [
+      "Aus Muskelkater keine Wachstumsgarantie ableiten.",
+      "Aus seinem Ausbleiben keine Wirkungslosigkeit ableiten.",
+      "Eine passende Größenmessung mit zeitlichem Vergleich nennen."
+    ],
+    "sources": [
+      {
+        "label": "[H01] Nosaka et al. · Muskelkater und Schädigungsmarker",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/12453160/"
+      },
+      {
+        "label": "[S07] Damas et al. · Muskelschädigung und Faserwachstum",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27219125/"
+      }
+    ]
+  },
+  {
+    "id": "ch01-l04",
+    "lead": "Fiktive Verhandlung · Die Anklage im Gerichtshof lautet „Die alte Übungsreihenfolge hat Daria eine Wiederholung gekostet.“ Der Zeuge legt zwei Protokolle vor. Du führst das Verhör.",
+    "paragraphs": [
+      "Im ersten Protokoll kam die Beinpresse nach einer anderen Übung. Im zweiten kam sie zuerst. Daria hat diesmal elf statt zehn Wiederholungen notiert. Was hat der Zeuge eigentlich gesehen? Zwei verschiedene Reihenfolgen und zwei verschiedene Ergebnisse.",
+      "Für seine Anklage müsste er mehr wissen. Wie viele Wiederholungen hätte Daria am zweiten Tag geschafft, wenn die alte Reihenfolge gegolten hätte? Dieser Vergleich fehlt. Das erste Protokoll stammt von einem anderen Tag. Ausgerechnet die Zahl, die wir für den direkten Vergleich bräuchten, kann der Zeuge also nicht vorlegen.",
+      "Eine Vermutung wird interessant, sobald du sagen kannst, woran sie scheitern könnte. „Daria hat einfach besser trainiert“ lässt offen, was besser heißen soll. „Bei gleicher Last und gleichem Satzende erreicht Daria wiederholt mehr Wiederholungen, wenn die Beinpresse zuerst kommt“ macht eine überprüfbare Vorhersage.",
+      "Bei der Prüfung hilft eine Trennung aus dem Hafen. Die Reihenfolge gehört zur äußeren Aufgabe. „Ich fühlte mich frischer“ wäre eine Angabe zum Erleben. Beide Angaben könnten eine Geschichte plausibel machen. Keine ersetzt den fehlenden Vergleich. Auch bei wiederholten Tests sind Schwankungen zu erwarten. [S05] [S33]"
+    ],
+    "visual": {
+      "title": "Drei Aussagen vor Gericht",
+      "cards": [
+        {
+          "label": "Schriftrolle A",
+          "text": "Beim zweiten Termin stehen elf statt zehn Wiederholungen im Protokoll."
+        },
+        {
+          "label": "Schriftrolle B",
+          "text": "Die frühere Position der Übung könnte dazu beigetragen haben."
+        },
+        {
+          "label": "Schriftrolle C",
+          "text": "Seit der Umstellung macht Daria dauerhaft größere Fortschritte."
+        }
+      ],
+      "note": "Fiktive Aussagen. Sortiere sie danach, was im Protokoll steht und was erst geprüft werden müsste."
+    },
+    "prompt": "Wie würdest du die Schriftrollen A, B und C der Reihe nach ablegen?",
+    "options": [
+      "Beobachtung, mögliche Erklärung, zu weit gehender Schluss",
+      "Beobachtung, gesicherte Ursache, mögliche Erklärung",
+      "Mögliche Erklärung, Beobachtung, langfristiger Befund"
+    ],
+    "correct": 0,
+    "feedback": [
+      "Die Zahl ist dokumentiert. Die Wirkung der Reihenfolge bleibt eine Vermutung. Für dauerhaften Fortschritt fehlt der Verlauf.",
+      "B erklärt einen Unterschied, ohne andere Einflüsse zu isolieren. C behauptet bereits eine dauerhafte Wirkung.",
+      "A lässt sich direkt ablesen. Der mögliche Beitrag der Reihenfolge in B ist eine Interpretation."
+    ],
+    "task": "Mach aus der Anklage eine prüfbare Vermutung. Nenne einen Befund, der dich daran zweifeln ließe.",
+    "model": "Bei gleicher Last, Tiefe und Abbruchregel erwarte ich regelmäßig mehr Wiederholungen, wenn die Beinpresse zuerst kommt. Bleibt ein solcher Unterschied bei mehreren vergleichbaren Terminen aus, würde ich die Vermutung überdenken.",
+    "criteria": [
+      "Eine veränderliche Bedingung angeben.",
+      "Ein klar beobachtbares Ergebnis unter vergleichbaren Bedingungen nennen.",
+      "Beschreiben, was gegen die Vermutung spräche."
+    ],
+    "sources": [
+      {
+        "label": "[S05] Impellizzeri et al. · Äußere und innere Belastung",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30614348/"
+      },
+      {
+        "label": "[S33] Hopkins · Zuverlässigkeit wiederholter Messungen",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/10907753/"
+      }
+    ]
+  },
+  {
+    "id": "ch01-l07",
+    "lead": "Fiktiver Fall · Am Zoll steht eine Waage. „Wie oft muss ich wiegen, bis ich der Zahl trauen kann?“, fragt Myra. Der Zöllner hebt eine Augenbraue. „Mit Kiste oder ohne?“",
+    "paragraphs": [
+      "Jede zweite Messung mit Verpackung, jede erste ohne. Mehr Messungen würden dieses Problem schön ordentlich wiederholen. Wer das Gewicht des Inhalts vergleichen will, muss zuerst klären, was auf die Waage kam.",
+      "Die gleiche Frage taucht in Darias Trainingsbuch auf. Sie hat mehr Wiederholungen notiert. In der Randspalte steht, dass neuerdings auch kürzere Bewegungen zählen. Du kannst jetzt die Zahl der gezählten Wiederholungen vergleichen. Ob sie mehr Wiederholungen nach der alten Regel schaffen würde, ist eine andere Frage.",
+      "Wie gut ein Test bei wiederholter Durchführung unter vergleichbaren Bedingungen übereinstimmende Werte liefert, nennt man seine Zuverlässigkeit. Dabei lohnt es sich, unregelmäßige Schwankungen von systematischen Verschiebungen zu trennen. Wer mit dem Test vertrauter wird, kann etwa über mehrere Versuche besser abschneiden. [S33]",
+      "Leg gedanklich die Randspalte wieder frei. Blieben Zählregel, Last und Platz in der Einheit gleich? Dann lässt sich ein wiederkehrender Unterschied besser einordnen. Selbst wenn die Werte zuverlässig steigen, können mehrere Dinge zugleich anders geworden sein. Der Verlauf beschreibt, was sich unter diesen Bedingungen zeigt. Für die Ursache brauchst du einen Vergleich, der konkurrierende Erklärungen trennt."
+    ],
+    "visual": {
+      "title": "Was die Randspalte ändert",
+      "cards": [
+        {
+          "label": "Alte Regel",
+          "text": "Eine Wiederholung zählt erst, wenn die vereinbarte Tiefenmarke erreicht wurde."
+        },
+        {
+          "label": "Neue Regel",
+          "text": "Seit der Umstellung zählen auch Wiederholungen, die vor der Marke enden."
+        },
+        {
+          "label": "Prüfidee",
+          "text": "Falls Aufnahmen beider Termine vorliegen, ließen sich beide Sätze nach derselben Regel erneut auszählen."
+        }
+      ],
+      "note": "Fiktiver Regelwechsel. Eine einheitliche Auswertung verbessert einen Teil des Vergleichs. Sie hält andere Einflüsse offen. [S33]"
+    },
+    "prompt": "Nach dem erneuten Auszählen liegt der zweite Satz weiterhin vorn. Was darfst du jetzt genauer sagen?",
+    "options": [
+      "Damit hat sich die langfristige Leistungsfähigkeit verbessert.",
+      "Auch bei gleicher Zählregel wurden im zweiten Satz mehr gültige Wiederholungen erreicht.",
+      "Der Regelwechsel hatte keinerlei Einfluss auf das Ergebnis."
+    ],
+    "correct": 1,
+    "feedback": [
+      "Ein Unterschied zwischen zwei Sätzen ergibt noch keinen langfristigen Verlauf.",
+      "Eine mögliche Verzerrung wurde geprüft. Die engere Aussage bezieht sich genau auf die beiden ausgewerteten Sätze.",
+      "Der Abstand könnte nach der Korrektur kleiner sein, obwohl der zweite Satz weiter vorn liegt."
+    ],
+    "task": "Daria hat zusätzlich die Reihenfolge und ihren Laufumfang verändert. Korrigiere „Mehr Wiederholungen dank weniger Laufen“. Welche Angaben möchtest du daneben sehen?",
+    "model": "Bei gleicher Zählregel stehen im zweiten Satz mehr Wiederholungen. Ob der geringere Laufumfang dazu beitrug, bleibt offen. Ich möchte außerdem Last, Übungsposition und vergleichbare weitere Termine sehen.",
+    "criteria": [
+      "Ergebnis und Ursache getrennt formulieren.",
+      "Mindestens zwei konkrete Vergleichsbedingungen nennen.",
+      "Einen Verlauf einfordern und die gleichzeitige Änderung berücksichtigen."
+    ],
+    "sources": [
+      {
+        "label": "[S33] Hopkins · Zuverlässigkeit wiederholter Messungen",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/10907753/"
+      }
+    ]
+  },
+  {
+    "id": "ch01-l08",
+    "lead": "Fiktiver Transferfall t-ch01-01 · Auf dem Leuchtturm öffnest du den Brief, der seit dem ersten Rundgang im Hafen wartet. Daria läuft regelmäßig und trainiert mit Gewichten. Gestern ist sie gelaufen. Heute schaffte sie beim Beintraining einmal weniger Wiederholungen. Ihr Schluss lautet „Laufen verhindert meinen Muskelaufbau.“",
+    "paragraphs": [
+      "Daria bittet um eine Antwort, die sie auch morgen noch unterschreiben kann. Vergleiche deine Fassung mit ihrem Brief. Wo hast du etwas ergänzt, das gar nicht darin stand?",
+      "Beginne mit der Zeit. Der Lauf liegt vor dem auffälligen Satz. Damit stimmt die zeitliche Reihenfolge für eine mögliche Erklärung. Überlege, was du über genau diesen Satz ohne den Lauf vom Vortag weißt. Gibt es dafür überhaupt ein Gegenstück in Darias Brief?",
+      "Als Nächstes lohnt ein Blick auf das Verb „schaffte“. Eine Angabe zur erbrachten Leistung und eine Angabe dazu, wie sich die Aufgabe anfühlte, beantworten unterschiedliche Fragen. Wenn du der Person ein Gefühl zuschreibst, markiere die Stelle, an der sie es selbst beschrieben hat. [S05] [S08]",
+      "Zum Schluss unterstreiche das Wort, das den Zeithorizont wechselt. Muskelaufbau betrifft eine längerfristige Veränderung. Eine akute Reaktion kann für die Untersuchung interessant sein, ohne die langfristige Frage zu beantworten. [S06]",
+      "Deine Antwort darf Darias Vermutung ernst nehmen. Lass aber beide Ausgänge einer besseren Untersuchung zu. Was müsstest du beobachten, um deine heutige Einschätzung später zu ändern?"
+    ],
+    "visual": {
+      "title": "Darias Brief in drei Ausschnitten",
+      "cards": [
+        {
+          "label": "Gestern",
+          "text": "„Ich bin gelaufen.“ Angaben zu Dauer und Tempo fehlen."
+        },
+        {
+          "label": "Heute",
+          "text": "„Beim Beintraining habe ich einmal weniger Wiederholungen geschafft.“ Last und Ausführung sind offen."
+        },
+        {
+          "label": "Über längere Zeit",
+          "text": "„Laufen verhindert meinen Muskelaufbau.“ Im Brief findet sich keine Messung der Muskelgröße."
+        }
+      ],
+      "note": "Fiktiver Fall t-ch01-01. Prüfe für jede Zeile, ob sie eine Aufgabe, ein Ergebnis oder eine Erklärung enthält. [S05] [S06]"
+    },
+    "prompt": "Welcher nachgereichte Befund würde die Frage nach dem Muskelaufbau am direktesten betreffen?",
+    "options": [
+      "Die Laufzeit vom Vortag auf die Sekunde genau",
+      "Eine Einschätzung der Anstrengung direkt nach dem Satz",
+      "Ein über längere Zeit unter vergleichbaren Bedingungen erhobener Verlauf der Muskelgröße"
+    ],
+    "correct": 2,
+    "feedback": [
+      "Eine genauere Beschreibung des Laufs hilft bei der Kontextfrage. Sie erfasst kein Wachstum.",
+      "Das ergänzt die innere Reaktion zum damaligen Satz. Die langfristige Größe bleibt offen.",
+      "Damit liegt eine Messung zum behaupteten Ergebnis vor. Die Wirkung des Laufens müsste noch gesondert geprüft werden."
+    ],
+    "task": "Antworte Daria in vier Sätzen. Trenne Beobachtung und Schluss, stelle zwei Klärungsfragen und begrenze deine Aussage über das Laufen.",
+    "model": "Einmal waren es nach einem Lauftag weniger Wiederholungen. Waren Last und Ausführung bei beiden Terminen vergleichbar? Kommt das auch nach Tagen ohne Lauf vor? Daraus allein kann ich weder auf verhinderten Muskelaufbau schließen noch einen Einfluss des Laufens ausschließen.",
+    "criteria": [
+      "Die einzelne niedrigere Leistung nach dem Lauftag nennen.",
+      "Kurzfristige Leistung und längerfristiges Muskelwachstum auseinanderhalten.",
+      "Nach Vergleichbarkeit und einem weiteren Kontextmerkmal fragen.",
+      "Weder ein pauschales Laufverbot noch garantierte Wirkungslosigkeit ableiten."
+    ],
+    "sources": [
+      {
+        "label": "[S05] Impellizzeri et al. · Äußere und innere Belastung",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30614348/"
+      },
+      {
+        "label": "[S08] Enoka und Duchateau · Ermüdung und Leistung",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27015386/"
+      },
+      {
+        "label": "[S06] Jeffries et al. · Konzept für Trainingseffekte",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34519982/"
+      }
+    ]
+  },
+  {
+    "id": "ch01-x01",
+    "lead": "Fiktive Nebenquest · Hermes hat Platz für zwölf Wörter. Auf der Druckplatte steht schon „Laufen vernichtet Muskelaufbau“. Drei Wörter, zwei Probleme. Daria reicht dir den Setzkasten.",
+    "paragraphs": [
+      "Den ersten Fehler findest du an der Zielgröße. Im Brief geht es um die Zahl der Wiederholungen an einem Tag. „Muskelaufbau“ wechselt die Zielgröße und den Zeitraum. Ein Tagesbefund ist kein Maß für die langfristige Veränderung. [S06]",
+      "Der zweite Fehler steckt im Verb. „Vernichtet“ behauptet eine Ursache. „Nach“ hält die zeitliche Reihenfolge fest. Auch mit „nach“ kann die Leserin noch einen ursächlichen Zusammenhang vermuten. Die letzten Wörter der Zeile sind deshalb kostbar.",
+      "Probiere es rückwärts. Reserviere zwei Wörter für „Ursache offen“. Nimm dann das Ergebnis hinzu, den Zeitpunkt und den Hinweis, dass es um einen Einzelfall geht. Wer jedes Adjektiv streicht, hat oft noch Platz für die entscheidende Einschränkung."
+    ],
+    "visual": {
+      "title": "Im Setzkasten",
+      "cards": [
+        {
+          "label": "Das Ergebnis",
+          "text": "„Weniger Wiederholungen“ lässt sich im Protokoll nachlesen."
+        },
+        {
+          "label": "Der Zusammenhang",
+          "text": "„Nach dem Lauftag“ ordnet die Ereignisse zeitlich."
+        },
+        {
+          "label": "Die Unsicherheit",
+          "text": "„Ursache offen“ lässt auch andere Erklärungen zu."
+        }
+      ],
+      "note": "Fiktive Redaktion. Einmalige Beobachtung und längerfristige Trainingswirkung bleiben getrennt. [S06]"
+    },
+    "prompt": "Welche Änderung reicht für die Schlagzeile „Laufen vernichtet Muskelaufbau“ aus?",
+    "options": [
+      "„Weniger Wiederholungen nach Lauftag · Ursache im Einzelfall offen“",
+      "„Laufen vernichtet möglicherweise Muskelaufbau“",
+      "„Laufen kostet Daria Wiederholungen“"
+    ],
+    "correct": 0,
+    "feedback": [
+      "Die Meldung nennt das beobachtete Ergebnis, die zeitliche Folge und die Grenze des Schlusses.",
+      "Ein vorsichtiges Adverb rettet die falsche Zielgröße nicht. Wachstum wurde gar nicht erfasst.",
+      "Die Zielgröße passt jetzt. „Kostet“ erklärt den Unterschied aber schon durch das Laufen."
+    ],
+    "task": "Setze deine eigene Überschrift mit höchstens zwölf Wörtern. Welche Unsicherheit muss auch beim Kürzen sichtbar bleiben?",
+    "model": "Nach dem Lauf einmal weniger Wiederholungen. Der Grund bleibt offen.",
+    "criteria": [
+      "Höchstens zwölf Wörter verwenden.",
+      "Den Einzelfall und das tatsächliche Ergebnis benennen.",
+      "Zeitliche Folge ohne gesicherte Ursache wiedergeben."
+    ],
+    "sources": [
+      {
+        "label": "[S06] Jeffries et al. · Konzept für Trainingseffekte",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34519982/"
+      }
+    ]
+  }
+]

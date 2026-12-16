@@ -1,0 +1,401 @@
+[
+  {
+    "id": "ch06-l01",
+    "lead": "Fiktiver Fall · Die Stadiontore öffnen sich um acht. Als Daria zurückkehrt, hat der Schreiber bei beiden Läufen „6“ eingetragen. Er fand die Einheiten überflüssig.",
+    "paragraphs": [
+      "Auf dem ersten Zettel bezeichnet die Sechs die Kilometer. Daria hat die Strecke in 36 Minuten zurückgelegt. Auf dem zweiten Zettel bezeichnet die Sechs die Minuten pro Kilometer. Dort war Daria 48 Minuten unterwegs. Beide Zeiten schließen alle Abschnitte ein. Es gab keine angehaltene Uhr.",
+      "Rekonstruiere zuerst, was die Spalten messen. Im Laufsport wird Tempo häufig als Zeit pro Strecke angegeben, oft Pace genannt. Teile die gesamte Dauer durch die gesamte Distanz. Für den ersten Lauf ergeben 36 Minuten geteilt durch 6 Kilometer genau 6 Minuten pro Kilometer. Für den zweiten Lauf kennst du die Zeit pro Kilometer schon. 48 Minuten geteilt durch 6 Minuten pro Kilometer ergeben 8 Kilometer.",
+      "Dieselbe Bewegung lässt sich auch als Strecke pro Zeit ausdrücken. In einer Stunde kämen bei diesem Tempo 10 Kilometer zusammen. Wer schneller läuft, braucht weniger Minuten je Kilometer und legt mehr Kilometer je Stunde zurück. Die beiden Zahlen laufen also in verschiedene Richtungen.",
+      "Distanz und Geschwindigkeit beschreiben Merkmale der äußeren Aufgabe. Will die Redaktion den Umfang vergleichen, kannst du hier sowohl die Dauer als auch die Strecke nennen. Für die Frage, welcher Lauf anstrengender war, fehlen Angaben zu Darias Reaktion. [K06]"
+    ],
+    "visual": {
+      "title": "Gleiche Zeit je Kilometer, unterschiedliche Dauer",
+      "labels": [
+        "Lauf A · 6 km",
+        "Lauf B · 8 km"
+      ],
+      "values": [
+        36,
+        48
+      ],
+      "unit": "min",
+      "note": "Fiktive Laufprotokolle mit durchlaufender Uhr. Die Balken zeigen die Gesamtdauer. [K06]"
+    },
+    "prompt": "Welche Aussage passt zu den rekonstruierten Protokollen?",
+    "options": [
+      "B war schneller, weil Daria weiter kam.",
+      "A und B hatten verschiedene Geschwindigkeiten, weil die Zeiten verschieden sind.",
+      "Beide ergeben 6 min/km. B dauerte zwölf Minuten länger."
+    ],
+    "correct": 2,
+    "feedback": [
+      "B hat mehr Strecke, aber dafür auch entsprechend mehr Zeit.",
+      "Die Dauer allein bestimmt die Geschwindigkeit erst bei bekannter Strecke.",
+      "Beide Quotienten ergeben sechs Minuten pro Kilometer. Die Differenz von 48 und 36 beträgt zwölf Minuten."
+    ],
+    "task": "Ein dritter Zettel nennt 5 km in 27 Minuten und 30 Sekunden. Vergleiche Tempo und Streckenumfang mit A.",
+    "model": "27 Minuten und 30 Sekunden sind 27,5 Minuten. Geteilt durch 5 sind das 5,5 Minuten oder 5:30 min/km. Der dritte Lauf war im Mittel schneller und einen Kilometer kürzer als A.",
+    "criteria": [
+      "Sekunden korrekt umgerechnet",
+      "Tempo mit Einheit genannt",
+      "Geschwindigkeit und Strecke getrennt verglichen"
+    ],
+    "sources": [
+      {
+        "label": "[K06] Trailrunning · Distanz, Geschwindigkeit und Reaktion",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8000237/"
+      }
+    ]
+  },
+  {
+    "id": "ch06-l02",
+    "lead": "Fiktiver Fall · An der Sprechtribüne legt Daria zwei Rundenprotokolle vor. Bei der zweiten Runde ist der Puls höher. „Die erste fand ich anstrengender“, sagt sie. Myra holt schon den Radiergummi.",
+    "paragraphs": [
+      "Lass beide Angaben stehen. Die Läuferin berichtet, wie sie den Abschnitt erlebt hat. Das Gerät gibt die Zahl der Herzschläge pro Minute an. Beide Angaben gehören zur inneren Reaktion auf die Aufgabe. Die Geschwindigkeit und die zurückgelegte Strecke beschreiben die äußere Seite. [S05] [K06]",
+      "Im ersten Abschnitt läuft Daria zwei Kilometer in zwölf Minuten. Der mittlere Puls beträgt 148 Schläge pro Minute. Ihre Anstrengung bewertet sie mit 7 auf einer hier vereinbarten Skala von 0 bis 10. Im zweiten Abschnitt braucht sie für dieselbe Distanz wieder zwölf Minuten. Jetzt stehen 155 Schläge pro Minute und eine 5 im Protokoll.",
+      "Der Unterschied beträgt sieben Schläge pro Minute. Die Bewertung fällt um zwei Skalenpunkte. Die Größen haben verschiedene Einheiten und lassen sich nicht gegeneinander aufrechnen. Die Skala fragt in diesem Beispiel nach der erlebten Anstrengung des ganzen Abschnitts. Die Neun aus dem Spiegelhof mit ihrer Wiederholungsreserve hat hier keine besondere Bedeutung.",
+      "Eine gute Rückfrage prüft zuerst den Bezug. Wurden die Pulswerte über genau dieselben zwölf Minuten gemittelt, die Daria bewertet hat? Und waren beide Wege gleich steil? Die Angaben verraten weder den Grund für die unterschiedlichen Reaktionen noch, dass eine der Quellen falsch sein muss."
+    ],
+    "visual": {
+      "title": "Zwei Abschnitte aus drei Blickwinkeln",
+      "cards": [
+        {
+          "label": "Äußere Aufgabe",
+          "text": "A und B je 2 km in 12 min. Die Steigungen sind unbekannt."
+        },
+        {
+          "label": "Herzfrequenz",
+          "text": "Abschnitt A im Mittel 148 Schläge pro Minute, B 155."
+        },
+        {
+          "label": "Erlebte Anstrengung",
+          "text": "A erhält 7 von 10, B erhält 5 von 10. Im Fall steht 0 für keine, 10 für maximale Anstrengung."
+        }
+      ],
+      "note": "Fiktive Protokolle mit eigener Skalenvereinbarung. Der Puls und die subjektive Bewertung sind verschiedene Angaben. [K06]"
+    },
+    "prompt": "Welche Rückfrage klärt die Vergleichbarkeit am unmittelbarsten?",
+    "options": [
+      "Beziehen sich Puls und Bewertung jeweils auf denselben vollständigen Abschnitt?",
+      "Wie viele Wiederholungen hatte Daria am Ziel noch in Reserve?",
+      "Um wie viele Prozent muss die Bewertung bei sieben zusätzlichen Schlägen steigen?"
+    ],
+    "correct": 0,
+    "feedback": [
+      "Die gemeinsame Zeitspanne ist prüfbar, bevor du nach Erklärungen suchst.",
+      "Das wäre eine Frage aus dem Kraftsatz. Hier wurde die Anstrengung eines Laufabschnitts erfasst.",
+      "Die Skala enthält keine solche Umrechnungsregel."
+    ],
+    "task": "Formuliere einen Radiokommentar in zwei Sätzen. Trenne die drei Angaben und schließe mit einer offenen Frage.",
+    "model": "Bei gleichem Durchschnittstempo war der mittlere Puls im zweiten Abschnitt höher, Daria fand ihn aber weniger anstrengend. Waren beide Wege gleich steil?",
+    "criteria": [
+      "Tempo als äußeres Merkmal benannt",
+      "Beide Reaktionen in der richtigen Richtung beschrieben",
+      "Eine prüfbare Frage ohne Ursachenzuschreibung gestellt"
+    ],
+    "sources": [
+      {
+        "label": "[S05] Impellizzeri et al. · Äußere und innere Belastung",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30614348/"
+      },
+      {
+        "label": "[K06] Trailrunning · Distanz, Geschwindigkeit und Reaktion",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8000237/"
+      }
+    ]
+  },
+  {
+    "id": "ch06-l03",
+    "lead": "Fiktiver Fall · Zwei Grenzsteine stehen am selben Weg. Auf einem steht Zone 2, auf dem anderen Zone 3. Myra kennt den Steinmetz. Er hat beide bewusst so beschriftet.",
+    "paragraphs": [
+      "Ein Zonenmodell teilt eine Messgröße nach festgelegten Grenzen in Bereiche. Entscheidend ist, wie diese Grenzen entstanden sind. Ein gebräuchliches Modell unterscheidet drei Bereiche anhand zweier Übergänge im Belastungstest. In der Atemgasanalyse werden dazu Veränderungen der Atmung im Verhältnis zum Gasaustausch untersucht. Die dabei bestimmten Grenzen lassen sich für einen Vergleich mit den gleichzeitig gemessenen Herzfrequenzen verbinden. [K07] [K12]",
+      "Im fiktiven Laborprotokoll A liegen die zugehörigen Herzfrequenzen bei 145 und 170 Schlägen pro Minute. Zone 2 reicht hier von 145 bis unter 170. Für das Uhrenmodell B werden stattdessen Prozentanteile einer hinterlegten maximalen Herzfrequenz verwendet. Seine Zone 3 beginnt bei 75 % und endet vor 85 %. Der hinterlegte Maximalwert beträgt 200 Schläge pro Minute.",
+      "Rechne die Grenzen von B aus. 0,75 × 200 ergibt 150, 0,85 × 200 ergibt 170. Eine Anzeige von 158 Schlägen pro Minute gehört hier also zur zweiten Zone des Labors und zur dritten Zone der Uhr.",
+      "Dass die Obergrenze zufällig zusammenfällt, macht die Verfahren nicht austauschbar. Bei verschiedenen Personen können physiologisch ermittelte Übergänge bei unterschiedlichen Anteilen des jeweiligen Maximums liegen. Die Zahlen dieses Falls taugen deshalb nur zum Lesen dieser beiden Protokolle. [K08]"
+    ],
+    "visual": {
+      "title": "Zwei Legenden für 158 Schläge pro Minute",
+      "cards": [
+        {
+          "label": "Labor A",
+          "text": "Drei Bereiche anhand zweier Atemgasgrenzen. Unter 145 liegt Zone 1, ab 145 Zone 2 und ab 170 Zone 3."
+        },
+        {
+          "label": "Uhr B",
+          "text": "Ausschnitt aus fünf Bereichen. Zone 3 umfasst 75 % bis unter 85 % des hinterlegten Maximums von 200 Schlägen pro Minute."
+        },
+        {
+          "label": "Umgerechnet",
+          "text": "158 von 200 sind 79 %. Dieser Messwert liegt innerhalb beider gezeigten mittleren Bereiche."
+        }
+      ],
+      "note": "Fiktive Grenzen, keine persönliche Zonenvorgabe. Protokoll A folgt dem Prinzip physiologischer Übergänge, B einer erfundenen Uhrenkonvention. [K07] [K08]"
+    },
+    "prompt": "Wo liegt ein Wert von 149 Schlägen pro Minute?",
+    "options": [
+      "In der dritten Zone beider Anzeigen.",
+      "In Zone 2 von A und unter der Untergrenze der Zone 3 von B.",
+      "In Zone 1 von A, weil der Wert unter 150 bleibt."
+    ],
+    "correct": 1,
+    "feedback": [
+      "Die dritte Zone von A beginnt bei 170, die von B bei 150.",
+      "149 ist mindestens 145, bleibt aber unter 150. Die übrigen Grenzen von B brauchst du hierfür nicht.",
+      "150 ist eine Grenze der Uhr. Das Labor setzt die untere Grenze seiner zweiten Zone bei 145."
+    ],
+    "task": "Ein Export nennt nur „Zone 2, 24 Minuten“. Welche zwei Angaben würdest du vor einem Vergleich anfordern?",
+    "model": "Ich möchte wissen, welche Messgröße die Uhr zuordnet und nach welcher Regel sie die Grenzwerte bestimmt. Bei einem prozentualen Modell brauche ich außerdem den hinterlegten Referenzwert.",
+    "criteria": [
+      "Messgröße ausdrücklich erfragt",
+      "Grenzverfahren oder konkrete Grenzen angefordert",
+      "Nummer allein nicht gleichgesetzt"
+    ],
+    "sources": [
+      {
+        "label": "[K07] Freizeitläufer · Drei Intensitätsbereiche",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7739641/"
+      },
+      {
+        "label": "[K08] Prozentwerte und individuelle Intensitätsgrenzen",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31479001/"
+      },
+      {
+        "label": "[K12] Seiler und Kjerland · Herzfrequenz an zwei Atemgasgrenzen",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/16430681/"
+      }
+    ]
+  },
+  {
+    "id": "ch06-l04",
+    "lead": "Fiktiver Fall · Die Uhr meldet für zwei halbstündige Läufe exakt 6:00 min/km. Hinter dem Wendepunkt erinnert sich Daria an drei schnelle Abschnitte. Hat die Uhr sie unterschlagen?",
+    "paragraphs": [
+      "Lauf A ist im Modell gleichmäßig. Dreißig Minuten lang bleibt die Geschwindigkeit bei 10 km/h. Lauf B wechselt zwischen fünf Minuten mit 12 km/h und fünf Minuten mit 8 km/h. Diese Folge wird dreimal durchlaufen. Alle Erholungsabschnitte zählen zur Gesamtzeit.",
+      "Die schnelle Hälfte von B dauert zusammen eine Viertelstunde. Bei 12 km/h kommen so 3 km zustande. Die langsamere Viertelstunde fügt 2 km hinzu. Für beide Läufe stehen am Ende 5 km in 30 Minuten. Im Mittel sieht man die Wechsel nicht mehr.",
+      "Vorsicht beim Mitteln der Minuten pro Kilometer. Die schnellen Abschnitte liefen mit 5:00 min/km, die langsameren mit 7:30 min/km. Ihr einfaches arithmetisches Mittel wäre 6:15 min/km. Das würde hier beide Tempi mit demselben Streckenanteil gewichten. Tatsächlich entfielen drei Kilometer auf das schnelle und zwei auf das langsamere Tempo.",
+      "Wie würdest du die Formen bezeichnen? A ist ein gleichmäßiger Dauerlauf. Für B sind die wiederholten schnelleren Abschnitte mit aktiver Erholung kennzeichnend für eine Intervallstruktur. Einen zusammenhängenden zügigen Abschnitt mit entsprechendem Trainingsziel nennen wir hier Tempolauf. Ob A für Daria zügig war, lässt sich an 10 km/h allein nicht erkennen. [K09] [K06]"
+    ],
+    "visual": {
+      "title": "Lauf B · Abschnitte zu je fünf Minuten",
+      "labels": [
+        "0–5 min",
+        "5–10 min",
+        "10–15 min",
+        "15–20 min",
+        "20–25 min",
+        "25–30 min"
+      ],
+      "values": [
+        12,
+        8,
+        12,
+        8,
+        12,
+        8
+      ],
+      "unit": "km/h",
+      "note": "Fiktives Stufenmodell. Jeder Balken steht für fünf Minuten. Die langsameren Abschnitte zählen zur Laufzeit. [K09]"
+    },
+    "prompt": "Welche Information geht beim Wechsel zur Gesamtpace verloren?",
+    "options": [
+      "Die Reihenfolge der schnellen und langsamen Abschnitte.",
+      "Die Gesamtstrecke, obwohl Dauer und Gesamtpace bekannt sind.",
+      "Die Durchschnittsgeschwindigkeit, obwohl die Gesamtpace bekannt ist."
+    ],
+    "correct": 0,
+    "feedback": [
+      "Dieselbe Gesamtzeit und Strecke sind auch bei gleichmäßigem Verlauf möglich.",
+      "Dreißig Minuten geteilt durch sechs Minuten je Kilometer ergeben fünf Kilometer.",
+      "Aus sechs Minuten je Kilometer folgen zehn Kilometer je Stunde."
+    ],
+    "task": "Ein drittes Protokoll zeigt 30 Minuten durchgehend mit 12 km/h. Welche Trainingsbezeichnung wäre möglich, welche Information fehlt?",
+    "model": "Der Verlauf ist gleichmäßig. Ein Tempolauf wäre denkbar, wenn ein zusammenhängender zügiger Abschnitt gemeint war. Dafür fehlen die Einordnung der Intensität für diese Person und das Ziel der Einheit.",
+    "criteria": [
+      "Gleichmäßigkeit erkannt",
+      "Mögliche Bezeichnung begründet",
+      "Persönlichen Bezug oder Ziel erfragt"
+    ],
+    "sources": [
+      {
+        "label": "[K09] Billat · Intervalle und Erholungsphasen",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/11219499/"
+      },
+      {
+        "label": "[K06] Trailrunning · Distanz, Geschwindigkeit und Reaktion",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8000237/"
+      }
+    ]
+  },
+  {
+    "id": "ch06-l05",
+    "lead": "Fiktiver Fall · Im Windschatten der Halle läuft Daria fünf Kilometer zum ersten Mal in 24 statt 25 Minuten. Die Uhr meldet „ökonomischer“. Myra sucht den Anschluss für den Atemschlauch.",
+    "paragraphs": [
+      "Die Zeit ist eine passende Beobachtung für die Frage, wie schnell Daria diese Strecke an diesem Tag zurückgelegt hat. Für die Laufökonomie ist eine andere Frage entscheidend. Wie viel Energie kostet das Laufen bei einer bestimmten gleichbleibenden Geschwindigkeit unterhalb der maximalen Leistung? Eine verbreitete Annäherung nutzt die Sauerstoffaufnahme, wenn sie sich auf dieser Stufe stabilisiert hat. [K10]",
+      "Dazu legt das fiktive Labor eine Vergleichsstufe von 10 km/h fest. Daria kann diese Geschwindigkeit an beiden Terminen unterhalb ihrer maximalen Leistung halten. Laufband, Steigung und Schuhe bleiben gleich. Gemessen wird jeweils die stabilisierte Sauerstoffaufnahme pro Kilogramm Körpermasse und Minute. Unter dieser Konvention bedeutet ein niedrigerer Wert bei identischer Geschwindigkeit einen geringeren Sauerstoffbedarf je Kilogramm und Minute. [K10]",
+      "Auf der zweiten Tafel stehen 36 statt 38 ml O₂/kg/min. Die Differenz von zwei gehört zu genau dieser Teststufe. Bei einer höheren Geschwindigkeit könnten die Werte anders liegen. Wie verlässlich der beobachtete Unterschied ist, hängt auch von der Streuung bei wiederholten Tests ab. [S33]",
+      "Daria hat nun zwei getrennte Befunde. Sie war auf fünf Kilometern schneller und benötigte im Labortest bei festgelegtem Tempo weniger Sauerstoff pro Kilogramm und Minute. Ob der zweite Befund den ersten erklärt, bleibt offen."
+    ],
+    "visual": {
+      "title": "Labortest bei konstant 10 km/h",
+      "labels": [
+        "Termin A",
+        "Termin B"
+      ],
+      "values": [
+        38,
+        36
+      ],
+      "unit": "ml O₂/kg/min",
+      "note": "Fiktive stabilisierte Sauerstoffaufnahme pro Kilogramm Körpermasse und Minute. Die Stufenbedingungen sind gleich. [K10]"
+    },
+    "prompt": "Welche zusätzliche Messung wäre als direkter Vergleich dieser Teststufe am besten geeignet?",
+    "options": [
+      "Die Endzeit eines weiteren Fünf-Kilometer-Laufs.",
+      "Der höchste Puls bei einem schnelleren Lauf ohne Atemgasanalyse.",
+      "Die stabilisierte Sauerstoffaufnahme bei erneut 10 km/h unter gleichen Bedingungen."
+    ],
+    "correct": 2,
+    "feedback": [
+      "Die Endzeit beantwortet wieder die Leistungsfrage.",
+      "Ein Spitzenpuls bei anderem Tempo liefert keinen vergleichbaren Sauerstoffwert.",
+      "Damit erhältst du eine Wiederholung derselben Messgröße auf derselben Stufe."
+    ],
+    "task": "Beim dritten Termin fehlen die 10 km/h. Im Protokoll stehen 36 ml O₂/kg/min bei 11 km/h. Was kannst du vergleichen?",
+    "model": "Der Zahlenwert entspricht dem zweiten Termin, die Geschwindigkeit ist höher. Für die direkte Entwicklung bei 10 km/h fehlt die Messung der alten Stufe. Die beiden Werte allein belegen keine Änderung bei jeder Geschwindigkeit.",
+    "criteria": [
+      "Messwert und Geschwindigkeit gemeinsam genannt",
+      "Fehlende gemeinsame Stufe erkannt",
+      "Keine allgemeine Wirkung abgeleitet"
+    ],
+    "sources": [
+      {
+        "label": "[K10] Barnes und Kilding · Messung der Laufökonomie",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4555089/"
+      },
+      {
+        "label": "[S33] Hopkins · Zuverlässigkeit wiederholter Messungen",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/10907753/"
+      }
+    ]
+  },
+  {
+    "id": "ch06-l06",
+    "lead": "Fiktiver Transfer · „Mehr schnelle Minuten, härtere Woche“, meldet die Stadionuhr. In der Redaktion hat Daria nur Platz für eine Überschrift. Die Zeilen darunter musst du trotzdem nachrechnen.",
+    "paragraphs": [
+      "Beide Wochen sind nach demselben Drei-Zonen-Modell ausgewertet. Für jede Minute ist der Bereich der Herzfrequenz vermerkt. Hier nennt die Uhr Zone 3 pauschal „schnell“. Eine Herzfrequenzzone sagt jedoch nicht unmittelbar, wie schnell Daria gelaufen ist. Für das tatsächliche Tempo bräuchtest du Zeit und Strecke der betreffenden Abschnitte. [K06] [K07]",
+      "Woche A summiert sich auf 120 Minuten. Davon entfallen 90 auf Zone 1, 18 auf Zone 2 und 12 auf Zone 3. In Woche B kommen 144, 21 und 15 Minuten zusammen. Das ergibt 180 Minuten. Die höchste Zone nimmt also drei Minuten mehr ein. Ihr Anteil sinkt trotzdem von 12 ÷ 120 = 10 % auf 15 ÷ 180 ≈ 8,3 %.",
+      "Eine zweite Auswertung könnte jede Einheit nach ihrem Hauptziel genau einer Kategorie zuordnen. Enthält eine Intervalleinheit eine lange ruhige Einlaufphase, werden diese Minuten beim Zählen nach Zeit ihrem gemessenen Bereich zugerechnet. Beim Zählen nach Einheitsziel zählt die gesamte Einheit nur einmal. Beide Auswertungen haben verschiedene Nenner. [K11]",
+      "Für die Meldung über die härtere Woche müsste Daria zuerst sagen, ob sie Gesamtdauer, Zeit im höchsten Bereich oder erlebte Anstrengung meint. Für die letzte Lesart fehlt ihre eigene Einschätzung. [K06]"
+    ],
+    "visual": {
+      "title": "Minuten im jeweiligen Herzfrequenzbereich",
+      "labels": [
+        "A · Zone 1",
+        "A · Zone 2",
+        "A · Zone 3",
+        "B · Zone 1",
+        "B · Zone 2",
+        "B · Zone 3"
+      ],
+      "values": [
+        90,
+        18,
+        12,
+        144,
+        21,
+        15
+      ],
+      "unit": "min",
+      "note": "Fiktive Wochen mit gleichen Zonengrenzen. Alle aufgezeichneten Minuten sind zugeordnet. Gezählt wird Zeit, keine Anzahl von Einheiten. [K07] [K11]"
+    },
+    "prompt": "Welche Überschrift passt zu den beiden Wochen?",
+    "options": [
+      "Der Anteil in Zone 3 steigt von 12 auf 15 Prozent.",
+      "Mehr Zeit in Zone 3, kleinerer Anteil an der Gesamtzeit.",
+      "Die Laufgeschwindigkeit steigt in Woche B um ein Viertel."
+    ],
+    "correct": 1,
+    "feedback": [
+      "12 und 15 sind Minuten. Teile sie durch die jeweilige Wochendauer, um Anteile zu erhalten.",
+      "Die Dauer in Zone 3 steigt um drei Minuten, während die Gesamtzeit um 60 Minuten wächst.",
+      "Die Minuten in Zone 3 steigen um ein Viertel. Angaben zur zurückgelegten Strecke fehlen."
+    ],
+    "task": "Ein Kommentar behauptet, B enthalte mehr harte Einheiten. Antworte mit einer Rechnung und einer gezielten Nachfrage.",
+    "model": "Die höchste Zone steigt von 12 auf 15 Minuten, ihr Anteil sinkt von 10 % auf rund 8,3 %. Wie verteilen sich diese Minuten auf die Einheiten und nach welchem Kriterium zählt ihr eine Einheit als hart?",
+    "criteria": [
+      "Absolute Zeiten verglichen",
+      "Anteile mit richtigem Nenner berechnet",
+      "Verteilung oder Klassifikation der Einheiten erfragt"
+    ],
+    "sources": [
+      {
+        "label": "[K06] Trailrunning · Distanz, Geschwindigkeit und Reaktion",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8000237/"
+      },
+      {
+        "label": "[K07] Freizeitläufer · Drei Intensitätsbereiche",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7739641/"
+      },
+      {
+        "label": "[K11] Sylta et al. · Zonenzeit und Einheitsziel",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24408353/"
+      }
+    ]
+  },
+  {
+    "id": "ch06-x01",
+    "lead": "Fiktive Nebenquest · Der Uhrmacher wischt die Zonennamen von zwei Anzeigen. Übrig bleiben dieselbe Herzfrequenz und zwei farbige Ränder. „Jetzt lässt sich das Kleingedruckte endlich lesen.“",
+    "paragraphs": [
+      "Sieh zuerst nur auf die Zahlen. Beide Uhren melden 156 Schläge pro Minute. Die erste färbt einen Abschnitt von 150 bis unter 170 ein. Die zweite markiert einen Bereich von 145 bis unter 160. Der aktuelle Wert gehört zu beiden Bereichen. Daraus folgt noch nicht, dass die beiden Ränder dasselbe bedeuten.",
+      "Die erste Legende teilt die Herzfrequenz durch einen hinterlegten Höchstwert von 200 Schlägen pro Minute. Damit ergibt sich 156 ÷ 200 = 78 %. Die beiden Grenzen entsprechen 75 und 85 Prozent. Die zweite Legende bezieht sich auf die Herzfrequenzen an zwei Übergängen aus einem Belastungstest. Die Art der Bestimmung gehört zur Aussage. [K08] [K12]",
+      "Prüfe die Beschriftung mit einem zweiten Wert. Bei 165 Schlägen pro Minute bliebe die erste Anzeige im gezeigten Bereich. Die zweite hätte ihren oberen Rand schon überschritten. Gerade dieser abweichende Fall verrät mehr über die Zuordnung als eine lange Diskussion über die Farbe des ersten.",
+      "Wenn der Uhrmacher die Namen zurückklebt, lass dir die vollständige Legende mitgeben. Aus einem einzigen Ausschnitt kannst du weder die Zahl aller Zonen noch deren Nummerierung rekonstruieren."
+    ],
+    "visual": {
+      "title": "Welche Regel steckt unter der Farbe?",
+      "cards": [
+        {
+          "label": "Ohne Namen",
+          "text": "Anzeige A von 150 bis unter 170. Anzeige B von 145 bis unter 160. Beide zeigen 156 Schläge pro Minute."
+        },
+        {
+          "label": "Legende A",
+          "text": "75 % bis unter 85 % einer hinterlegten maximalen Herzfrequenz von 200 Schlägen pro Minute."
+        },
+        {
+          "label": "Legende B",
+          "text": "Die beiden Grenzen stammen aus einem fiktiven Atemgastest. Gemessen wurden dort 145 und 160 Schläge pro Minute."
+        }
+      ],
+      "note": "Fiktive Modellgrenzen für einen Vergleich der Anzeigen. Keine Aussage über die passende Intensität für eine Person. [K08] [K12]"
+    },
+    "prompt": "Welcher Wert gehört nur zum gezeigten Bereich von B?",
+    "options": [
+      "147 Schläge pro Minute.",
+      "156 Schläge pro Minute.",
+      "160 Schläge pro Minute."
+    ],
+    "correct": 0,
+    "feedback": [
+      "147 liegt ab 145 und unter 150. Damit erfasst nur B diesen Wert.",
+      "156 liegt im Überschneidungsbereich beider Anzeigen.",
+      "Bei 160 ist die obere Grenze von B bereits erreicht. Der Wert gehört noch zum gezeigten Bereich von A."
+    ],
+    "task": "Welche Frage stellst du einer Person, die von zwei Uhren nur die gleichfarbigen Balken geschickt hat? Begründe sie an einem Zahlenbeispiel.",
+    "model": "Nach welcher Messgröße und mit welcher Grenzregel färben die Uhren ihre Balken? Bei 156 Schlägen pro Minute können sich zwei markierte Bereiche überlappen, bei 165 kann derselbe Vergleich auseinanderfallen.",
+    "criteria": [
+      "Messgröße und Grenzregel erfragt",
+      "Ein Beispiel aus den beiden Legenden benutzt",
+      "Farbe oder Nummer nicht als Beleg für Gleichheit behandelt"
+    ],
+    "sources": [
+      {
+        "label": "[K08] Prozentwerte und individuelle Intensitätsgrenzen",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31479001/"
+      },
+      {
+        "label": "[K12] Seiler und Kjerland · Herzfrequenz an zwei Atemgasgrenzen",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/16430681/"
+      }
+    ]
+  }
+]
