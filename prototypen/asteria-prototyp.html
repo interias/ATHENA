@@ -354,7 +354,7 @@ const questXP=(()=>{
   note.setAttribute('role','status')
   document.querySelector('.xp-gain')?.remove()
   document.body.append(note)
-  note.textContent='+10 XP · '+earned.size*10+' XP gesamt'+(local?'':' · nur diese Sitzung')
+  note.textContent='+10 XP · '+total()+' XP gesamt'+(local?'':' · nur diese Sitzung')
   setTimeout(()=>note.remove(),3200)
  }
  function answer(step,index){
@@ -369,7 +369,8 @@ const questXP=(()=>{
   const icon=completed?'M4 12l5 5L20 6':side?'M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z':'M6 22V3M6 4Q10 1 14 4T21 4V14Q17 17 13 14T6 14'
   return {label,icon:`<svg aria-hidden="true" width="21" viewBox="0 0 24 24"><path d="${icon}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,completed}
  }
- return {win,answer,quest,badge:()=>`<div class="xp-badge" title="Je 10 XP für die erste richtige Lösung einer XP-Aufgabe">${earned.size*10} XP${local?'':'<br>temporär'}</div>`}
+ const total=()=>earned.size*10+exams.total()
+ return {win,answer,quest,total,has:id=>earned.has(id),badge:()=>`<div class="xp-badge" title="Je 10 XP für die erste richtige Lösung einer XP-Aufgabe">${total()} XP${local?'':'<br>temporär'}</div>`}
 })()
 function marker(x,y,id,title,number,cls,active=false,side=false){
  const el=document.createElement('button')
@@ -393,6 +394,7 @@ function updateMarkers(level){
    if(quest.completed)markers.lastChild.dataset.done=''
    markers.lastChild.setAttribute('aria-label',u.place+' · '+quest.label+' · '+u.status+' · '+u.id)
   })
+  marker(284,490,'arena','Kolosseum','Ω','site',picked==='arena')
   const demo=questXP.quest({id:'probe',path:'Extra'})
   marker(358,598,'probe','Schulterprobe',demo.icon,'site',picked==='probe')
   markers.lastChild.setAttribute('aria-label','Schulterprobe · '+demo.label+' · Modell')
@@ -492,6 +494,7 @@ function showUnit(id){
  const box=document.createElement('section')
  box.className='sail'
  box.innerHTML=`<button class="dismiss" aria-label="Schließen" onclick="clearCard()">×</button><div class="kicker">${id} · ${u.status} · ${questXP.quest(u).label}</div><strong>${u.place}</strong><p>${u.title}</p>
+ ${id==='ch01-l03'?`<button class="journey" onclick="openView('practice')">Palästra · Lernkarten üben →</button>`:''}
  ${available(u)?`<button class="journey" onclick="travel('${id}')">Lektion öffnen →</button>`:''}
  ${next?`<button onclick="follow('${next.id}')">${u.path.startsWith('Extra')?'Zurück':'Weiter'} · ${next.place}</button>`:''}
  ${extra?`<button onclick="follow('${extra.id}')">Extra · ${extra.place}</button>`:''}
@@ -533,6 +536,7 @@ world.addEventListener('pointermove',e=>{
 function activate(key){
  if(!key){clearCard();return}
  if(key.startsWith('act'))toAct(Number(key.slice(-1)))
+ else if(key==='arena'){picked=key;layer='';openView('arena')}
  else if(key==='probe'){picked='probe';layer='';openView('anatomy')}
  else if(key==='myra'){picked='myra';visit(0)}
  else if(key.length===4)toRegion(key)
@@ -571,6 +575,8 @@ function wayfinder(){
  const list=units.filter(u=>u.id.startsWith(selectedChapter)),r=chapterOf(list[0])
  return `<nav class="wayfinder"><div class="kicker">Direktreise · frei durch den Nebel</div><h1>Lernatlas</h1>
  ${units.filter(available).map((u,i)=>`<button class="ready" onclick="travel('${u.id}')"><b>${i+1}</b><span><small>${u.id} · ${u.place} · verfügbar</small>${u.title}</span></button>`).join('')}
+ <button onclick="openView('practice')"><b>▤</b><span><small>Palästra · Freies Üben</small>Deine Lernkarten</span></button>
+ <button onclick="openView('arena')"><b>Ω</b><span><small>Kolosseum · Spielprüfungen</small>Mini-Prüfung und epische Quest</span></button>
  <button onclick="openView('anatomy')"><b>✧</b><span><small>Modellprobe · außerhalb des Lehrplans</small>Schulterblatt in Bewegung</span></button>
  <label class="kicker" for="chapter">12 Kapitel · 81 Einheiten · 12 Extras</label>
  <select id="chapter" onchange="selectedChapter=this.value;render();document.querySelector('#chapter').focus()">${acts.map((name,i)=>`<optgroup label="Akt ${i+1} · ${name}">${regions.filter(r=>r.act===i+1).map(r=>`<option value="${r.id}" ${r.id===selectedChapter?'selected':''}>${r.id} · ${r.name}</option>`).join('')}</optgroup>`).join('')}</select>
@@ -1311,6 +1317,7 @@ function visualRuns(){
 const moreLesson=(()=>{
 const escapeText=value=>value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;")
 const lessons={"ch01-l02": {"blocks": "<h2>Besser — worin?</h2><p><strong>Fiktives Beispiel.</strong> Eine Person verbessert ihr Ergebnis in einem festgelegten Krafttest. Ihr Urteil steht sofort fest: „Dann sind meine Muskeln genau entsprechend gewachsen.“ Das klingt ordentlich messbar. Leider hat die Zahl nur den Beruf gewechselt, ohne sich zu bewerben.</p><p>Eine <strong>Zielgröße</strong> ist die Veränderung, über die du etwas wissen möchtest. Ein Test liefert dazu eine Beobachtung, wenn seine Aufgabe zur Frage passt. Fragst du nach der Leistung in einem bestimmten Krafttest, ist dessen Ergebnis naheliegend. Fragst du nach Muskelwachstum, brauchst du eine passende Beobachtung der Muskelgröße. Kraftleistung und Muskelgröße können zusammenhängen; sie sind trotzdem nicht dieselbe Zielgröße. <button type=\"button\" style=\"padding:3px 6px;font:inherit;color:var(--accent)\" onclick=\"moreLesson.refs(this,'S34, S35')\">[S34, S35]</button></p><h2>Testwert und Wachstum</h2><p>Ein besserer Kraftwert zeigt zunächst: Die Person löste die festgelegte Testaufgabe besser. Kraftzuwächse können sowohl mit morphologischen Veränderungen — Veränderungen der Muskelstruktur und -größe — als auch mit Veränderungen der nervalen Ansteuerung zusammenhängen. Der Krafttest teilt diese Beiträge nicht automatisch auf und misst Muskelwachstum nicht direkt. <button type=\"button\" style=\"padding:3px 6px;font:inherit;color:var(--accent)\" onclick=\"moreLesson.refs(this,'S32, S35')\">[S32, S35]</button></p><p>Auch „Kraft“ ist ohne Testbeschreibung noch unscharf. Dynamische und isometrische Krafttests können unterschiedliche Aspekte erfassen. Deshalb gehört zur Zielgröße immer die Frage: <strong>Woran würde ich genau diese Veränderung erkennen?</strong> <button type=\"button\" style=\"padding:3px 6px;font:inherit;color:var(--accent)\" onclick=\"moreLesson.refs(this,'S34')\">[S34]</button></p><h2>Drei passende Teile</h2><p>Verbinde beim Beurteilen drei Teile:</p><ol><li><strong>Ziel:</strong> Welche Veränderung interessiert mich?</li><li><strong>Aufgabe:</strong> Was wird im Training oder Test tatsächlich verlangt?</li><li><strong>Beobachtung:</strong> Welcher Wert oder welche Beschreibung passt zur Zielgröße?</li></ol><p>Das ist eine Denkstruktur, keine Wirkungsgarantie. Der ACSM-Position-Stand behandelt Kraft und Hypertrophie deshalb als unterscheidbare Zielgrößen; er liefert keinen einzelnen optimalen Plan für jede Person. <button type=\"button\" style=\"padding:3px 6px;font:inherit;color:var(--accent)\" onclick=\"moreLesson.refs(this,'S04')\">[S04]</button></p>@@<h2>Merksatz</h2><p><strong>Ein Messwert beantwortet nur die Frage, zu der er passt: Ein Krafttest misst Kraftleistung, nicht direkt Muskelwachstum.</strong></p><details><summary>Vertiefung: Passend heißt nicht perfekt</summary><p>Eine passendere Zielgröße macht eine Beobachtung nicht automatisch fehlerfrei. Auch bei einer klar beschriebenen Testaufgabe bleibt entscheidend, wie zuverlässig sie wiederholt werden kann und ob die Bedingungen ausreichend vergleichbar sind. <button type=\"button\" style=\"padding:3px 6px;font:inherit;color:var(--accent)\" onclick=\"moreLesson.refs(this,'S33, S34')\">[S33, S34]</button> Das ist kein Grund, Messungen aufzugeben. Es ist ein Grund, Methode und Aussagegrenze mitzusprechen. Die Lektion verlangt dafür keinen zusätzlichen Test und keine Bewertung deiner persönlichen Entwicklung.</p></details>", "refs": ["S04", "S32", "S33", "S34", "S35"], "version": "0.3.0", "prompt": "Fiktiver Fall: Eine Person erzielt in einem festgelegten Krafttest einen höheren Wert und sagt: „Damit ist mein Muskelwachstum genau gemessen.“ Welche Beurteilung passt am besten?", "source": "S32, S35", "options": ["Der Kraftwert zeigt direkt und genau, wie stark die Muskeln gewachsen sind.", "Das Krafttestergebnis ist besser; ob und wie stark Muskeln gewachsen sind, misst dieser Test nicht direkt.", "Der Kraftzuwachs beweist, dass ausschließlich die nervale Ansteuerung verändert wurde."], "feedback": ["Kraftleistung und Muskelgröße können zusammenhängen, sind aber verschiedene Zielgrößen.", "Richtig: Der Test beantwortet eine Kraftfrage; Muskelwachstum braucht eine dazu passende Beobachtung.", "Auch diese eindeutige Aufteilung der Anpassungsbeiträge liefert der Krafttest nicht."]}, "ch01-l05": {"blocks": "<h2>Die tägliche Siegerehrung</h2><p><strong>Fiktives Beispiel.</strong> Ein Trainingsprotokoll zeigt über mehrere Wochen eine weiterentwickelte Aufgabe. An einem einzelnen Testtag liegt der Wert unter dem vorherigen. Das Urteil folgt prompt: „Keine Bestleistung, keine Progression.“ Der Lorbeerkranz bleibt vorsichtshalber im Schrank.</p><p>In diesem Kurs bezeichnet <strong>Progression</strong> die geplante Weiterentwicklung einer Trainingsanforderung über Zeit, bezogen auf ein Ziel. Das muss nicht bedeuten, dass in jeder Einheit dieselbe Zahl steigt. In einer Trainingsstudie führten sowohl eine schrittweise Veränderung der Last als auch der Wiederholungszahl zu Veränderungen mehrerer untersuchter Zielgrößen; daraus folgt aber keine universelle Methode für jede Person. <button type=\"button\" style=\"padding:3px 6px;font:inherit;color:var(--accent)\" onclick=\"moreLesson.refs(this,'S04, S36')\">[S04, S36]</button></p><h2>Plan, Leistung, Verlauf</h2><p>Drei Aussagen sollten getrennt bleiben. Erstens kann eine Aufgabe planmäßig weiterentwickelt worden sein. Zweitens kann ein Testwert an einem Tag höher oder niedriger ausfallen. Drittens fragst du, ob die zum Ziel passende Beobachtung über Zeit einen belastbaren Verlauf zeigt.</p><p>Ein einzelner Wert entscheidet diese dritte Frage selten allein. Selbst standardisierte Krafttests besitzen Messstreuung; konkrete Fehlergrenzen gelten nur für das jeweilige Testprotokoll und lassen sich nicht auf jede Übung übertragen. <button type=\"button\" style=\"padding:3px 6px;font:inherit;color:var(--accent)\" onclick=\"moreLesson.refs(this,'S33, S37')\">[S33, S37]</button></p><p>Beurteile eine Progressionsaussage deshalb mit drei Fragen:</p><ol><li>Welche Zielgröße soll sich verändern?</li><li>Welche Anforderung wurde über welchen Zeitraum weiterentwickelt?</li><li>Sind die Beobachtungen ausreichend vergleichbar, und welche Unsicherheit bleibt?</li></ol><p>So bleibt erkennbar, ob du eine geplante Änderung, eine beobachtete Leistung oder bereits eine langfristige Anpassung beurteilst.</p><p>Damit kannst du einen Verlauf sachlich beurteilen, ohne aus einem guten Tag eine Garantie oder aus einem schlechten Tag einen Rückschritt zu machen. Die Fragen erzeugen keine persönliche Belastungsempfehlung. Sie begrenzen nur, was das Protokoll hergibt.</p><details><summary>Kurzabruf: Ein Krafttestergebnis steigt. Was weißt du damit über Muskelwachstum?</summary><p>Du weißt, dass die Leistung in dieser Testaufgabe gestiegen ist. Muskelwachstum kann damit zusammenhängen, wird durch den Krafttest aber nicht direkt gemessen oder mengenmäßig bestimmt. <button type=\"button\" style=\"padding:3px 6px;font:inherit;color:var(--accent)\" onclick=\"moreLesson.refs(this,'S32, S35')\">[S32, S35]</button></p></details>@@<h2>Merksatz</h2><p><strong>Progression beurteilst du am zielbezogenen Verlauf, nicht an der Pflicht zur täglichen Bestleistung.</strong></p><details><summary>Vertiefung: Zwei Fortschrittsaussagen</summary><p>„Die Anforderung wurde weiterentwickelt“ beschreibt eine Entscheidung im Trainingsprozess. „Die Zielgröße hat sich verbessert“ beschreibt eine beobachtete Veränderung. Beides kann gemeinsam auftreten, ist aber nicht derselbe Satz. Die erste Aussage beweist nicht automatisch den gewünschten Effekt; die zweite nennt ohne passenden Vergleich noch keine Ursache. Diese Trennung schützt vor zwei bequemen Abkürzungen: Jede Änderung zum Erfolg zu erklären oder jeden schwankenden Tageswert zum Urteil über den gesamten Verlauf zu machen.</p></details>", "refs": ["S04", "S32", "S33", "S35", "S36", "S37"], "version": "0.3.0", "prompt": "Fiktiver Fall: Eine Trainingsanforderung wird über mehrere Wochen weiterentwickelt. Ein einzelner Testtag liegt unter dem vorherigen Wert. Beurteile in zwei bis drei Sätzen die Aussage: „Ohne Bestleistung an jedem Testtag gab es keine Progression.“", "source": "S33, S36, S37", "model": "Die Aussage ist zu stark, weil Progression die zielbezogene Weiterentwicklung über Zeit meint und keinen Rekord an jedem Testtag verlangt. Der einzelne niedrigere Wert beschreibt diesen Tag; für den Verlauf müsste ich die passende Zielgröße unter ausreichend vergleichbaren Bedingungen betrachten und Messunsicherheit mitdenken.", "feedback": "Prüfe, ob du den einzelnen Testtag, die geplante Weiterentwicklung und die Aussage über den Verlauf getrennt hast. Eine persönliche Trainingsänderung ist nicht gefragt.", "rubric": ["Progression als zielbezogene Weiterentwicklung über Zeit statt als Pflichtrekord jeder Einheit einordnen.", "Den einzelnen Testwert von einem Verlauf trennen.", "Zielgröße, Vergleichbarkeit oder Messunsicherheit als offene Prüfbedingung nennen."]}}, sources={"S04": "[S04] Currier et al. / American College of Sports Medicine (2026). Resistance Training Prescription for Muscle Function, Hypertrophy, and Physical Performance in Healthy Adults: An Overview of Reviews. DOI 10.1249/MSS.0000000000003897", "S32": "[S32] Folland und Williams (2007). The adaptations to strength training: morphological and neurological contributions to increased strength. DOI 10.2165/00007256-200737020-00004", "S33": "[S33] Hopkins (2000). Measures of reliability in sports medicine and science. https://pubmed.ncbi.nlm.nih.gov/10907753/", "S34": "[S34] Baker, Wilson und Carlyon (1994). Generality versus specificity: a comparison of dynamic and isometric measures of strength and speed-strength. DOI 10.1007/BF00571456", "S35": "[S35] Balshaw et al. (2017). Changes in agonist neural drive, hypertrophy and pre-training strength all contribute to the individual strength gains after resistance training. DOI 10.1007/s00421-017-3560-x", "S36": "[S36] Plotkin et al. (2022). Progressive overload without progressing load? The effects of load or repetition progression on muscular adaptations. DOI 10.7717/peerj.14142", "S37": "[S37] Faigenbaum et al. (2012). Reliability of the one-repetition-maximum power clean test in adolescent athletes. DOI 10.1519/JSC.0b013e318220db2c"}
+moreLesson.forum={...lessons['ch01-l02'],correct:1}
 const states={}
 function moreLesson(id){
  const lesson=lessons[id]
@@ -1582,6 +1589,192 @@ const {text,q,runs,refs}={
     "[S06] Jeffries et al. (2022). Development of a Revised Conceptual Framework of Physical Training for Use in Research and Practice. DOI 10.1007/s40279-021-01551-5"
   ]
 }
+const forumExam=moreLesson.forum
+</script>
+<style>
+.arena main{display:grid;place-items:center;padding:76px 5vw 46px;color:#ffefcd}
+.arena main:before{background:linear-gradient(90deg,#08182033,#08182055 35%,#081820bc),var(--place) center/cover}
+.arena .ring{width:min(690px,100%);margin-left:min(32vw,calc(90vw - 690px));background:linear-gradient(130deg,#182f32f5,#061b24f7);border:1px solid #deb976;box-shadow:0 12px 64px #010707a8,inset 0 0 0 5px #0e2225,inset 0 0 0 6px #b3915466;padding:clamp(20px,3vw,44px);text-align:center}
+.ring h1{font:normal clamp(31px,4vw,58px)/1.07 Georgia;letter-spacing:-.03em;margin:10px 0}
+.ring .kicker,.ring strong{color:#ffd387}
+.ring p{font:18px/1.45 Georgia;margin:12px auto}
+.ring small{display:block;color:#ecd5aa;font:14px/1.45 "Segoe UI",sans-serif}
+.ring button{display:block;min-height:48px;width:100%;margin-top:12px;padding:13px 15px;text-align:left;background:#1a4142;color:#fff4da;border:1px solid #d5ac6d;font:18px/1.35 Georgia}
+.ring button.epic{background:linear-gradient(118deg,#76301f,#491d1a);box-shadow:inset 0 0 0 4px #4e291c,inset 0 0 0 5px #e6b65870}
+.ring button:hover:enabled,.ring button:focus-visible{background:#90501f;box-shadow:0 0 12px #ffc55b60;color:white}
+.ring .reward{float:right;color:#ffe4a0;font-weight:bold;margin-left:10px}
+.ring .go{text-align:center;background:#f4d293;color:#30220d}
+.ring .wreath{width:98px;height:98px;margin:-65px auto 16px;border:4px double #f1c277;border-radius:50%;display:grid;place-items:center;background:radial-gradient(#9b4422,#522921 62%,#21171a);box-shadow:0 0 0 5px #172727,0 6px 24px #0006}
+.ring .wreath svg{width:85%;color:#ffdc91}
+.ring .verdict{padding:10px 0;border-block:1px solid #ddaf6b66}
+@media(max-width:850px){.arena main{padding-top:120px}.arena .ring{margin-left:0}.ring button{font-size:16px}.ring .wreath{margin-top:-55px;width:76px;height:76px}.arena .exit,.practice .exit{position:absolute}}
+</style>
+<script>
+const exams=(()=>{
+ const key='athena.asteria.arena.v1'
+ const formats=[
+  {name:'Mini-Prüfung',title:'Die erste Runde',reward:20,length:1},
+  {name:'Epische Quest',title:'Die drei Urteile',reward:100,length:3}
+ ]
+ const wins=[0,0]
+ let round=null,local=true
+ function sync(){
+  try{
+   const data=JSON.parse(localStorage.getItem(key)||'[]')
+   wins.forEach((v,i)=>{if(Number.isSafeInteger(data[i]))wins[i]=Math.max(v,data[i])})
+  }catch{local=false}
+ }
+ sync()
+ const total=()=>wins.reduce((sum,n,i)=>sum+(n?formats[i].reward*(1+(n-1)/4):0),0)
+ const prize=i=>formats[i].reward/(wins[i]?4:1)
+ function start(i){
+  if(round)return
+  sync()
+  round={i,index:0,before:wins[i],right:0,gain:0}
+  refresh()
+ }
+ function refresh(){
+  render()
+  main.querySelector('.ring h1').focus({preventScroll:true})
+  scrollTo(0,0)
+ }
+ function pick(index,n){
+  if(!round||round.index!==index||round.choice!=null||round.finished)return
+  round.choice=n
+  if(questions()[index].correct===n)round.right++
+  refresh()
+ }
+ function next(index){
+  if(!round||round.finished||round.index!==index||round.choice==null)return
+  const i=round.i
+  if(++round.index===formats[i].length){
+   round.finished=true
+   sync()
+   if(round.right===round.index&&wins[i]===round.before){
+    round.gain=prize(i)
+    wins[i]++
+    try{localStorage.setItem(key,JSON.stringify(wins))}catch{local=false}
+   }
+  }else delete round.choice
+  refresh()
+ }
+ function questions(){
+  return [
+   {prompt:'Fiktives Beispiel · Lauf A und B jeweils 10 km in 60 Minuten auf flacher Strecke. '+runs[1],options:runs.slice(2,5),correct:0,feedback:runs.slice(8,11)},
+   {prompt:q[0].prompt,options:q[0].options.map(o=>o.text),correct:q[0].options.findIndex(o=>o.id===q[0].correct_option),feedback:q[0].options.map(o=>q[0].feedback_by_option[o.id])},
+   forumExam
+  ]
+ }
+ function content(){
+  if(!round){
+   sync()
+   return `<div class="kicker">Kolosseum · ${questXP.total()} XP</div><h1 tabindex="-1">Die Prüfungsarena</h1>
+   <p>Alle Fragen richtig? Dann gehört dir der Lorbeer.</p>
+   <small>Spielprüfung ohne Lizenz oder Kapitelabschluss. Kein Einsatz, kein Zeitlimit.</small>
+   ${formats.map((f,i)=>`<button class="${i?'epic':''}" onclick="exams.start(${i})"><span class="reward">+${prize(i)} XP</span><strong>${f.name}</strong> · ${f.title}<small>${i?'3 Fragen · Laufbahn, Ergometer und Krafttest':'1 Frage · Laufvergleich'}</small>${wins[i]?'Wiederholung starten':'Prüfung starten'} →</button>`).join('')}
+   <p>Erster Erfolg je Prüfung 100 % · jede erfolgreiche Wiederholung 25 %</p>
+   <small>Die Mini-Prüfung bringt 20 oder 5 XP, die epische Quest 100 oder 25 XP. Verlassen bricht den Versuch ab.${local?'':' Speicher gesperrt. XP gelten nur für diese Sitzung.'}</small>`
+  }
+  const {i,index,choice,right,gain,finished}=round,f=formats[i]
+  if(finished)return `<div class="kicker">${f.name} · ${right} von ${f.length} richtig</div><h1 tabindex="-1">${right===f.length?'Lorbeer errungen':'Runde beendet'}</h1>
+  <p class="verdict"><strong>+${gain} XP</strong> · ${questXP.total()} XP gesamt</p>
+  <small>${gain?'Im Spielstand verbucht.':right===f.length?'Bereits verbucht.':'Deine bisherigen XP bleiben erhalten.'} ${local?'':'Nur für diese Sitzung.'}</small>
+  <button class="go" onclick="exams.reset()">Zurück zur Prüfungswahl</button>`
+  const item=questions()[index]
+  return `<div class="kicker">${f.name} · ${index+1} / ${f.length} · Ziel +${prize(i)} XP</div><h1 tabindex="-1">${['Laufbahn','Ergometer','Krafttest'][index]}</h1>
+  <p>${item.prompt}</p>
+  ${choice==null?item.options.map((o,n)=>`<button onclick="exams.pick(${index},${n})"><strong>${'ABC'[n]} · </strong>${o}</button>`).join(''):`<div class="verdict"><small>Deine Wahl · ${item.options[choice]}</small><p><strong>${choice===item.correct?'Treffer':'Noch nicht'} · </strong>${item.feedback[choice]}</p>${index===0?'<p>Lauf A · '+runs[6]+'<br>Lauf B · '+runs[7]+'</p>':''}</div><button class="go" onclick="exams.next(${index})">${index+1===f.length?'Prüfung abschließen':'Nächste Runde'} →</button>`}
+  <p><small>Fiktiver Fall · ${index===2?'Forum · Lektion 2':'Laufbahn · Lektion 1 · S05 und S06'}</small></p>`
+ }
+ function scene(){
+  return `<section class="ring"><div class="wreath"><svg viewBox="0 0 100 100" aria-hidden="true" fill="currentColor"><path d="M47 84Q10 63 26 25Q13 62 54 85L47 84M53 84Q90 63 74 25Q87 62 46 85L53 84M49 22L55 43L68 49L55 54L50 73L45 54L32 49L45 43Z"/>${[-1,1].map(s=>`<g transform="translate(50 50) scale(${s} 1)">${Array.from({length:7},(_,i)=>`<path transform="rotate(${i*17-55})" d="M28 0Q24 -7 33 -13Q35 -6 28 0M27 1Q18 -1 20 -10Q27 -8 27 1"/>`).join('')}</g>`).join('')}</svg></div>${content()}</section>`
+ }
+ return {start,pick,next,scene,total,reset(){round=null;refresh()},leave(){round=null}}
+})()
+</script>
+
+<style>
+.trainingDeck{min-height:100dvh;padding:78px 14px 44px;display:grid;place-items:center;background:linear-gradient(#071c23a6,#07161536 42%,#04161adc);color:#fff3d4;font:18px/1.45 Georgia,serif}
+.trainingDeck .stand{width:min(100%,690px);min-width:0;text-align:center}
+.trainingDeck h1{font:normal clamp(35px,6vw,57px)/1.1 Georgia,serif;letter-spacing:-.04em;color:#ffefc6;margin:0;text-shadow:0 2px 6px #000}
+.trainingDeck .subline{margin:8px 0 20px;font:15px/1.4 "Segoe UI",sans-serif;text-shadow:0 1px 5px #000}
+.trainingDeck .wax{position:relative;color:#372416;background:linear-gradient(108deg,#edce921f,#fff9e6a8),radial-gradient(ellipse at 42% 20%,#fff6dc,#e8ca90);padding:clamp(21px,4vw,36px);text-align:left;border:2px solid #aa793d;box-shadow:inset 0 0 0 6px #f4dfae,inset 0 0 0 7px #b58b51,0 5px 0 -2px #e6cd9c,0 7px 0 -2px #795035,0 11px 0 -4px #f1d8a4,0 13px 0 -4px #815732,0 19px 32px #110c07a8;border-radius:8px}
+.trainingDeck .verso{background:radial-gradient(ellipse at 45% 21%,#fffdf1,#e8ddbd)}
+.trainingDeck .inscription{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #986d36;padding-bottom:10px;font:700 13px/1.35 "Segoe UI",sans-serif;color:#863e20;letter-spacing:.06em}
+.trainingDeck .inscription span:last-child{white-space:nowrap}
+.trainingDeck .wax h2{color:#143e3c;font:normal clamp(24px,3vw,34px)/1.2 Georgia,serif;margin:15px 0}
+.trainingDeck .wax p{margin:10px 0}
+.trainingDeck button{border:1px solid #daae6c;border-radius:3px;min-height:44px;background:#102e2cef;color:#fff4d6;font:600 16px/1.3 "Segoe UI",sans-serif;padding:10px 15px}
+.trainingDeck .wax .alt{display:flex;width:100%;text-align:left;align-items:center;gap:11px;color:#332719;background:#fff9e881;border-color:#ad8c598a;font-weight:400;margin:8px 0;padding:10px 12px}
+.trainingDeck .alt b{display:grid;place-items:center;font:700 16px Georgia;flex:none;width:29px;height:29px;border:1px solid #9a763e;border-radius:50%}
+.trainingDeck .wax .alt[aria-pressed=true]{background:#194743;color:#fff6e2}
+.trainingDeck .wax .alt[aria-pressed=true] b{color:#382512;background:#ffdd91}
+.trainingDeck .solution{border-left:4px solid #25746c;background:#fffdf090;padding:14px;color:#0b453e}
+.trainingDeck .toggle{display:block;margin:18px auto 0}
+.trainingDeck .deckNav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:27px}
+.trainingDeck .deckNav span{color:#ffdc91;font-weight:bold;text-shadow:0 2px 4px #000;white-space:nowrap}
+.trainingDeck .wax button:hover:enabled,.trainingDeck .deckNav button:hover:enabled{color:#2d1f13;background:#ffdf9a}
+.trainingDeck .model{max-width:320px;margin:auto;padding:10px;background:#102d32;color:#fff1cf;text-align:center;font:14px/1.35 "Segoe UI",sans-serif}
+.trainingDeck .model svg{display:block;width:100%;height:clamp(150px,24dvh,230px)}
+.trainingDeck .wax small{font:14px/1.45 "Segoe UI",sans-serif;color:#6c4a26}
+@media(max-width:480px){.trainingDeck{padding:72px 10px 32px;font-size:17px}.trainingDeck .deckNav button{padding:9px 11px;font-size:15px}.trainingDeck .wax .alt{padding:9px;gap:7px}.trainingDeck .inscription{font-size:12px;letter-spacing:0}}
+@media(prefers-reduced-motion:no-preference){.trainingDeck .verso{animation:deckturn .23s ease-out}@keyframes deckturn{from{transform:perspective(950px) rotateY(-46deg);opacity:.55}}}
+</style>
+<script>
+function practice(){
+ const ids=['int-ch01-load','q-ch01-01','q-ch01-04','scapula-direction'].filter(id=>questXP.has(id))
+ const total=ids.length,number=ids.indexOf(practice.id)
+ const index=number<0?0:number
+ practice.id=ids[index]
+ const header=`<section class="trainingDeck"><div class="stand"><h1>Palästra</h1><p class="subline">Freies Üben · Keine zusätzlichen XP</p>`
+ if(!total)return header+`<article class="wax"><div class="inscription">Kapitel 1 · Kartensammlung</div><h2>Dein Stapel ist noch leer</h2><p>Hier kannst du abgeschlossene Aufgaben wiederholen. Beginne mit den beiden Laufkarten am Hafen.</p><button class="toggle" onclick="travel('ch01-l01')">Zu den Laufkarten →</button></article></div></section>`
+ const item=q[0],forum=forumExam
+ let name,prompt,answers,correct,feedback,scene='',category='Kapitel 1'
+ if(practice.id==='int-ch01-load'){
+  name='Laufvergleich';prompt=runs[1];answers=runs.slice(2,5);correct=0;feedback=runs.slice(8,11)
+  scene='<p>Fiktives Beispiel · Lauf A und Lauf B jeweils 10 km in 60 Minuten auf flacher Strecke.</p>'
+ }else if(practice.id==='q-ch01-01'){
+  name='Radergometer';prompt=item.prompt;answers=item.options.map(o=>o.text);correct=item.options.findIndex(o=>o.id===item.correct_option);feedback=item.options.map(o=>item.feedback_by_option[o.id])
+ }else if(practice.id==='q-ch01-04'){
+  name='Zielgröße';prompt=forum.prompt;answers=forum.options;correct=forum.correct;feedback=forum.feedback
+ }else{
+  category='Modellprobe';name='Aufwärtsrotation';prompt='Wohin wandert Punkt B im Bild?';answers=['Nach links','Nach rechts'];correct=1
+  feedback=['Links liegt hier die Körpermitte. Der untere Winkel bewegt sich nach außen, also nach rechts.','Richtig. Der untere Winkel bewegt sich nach außen, hier nach rechts.']
+  const model=document.createElement('template')
+  model.innerHTML=anatomy()
+  const slider=model.content.querySelector('input[type=range]')
+  slider.value=100
+  anatomy.control(slider,'set')
+  const figure=model.content.querySelector('figure')
+  figure.className='model'
+  figure.querySelector('figcaption').textContent+=' · Ausgangslage gestrichelt'
+  figure.querySelector('desc').textContent='B markiert den unteren Winkel.'
+  scene='<small>Anatomieprobe · Fachprüfung offen</small>'+figure.outerHTML
+ }
+ const pick=practice.pick,reverse=practice.reverse
+ const front=scene+'<p>'+prompt+'</p>'+answers.map((answer,i)=>`<button class="alt" aria-pressed="${pick===i}" onclick="practice.choose(this,${i})"><b>${'ABCDEF'[i]}</b>${answer}</button>`).join('')
+ const back=`${pick!=null&&pick!==correct?'<small>Deine Auswahl</small><p>'+answers[pick]+'</p><p>'+feedback[pick]+'</p>':''}<div class="solution"><small>Passende Antwort</small><p>${answers[correct]}</p>${practice.id==='int-ch01-load'?'<p>Lauf A · '+runs[6]+'<br>Lauf B · '+runs[7]+'</p>':''}${feedback[correct]}</div>`
+ practice.turn=delta=>{
+  if(delta){practice.id=ids[(index+delta+total)%total];practice.pick=null;practice.reverse=false}
+  else practice.reverse=!practice.reverse
+  main.innerHTML=practice()
+  main.querySelector('.wax').focus({preventScroll:true})
+  window.scrollTo(0,0)
+ }
+ return header+`<article class="wax ${reverse?'verso':''}" tabindex="-1" aria-label="Karte ${index+1} von ${total}"><div class="inscription"><span>${category} · ${name}</span><span>${reverse?'Lösung':'Aufgabe'}</span></div>
+ <h2>${reverse?'Auflösung':'Was denkst du?'}</h2>${reverse?back:front}
+ <button class="toggle" ${pick==null?'disabled':''} onclick="practice.turn(0)" >↻ ${reverse?'Zur Aufgabe':'Karte umdrehen'}</button></article>
+ <nav class="deckNav" aria-label="Übungskarten"><button onclick="practice.turn(-1)" ${total===1?'disabled':''}>← Zurück</button><span>${index+1} / ${total}</span><button onclick="practice.turn(1)" ${total===1?'disabled':''}>Weiter →</button></nav>
+ </div></section>`
+}
+practice.choose=(button,index)=>{
+ practice.pick=index
+ button.closest('.wax').querySelector('.toggle').disabled=false
+ for(const el of button.closest('.wax').querySelectorAll('.alt'))el.setAttribute('aria-pressed',String(el===button))
+}
+</script>
+
+<script>
 let step=0, picks={}, shown={}, answer='', checks=new Set(), reflection=false
 function options(items){
  return items.map((item,i)=>`<label><input type="radio" name="choice" ${picks[step]===i?'checked':''} ${shown[step]?'disabled':''} onchange="picks[${step}]=${i};document.querySelector('#show').disabled=false">${item}</label>`).join('')
@@ -1663,6 +1856,7 @@ function back(){
  }else openView('map')
 }
 function openView(name){
+ if(view==='arena')exams.leave()
  if(name==='map')activeHelp=-1
  stopFlight()
  if(['book','sources'].includes(name)){
@@ -1717,10 +1911,12 @@ function render(){
  if(view==='map'){main.innerHTML='';city();return}
  const scene=story[current]
  const place=view==='read'?['map','palaestra','certificate','studio','marble'][current]:
- view==='lesson'?(destination==='ch01-l02'?'certificate':'studio'):view==='places'?'map':view==='talents'?'night':view==='week'?(week%2?'palaestra':'certificate'):'marble'
+ view==='arena'||view==='practice'?'palaestra':view==='lesson'?(destination==='ch01-l02'?'certificate':'studio'):view==='places'?'map':view==='talents'?'night':view==='week'?(week%2?'palaestra':'certificate'):'marble'
  main.style.setProperty('--place','url('+art(place)+')')
  main.style.setProperty('--anchor',view==='read'&&current===0?'left bottom':'center')
- if(view==='talents')main.innerHTML=stars()
+ if(view==='arena')main.innerHTML=exams.scene()
+ else if(view==='practice')main.innerHTML=practice()
+ else if(view==='talents')main.innerHTML=stars()
  else if(view==='book'||view==='sources')main.innerHTML=journal()
  else if(view==='places')main.innerHTML=wayfinder()
  else if(view==='lesson')main.innerHTML=extended()

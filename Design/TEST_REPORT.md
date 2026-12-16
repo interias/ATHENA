@@ -189,3 +189,13 @@ mit korrekter Antwort und sichtbaren +10 XP.
 Getrenntes Agentenreview der Hafenwege, Symbole, Spielfigur und Talenthilfe.
 Die Nachsicht bestätigte sichtbare Auswahlfarben und freie Marker im mobilen
 Ausschnitt. Randmarker erscheinen beim Verschieben in den freien Kartenbereich.
+
+### Asteria · Palästra und Kolosseum · 16.12.2026
+
+Chromium mit 1440 und 390 px, leerer Stapel und Testkarten, Auswahl,
+Umdrehen und Blättern. Desktop mit 20 und 5 XP in der Mini-Prüfung,
+100 und nach Neuladen 25 XP in der Sammelprüfung. Endstand 150 XP.
+Ein zusätzlicher Aufruf des Abschlusses erhöhte ihn nicht.
+Das getrennte Agentenreview bestätigte im zweiten Durchgang beide
+Laufreaktionen im Feedback, Auswahl vor Kartenlösung und Modellendstellung
+auf der Schulterkarte. Keine Lizenzprüfung oder Kapitelanerkennung.
