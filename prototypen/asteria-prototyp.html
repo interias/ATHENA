@@ -486,7 +486,7 @@ addEventListener('keydown',e=>{
 function city(){
  if(!chart)mountChart()
  const hud=document.querySelector('#hud')
- hud.innerHTML=`<div class="realm"><div class="seal">✧</div><div><small>Athena · Lernatlas</small>Asteria</div></div>
+ hud.innerHTML=`${player()}
  <button class="event" onclick="openView('week')"><i>✦</i><div><small>Wochenquest · ${week} ${records[week]?'✓':''}</small>${week%2?'Post von der Laufbahn':'Botschaft vom Forum'}</div></button>
  <nav class="atlasbar" aria-label="Kartenebenen"><button onclick="overview()">Welt</button><button onclick="toAct(nearest().act-1)">Akte</button><button onclick="toRegion(nearest().id)">Region</button><button onclick="toRegion('ch01')">Hafen</button></nav>
  <div class="zoom"><button aria-label="Vergrößern" onclick="zoomAt(innerWidth/2,innerHeight/2,cam.z*1.35)">+</button><button aria-label="Verkleinern" onclick="zoomAt(innerWidth/2,innerHeight/2,cam.z/1.35)">−</button></div>
@@ -622,65 +622,393 @@ h1 em{color:var(--accent)}
 }
 </style>
 <style>
-.orrery{min-height:100dvh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:72px 14px 32px;gap:12px;background:radial-gradient(ellipse at 50% 49%,#09294099,transparent 58%),linear-gradient(transparent 62%,#020915d9);color:#fff3d4;text-shadow:0 2px 6px #000;font:18px/1.45 Georgia,serif}
-.orrery h1{color:#fff3d4;font:normal clamp(38px,6vw,72px)/1.04 Georgia,serif;letter-spacing:-.04em;margin:0;text-wrap:balance}
-.orrery .starmark{font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:#f8ce81}
-.orrery .dial{width:min(96vw,780px,max(560px,92dvh));position:relative;aspect-ratio:700/390;margin:0 auto 8px;isolation:isolate}
-.orrery .dial>svg{display:block;width:100%;height:100%;overflow:visible}
-.orrery button[data-star]{position:absolute;display:flex;align-items:center;justify-content:center;padding:0;background:none;color:#f8d08c;border:0;border-radius:50%;box-shadow:none;width:14%;aspect-ratio:1;transform:translate(-50%,-50%);overflow:visible;min-height:0}
-.orrery [data-star] svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 4px #010a16)}
-.orrery [data-star] span{position:absolute;top:104%;color:#ffe8b7;white-space:nowrap;font:normal clamp(17px,2.1vw,25px)/1.25 Georgia,serif;text-shadow:0 1px 5px #000,0 1px 12px #020913;background:radial-gradient(ellipse,#06101ff2 30%,transparent 73%);padding:4px 18px}
-.orrery [data-star]:is(:focus-visible,:hover,[aria-pressed=true]){color:#fff9ce;outline:1px solid #ffd478;outline-offset:5px;box-shadow:0 0 26px 8px #f7a43c88}
-.orrery [data-star][aria-pressed=true] svg{filter:drop-shadow(0 0 9px #ffd879)}
-.orrery [aria-pressed=true] .enamel{fill:#953f1d}
-.orrery [data-star][aria-pressed=true] span{color:white;font-style:italic}
-.orrery .reading-star{margin:0;max-width:38ch;min-height:2.9em;display:flex;align-items:center;justify-content:center;color:#fff4d8;font:normal clamp(17px,2vw,21px)/1.4 Georgia,serif;text-wrap:balance}
-.orrery .invoke{display:inline-block;background:linear-gradient(175deg,#ffe6a9,#dba153);border:1px solid #ffebae;outline:1px solid #cb9447;outline-offset:3px;box-shadow:0 4px 24px #020917;color:#311d0b;text-shadow:none;border-radius:2px;font:700 16px/1.15 Georgia,serif;padding:14px 25px;margin-top:3px}
-.orrery .invoke:is(:hover,:focus-visible){background:#fff0c1;outline-color:white}
-.orrery .invoke:disabled{opacity:.52}
-@media(max-width:590px){
-.orrery{padding-top:90px;gap:15px}
-.orrery .dial{width:95vw;aspect-ratio:1.28;margin:0 auto 18px}
-.orrery button[data-star]{width:19%}
-.orrery [data-star] span{padding:5px 0;font-size:clamp(15px,4.2vw,20px)}
-.orrery .reading-star{max-width:29ch}
+.constellations{min-height:100dvh;color:#fff4db;text-align:center;padding:24px max(3vw,16px) 40px;background:linear-gradient(180deg,#040f21a6,#0713227d 30%,#06152698 73%,#03101eef);font:17px/1.35 Georgia,serif;text-shadow:0 2px 6px #030816}
+.constellations .sky{max-width:1220px;margin:auto}
+.constellations h1{font:normal clamp(37px,4vw,60px)/1.07 Georgia,serif;letter-spacing:-.04em;color:#fff3d4;margin:0}
+.constellations .balance{color:#ffdc94;display:flex;justify-content:center;align-items:center;gap:12px;margin:9px auto 18px;font:600 15px/1.3 "Segoe UI",sans-serif}
+.constellations .balance::before,.constellations .balance::after{content:'';background:linear-gradient(90deg,transparent,#dca755);width:60px;height:1px}
+.constellations .balance::after{transform:rotate(180deg)}
+.constellations .skyTabs{display:none}
+.constellations .skyTrees{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5vw}
+.constellations .skyTree{position:relative;background:radial-gradient(ellipse at 50% 49%,var(--mist),transparent 72%)}
+.constellations .skyTree h2{color:#ffd995;font:normal clamp(23px,2.1vw,30px)/1.3 Georgia,serif;margin:0}
+.constellations .skyTree h2 small{color:#f5e3bf;font:normal 14px/1.3 "Segoe UI",sans-serif}
+.constellations .network{position:relative;height:clamp(338px,44dvh,460px);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);align-items:start;justify-items:center;padding-top:10px}
+.constellations .orbit{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.constellations button[data-star]{display:flex;flex-direction:column;align-items:center;position:relative;gap:4px;padding:0 4px;box-shadow:none;background:none;border:0;border-radius:4px;color:#ffe4ad;font:normal clamp(16px,1.4vw,20px)/1.2 Georgia,serif;min-width:0;white-space:nowrap;overflow:visible}
+.constellations .root-star{grid-column:span 2}
+.constellations button[data-star] svg{width:clamp(61px,8.4dvh,85px);height:auto;overflow:visible;filter:drop-shadow(0 3px 4px #010811)}
+.constellations [data-star] span{background:#071526ed;border-radius:3px;padding:2px 7px;text-shadow:0 2px 3px #010918}
+.constellations [data-star][aria-pressed=true] span{color:#30220d;background:linear-gradient(150deg,#fff1b9,#e6a959);text-shadow:none}
+.constellations [data-star][aria-pressed=true] svg{filter:drop-shadow(0 0 8px #f7af40)}
+.constellations button[data-star]:hover:enabled,.constellations button[data-star]:focus-visible{color:#fff7d9;box-shadow:none}
+.constellations button[data-star]:hover:enabled svg{filter:drop-shadow(0 0 11px #ffd689)}
+.constellations .legend{display:flex;gap:8px 19px;justify-content:center;align-items:center;flex-wrap:wrap;font:14px/1.4 "Segoe UI",sans-serif;color:#f4e3bf}
+.constellations .legend b{color:#ffda8b;font-size:17px}
+.constellations .legend button{color:#ffe0a6;border:1px solid #caac74;border-radius:2px;padding:9px 14px;background:#0b1c2d}
+.constellations .talentCard{border-block:1px solid #d5b474;box-shadow:inset 0 4px #0e2331,inset 0 5px #b88e4866,inset 0 -4px #0e2331,inset 0 -5px #b88e4866;background:linear-gradient(110deg,#0e2732fa,#081524f7);padding:21px clamp(16px,3vw,40px);margin:18px auto 0;display:flex;align-items:center;justify-content:space-between;text-align:left;gap:24px}
+.constellations .talentCard h2{color:#ffdf9a;font:normal 28px/1.2 Georgia,serif;margin:1px 0 7px}
+.constellations .talentCard p{font:16px/1.45 "Segoe UI",sans-serif;margin:0;max-width:64ch}
+.constellations .talentCard small{display:block;color:#e4cfaa;font:14px/1.4 "Segoe UI",sans-serif;margin:4px 0}
+.constellations .skillActions{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap;justify-content:end;flex:none;max-width:40%}
+.constellations .skillActions button{background:#0b1b2b;border:1px solid #edc478;border-radius:2px;color:#ffe7b5;min-height:44px;text-align:center}
+.constellations .skillActions .invoke{background:linear-gradient(165deg,#ffe8b1,#dea85f);color:#32220d;box-shadow:inset 0 0 0 2px #f9db99,inset 0 0 0 3px #8f592d}
+.constellations .skillActions button:enabled:hover,.constellations .legend button:enabled:hover{background:#fff3cd;color:#392311}
+@media(max-width:850px){
+.constellations{padding:73px 12px 30px}
+.constellations .sky{max-width:520px}
+.constellations .balance{margin:8px auto 13px}
+.constellations .skyTabs{display:flex;align-items:stretch;justify-content:space-between;border-bottom:1px solid #a68b56}
+.constellations .skyTabs button{flex:1;background:#071829b8;border:none;border-radius:0;color:#ffdd9e;padding:9px 0;font:normal clamp(14px,4vw,19px)/1.25 Georgia,serif;min-height:44px}
+.constellations .skyTabs button[aria-pressed=true]{color:#ffecbe;box-shadow:inset 0 -3px #f3bb64;background:#433824bd}
+.constellations .skyTabs small{display:block;font:12px/1.35 "Segoe UI",sans-serif;padding-top:2px}
+.constellations .skyTrees{display:block}
+.constellations .skyTree:not(.chosen),.constellations .skyTree h2{display:none}
+.constellations .network{height:320px;padding-top:14px}
+.constellations button[data-star] svg{width:60px}
+.constellations .legend{gap:7px 12px;font-size:13px}
+.constellations .legend button{min-height:44px}
+.constellations .talentCard{flex-direction:column;gap:14px;align-items:start;margin:12px 0;padding:16px 14px}
+.constellations .skillActions{max-width:100%;justify-content:start}
+.constellations .talentCard h2{font-size:24px}
 }
 </style>
 <script>
+const icons=[
+ 'M21 50Q50 15 79 50Q50 85 21 50ZM39 50a11 11 0 1 0 22 0a11 11 0 1 0-22 0M47 50h6M50 47v6',
+ 'M27 44a17 17 0 1 0 34 0a17 17 0 1 0-34 0M56 56l17 17M33 40h22M33 46h14M37 52h15',
+ 'M54 31a5 5 0 1 0 10 0a5 5 0 1 0-10 0M29 48l10-10 15 3 8 10 13-7M54 41L44 55l15 5 9 14M44 55l-8 13-14 3',
+ 'M30 43V30h13M57 30h13v13M30 57v13h13M57 70h13V57M39 50a11 11 0 1 0 22 0a11 11 0 1 0-22 0M46 50h8M50 46v8',
+ 'M34 26h32M34 74h32M37 27C37 52 63 48 63 73M63 27C63 51 37 49 37 73M40 35h20M42 67l8-5 8 5',
+ 'M50 25v47M32 74h36M23 35h54M31 35L20 57Q31 72 42 57ZM69 35L58 57Q69 72 80 57Z',
+ 'M23 61l16-30 20 30ZM40 68l18-34 20 34Z',
+ 'M27 58l31-31 15 15-31 31ZM35 51l7 7M43 43l4 4M51 35l7 7',
+ 'M25 50a25 25 0 1 0 50 0a25 25 0 1 0-50 0M50 25v50M25 50h50M50 50l18-17',
+ 'M19 48a17 17 0 1 0 34 0a17 17 0 1 0-34 0M47 48a17 17 0 1 0 34 0a17 17 0 1 0-34 0M48 69h6',
+ 'M27 74L64 36M34 67Q35 27 75 23L70 41L58 47L67 46Q56 66 34 67ZM44 73H73',
+ 'M24 28h52v35H49L34 74V63H24ZM42 41a8 7 0 1 1 12 6l-4 3v2M50 56v1',
+ 'M29 26h42v48H29ZM41 26v48M48 39h15M48 48h11M48 57h15',
+ 'M50 23l24 12-4 24-20 18-20-18-4-24ZM38 48l9 9 16-18',
+ 'M23 61l10-30h34l10 30ZM28 62v9M72 62v9M38 40h22M37 47h19M35 54h27'
+ ]
 function stars(){
- const hints=['Hebt die Messwerte auf der Laufbahn hervor.','Stellt beide Laufprotokolle zeilenweise gegenüber.','Gibt dir eine Schreibhilfe in der Palästra.']
- const glyphs=['<path d="M22 50Q50 16 78 50Q50 84 22 50Z"/><circle cx="50" cy="50" r="11"/><circle cx="50" cy="50" r="4" fill="currentColor"/><path d="M50 24v-6M33 30l-5 -6M67 30l5 -6"/>','<path d="M50 22V72M32 75H68M25 35H75M31 35L20 57Q31 72 42 57L31 35M69 35L58 57Q69 72 80 57L69 35M20 57H42M58 57H80"/><circle cx="50" cy="30" r="4" fill="currentColor"/>','<path d="M27 77L64 36M34 69Q35 27 75 23L70 41L58 47L67 46Q56 66 34 69ZM44 73H73"/>']
- const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
- const selected=talent>=0
- return `<section class="orrery"><div class="starmark">✦ &nbsp; Talente &nbsp; ✦</div><h1>Dein Sternbild</h1>
- <div class="dial">
- <svg viewBox="0 0 700 390" preserveAspectRatio="none" fill="none" stroke="#e9b869" aria-hidden="true">
- <defs>
- <linearGradient id="celestial-brass" x2="0" y2="1"><stop stop-color="#fff3bc"/><stop offset=".35" stop-color="#dea24e"/><stop offset=".6" stop-color="#f8d68b"/><stop offset="1" stop-color="#9b5b28"/></linearGradient>
- <radialGradient id="celestial-haze"><stop stop-color="#327877" stop-opacity=".85"/><stop offset="1" stop-color="#08172c" stop-opacity=".5"/></radialGradient>
- <path id="celestial-ray" d="M0 -12L2 -2 9 0 2 2 0 12 -2 2 -9 0 -2 -2Z" fill="#fff5c3" stroke="none"/>
- </defs>
- <g transform="translate(350 198)" stroke="url(#celestial-brass)">
- <ellipse rx="293" ry="157" fill="url(#celestial-haze)" stroke-opacity=".62"/>
- <ellipse rx="299" ry="163" stroke-opacity=".78"/>
- <ellipse rx="325" ry="185" stroke-dasharray="1 9" stroke-width="2"/>
- <circle r="181" stroke-width="2"/><circle r="175"/><circle r="153" stroke-opacity=".7"/>
- ${repeat(144,i=>`<path transform="rotate(${i*2.5})" d="M0 -174v${i%6?6:18}" stroke="#f1c778" opacity="${i%6?.55:1}"/>`)}
- <g stroke-opacity=".68"><ellipse rx="255" ry="88" transform="rotate(23)"/><ellipse rx="255" ry="88" transform="rotate(-23)"/>
- <path d="M-330 0H330M0 -185V185M-212 54L0 -107 212 54Z"/></g>
- ${repeat(46,i=>`<use href="#celestial-ray" transform="translate(${Math.sin(i*12.7)*(145+i*3.8)} ${Math.cos(i*8.46)*(104+i*1.6)}) scale(${i%5?.21:.58})"/>`)}
- <g transform="translate(0 36)">
- ${repeat(16,i=>`<path d="M0 -${i%2?34:52}L5 -12H-5Z" fill="url(#celestial-brass)" transform="rotate(${22.5*i})"/>`)}
- <circle r="22" fill="#0c2532" stroke-width="3"/><circle r="18"/><use href="#celestial-ray" transform="scale(1.25)"/>
- </g></g></svg>
- ${talents.map((t,i)=>`<button data-star="${i}" style="left:${[20,50,80][i]}%;top:${i===1?23:65}%" aria-pressed="${talent===i}" onclick="talent=${i};render()"><svg aria-hidden="true" viewBox="0 0 100 100" fill="none" stroke="url(#celestial-brass)"><circle cx="50" cy="50" r="49" stroke-width="2" fill="#131b25"/><circle cx="50" cy="50" r="44" stroke-width="4" class="enamel" fill="#10354a"/><circle cx="50" cy="50" r="39" stroke-dasharray="1 4"/><g stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">${glyphs[i]}</g></svg><span>${t}</span></button>`).join('')}
- </div>
- <div class="starmark">${selected?talents[talent]+' aktiv':'Wähle ein Talent'}</div>
- <p class="reading-star" role="status">${selected?hints[talent]:'Wähle eines der drei Zeichen. Du kannst jederzeit wechseln.'}</p>
- <button class="invoke" ${selected?'':'disabled'} onclick="visit(talent===2?3:1)">${selected?(talent===2?'In der Palästra':'Auf der Laufbahn')+' ausprobieren →':'Talent ausprobieren'}</button>
- </section>`
+ const id=selectedSkill,t=skills[id],branch=Math.floor(id/5)
+ const colors=['#14665d','#284e8a','#903e28']
+ const known=i=>learned.has(i),locked=i=>skills[i].parent!=null&&!known(skills[i].parent)
+ const count=j=>skills.slice(j*5,j*5+5).filter((_,k)=>known(j*5+k)).length+' / 5'
+ const status=i=>known(i)?'Aktiv':locked(i)?'Voraussetzung fehlt':points?'Verfügbar':'Keine Punkte frei'
+ const linked=skills.filter((s,i)=>known(i)&&(s.parent===id||s.parent!=null&&skills[s.parent].parent===id)).length
+ const node=i=>`<button data-star="${i}" class="${i%5===0?'root-star':''}" onclick="inspectSkill(${i})" aria-pressed="${i===id}" aria-label="${skills[i].name} · ${status(i)}">
+ <svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="#efc981" stroke-linecap="round" stroke-linejoin="round">
+ <circle cx="50" cy="50" r="48" stroke-width="2" fill="#061528"/><circle cx="50" cy="50" r="43" stroke="url(#treeBrass)" stroke-width="5" fill="${known(i)?colors[Math.floor(i/5)]:'#142436'}"/>
+ <circle cx="50" cy="50" r="38" stroke-dasharray="1 5" opacity=".7"/>
+ <path d="${icons[i]}" stroke="${locked(i)?'#aab0b4':'#fff0c1'}" stroke-width="3.3"/>
+ ${i===id?'<circle cx="50" cy="50" r="54" stroke="#ffe8a6" stroke-width="2"/><path d="M50 -13l6 9-6 7-6-7Z" fill="#ffda87"/>':''}
+ <circle cx="83" cy="81" r="15" fill="${known(i)?'#ffdc8d':'#08172a'}" stroke-width="2"/>
+ <path d="${known(i)?'M75 81l5 5 10-11':locked(i)?'M77 80h12v8H77ZM79 79v-3a4 4 0 0 1 8 0v3':points?'M76 81h14M83 74v14':'M77 81h12'}" stroke="${known(i)?'#30200a':'#ffe19f'}" stroke-width="3"/>
+ </svg><span>${skills[i].name}</span></button>`
+ const tree=j=>`<section class="skyTree ${branch===j?'chosen':''}" style="--mist:${colors[j]}aa">
+ <h2>${talents[j]} <small>${count(j)}</small></h2>
+ <div class="network"><svg class="orbit" aria-hidden="true" viewBox="0 0 360 360" preserveAspectRatio="none" fill="none" stroke="#f6c372">
+ <g opacity=".44"><circle cx="180" cy="174" r="143" stroke-dasharray="1 6" stroke-width="3"/><circle cx="180" cy="174" r="152"/><path d="M180 20V327M25 174H335M45 266L316 82M45 82L316 266" stroke-dasharray="2 8"/>
+ <path d="M180 142l6 26 20 6-20 6-6 26-6-26-20-6 20-6Z" fill="#ffd18a"/></g>
+ ${['M180 44Q90 50 90 164','M180 44Q270 50 270 164','M90 164V284','M270 164V284'].map((path,k)=>`<path d="${path}" stroke="#07192c" stroke-width="6"/><path d="${path}" stroke="${known(j*5+k+1)?'#ffdb87':'#cbad79'}" stroke-width="${known(j*5+k+1)?3:2}" stroke-dasharray="${known(j*5+k+1)?'none':'4 5'}"/>`).join('')}
+ </svg>${Array.from({length:5},(_,k)=>node(j*5+k)).join('')}</div></section>`
+ return `<section class="constellations"><div class="sky">
+ <svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs><linearGradient id="treeBrass" x2="0" y2="1"><stop stop-color="#fff5c3"/><stop offset=".38" stop-color="#d89c4c"/><stop offset=".62" stop-color="#f8d68b"/><stop offset="1" stop-color="#89522a"/></linearGradient></defs></svg>
+ <h1>Deine Talente</h1><div class="balance">✦ ${points} von 8 ${points===1?'Punkt':'Punkte'} frei</div>
+ <nav class="skyTabs" aria-label="Talentbäume">${talents.map((name,j)=>`<button onclick="inspectSkill(${j*5})" aria-pressed="${j===branch}">${name}<small>${count(j)}</small></button>`).join('')}</nav>
+ <div class="skyTrees">${talents.map((_,j)=>tree(j)).join('')}</div>
+ <div class="legend"><span><b>✓</b> Aktiv</span><span><b>${points?'+':'−'}</b> ${points?'Verfügbar':'Keine Punkte frei'}</span><span>Schloss · Voraussetzung fehlt</span><button onclick="resetSkills()">Zurücksetzen</button></div>
+ <section class="talentCard" aria-live="polite"><div>
+ <small>${talents[branch]} · Stufe ${id%5===0?1:id%5<3?2:3} · ${status(id)}</small>
+ <h2>${t.name}</h2><p>${t.hint}</p>
+ <small>${t.parent==null?'Keine Voraussetzung':'Voraussetzung · '+skills[t.parent].name}${linked?' · Beim Abwählen werden auch '+(linked===1?'ein abhängiges Talent':linked+' abhängige Talente')+' zurückgegeben.':''}</small></div>
+ <div class="skillActions">${known(id)?`<button class="invoke" onclick="useSkill(${id})">Ausrüsten &amp; nutzen →</button><button onclick="toggleSkill(${id})">Abwählen · +${linked+1}</button>`:locked(id)?`<button class="invoke" onclick="inspectSkill(${t.parent})">Zu „${skills[t.parent].name}“</button>`:`<button class="invoke" onclick="toggleSkill(${id})" ${points?'':'disabled'}>Aktivieren · 1 Punkt</button>`}</div></section></div></section>`
 }
 </script>
+
+
+<style>
+dialog.aster-party{position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(410px,94vw);max-width:94vw;max-height:92dvh;overflow:auto;overscroll-behavior:contain;color:#fff4d7;background:radial-gradient(ellipse at 70% 0%,#284b40,#102d29 75%);border:4px double #d7ae65;padding:clamp(15px,4vw,25px);box-shadow:0 20px 60px #070d0bd9,inset 0 0 30px #030e0b80;font:16px/1.45 Georgia,serif;text-align:left}
+.aster-party::backdrop{background:#07120fc7}
+.aster-party .ap-head,.aster-party .ap-row{display:flex;align-items:center;gap:12px}
+.aster-party .ap-head{justify-content:space-between;margin-bottom:12px}
+.aster-party h2{color:#fff1cf;font:normal 29px/1.2 Georgia;margin:3px 0}
+.aster-party small{font:700 11px/1.3 "Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.14em;color:#edc580}
+.aster-party .ap-row{border-top:1px solid #dcb96755;padding:13px 0}
+.aster-party .ap-coin{border:3px double #e5bc7b;background:linear-gradient(145deg,#ab512f,#58281d);border-radius:50%;display:grid;place-items:center;flex:none;width:41px;height:41px;font:italic 22px Georgia}
+.aster-party .ap-row:nth-child(even) .ap-coin{background:linear-gradient(145deg,#386b62,#18342e)}
+.aster-party b{font:normal 19px Georgia}
+.aster-party .ap-state{display:block;color:#ede0c4;font:14px/1.5 "Segoe UI",sans-serif}
+.aster-party .ap-speaking .ap-state{color:#93e5c4}
+.aster-party button{margin-left:auto;display:grid;place-items:center;min-height:44px;min-width:44px;padding:8px;color:#ffdfa2;background:#091e1a77;border:1px solid #d5b16b8c;border-radius:50%;font:24px/1 Georgia;cursor:pointer}
+.aster-party button[aria-pressed=true]{color:#ffcdaf;background:#722f1e}
+.aster-party button:hover:enabled{color:white;background:#386457}
+.aster-party button:focus-visible{outline:3px solid #ffdc92;outline-offset:3px}
+.aster-party svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.aster-party [aria-pressed=false] .ap-cut,.aster-party [aria-pressed=true] .ap-sound{display:none}
+.aster-party .ap-wave{display:inline-flex;align-items:center;height:15px;margin-left:9px;gap:2px;vertical-align:middle}
+.aster-party .ap-wave i{display:block;width:3px;height:3px;border-radius:2px;background:#d3d4b86e}
+.aster-party .ap-speaking .ap-wave i{background:#99ebce;height:12px;animation:ap-signal .45s ease-in-out infinite alternate}
+.aster-party .ap-speaking .ap-wave i:nth-child(odd){animation-delay:-.28s;height:7px}
+.aster-party .ap-speaking .ap-wave i:nth-child(3){height:16px;animation-delay:-.12s}
+@keyframes ap-signal{from{transform:scaleY(.28)}to{transform:scaleY(1)}}
+.aster-party p{border-top:1px solid #dcb96755;padding:14px 0 0;margin:0;color:#e5d6b7;font:14px/1.45 "Segoe UI",sans-serif}
+@media(prefers-reduced-motion:reduce){.aster-party .ap-speaking .ap-wave i{animation:none}}
+</style>
+<script>
+function party(){
+ if(document.querySelector('dialog.aster-party'))return
+ const people=['Myra','Damon','Kleio']
+ const muted=party.muted??=new Set()
+ const box=document.createElement('dialog')
+ box.className='aster-party'
+ box.setAttribute('aria-labelledby','ap-title')
+ box.setAttribute('aria-describedby','ap-info')
+ box.innerHTML=`<div class="ap-head"><div><small>✦ Demo · Fiktive Gruppe</small><h2 id="ap-title">Sprachchat</h2></div><button type="button" aria-label="Sprachchat schließen" autofocus>×</button></div>
+ ${people.map(name=>`<div class="ap-row"><span class="ap-coin" aria-hidden="true">${name[0]}</span><div><b>${name}</b><span class="ap-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="ap-state"></span></div>
+ <button type="button" aria-label="${name} stummschalten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="ap-sound" d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path class="ap-cut" d="m16 9 6 6m-6 0 6-6"/></svg></button></div>`).join('')}
+ <p id="ap-info">Die Anzeige simuliert ein Gespräch. Kein Ton, kein Mikrofon, keine Verbindung. Mit dem Lautsprecher schaltest du einzelne Stimmen stumm.</p>`
+ const rows=[...box.querySelectorAll('.ap-row')]
+ let speaker=0
+ function paint(){
+  rows.forEach((row,i)=>{
+   const quiet=muted.has(i), active=i===speaker&&!quiet
+   row.classList.toggle('ap-speaking',active)
+   row.querySelector('.ap-state').textContent=quiet?'Stumm':active?'Spricht':'Hört zu'
+   const button=row.querySelector('button')
+   button.setAttribute('aria-pressed',String(quiet))
+   button.title=quiet?people[i]+' wieder hören':people[i]+' stummschalten'
+  })
+ }
+ function advance(){
+  for(let n=0;n<people.length;n++){
+   speaker=(speaker+1)%people.length
+   if(!muted.has(speaker))break
+  }
+  paint()
+ }
+ rows.forEach((row,i)=>row.querySelector('button').onclick=()=>{
+  if(muted.has(i))muted.delete(i)
+  else muted.add(i)
+  if(muted.has(speaker))advance()
+  else paint()
+ })
+ box.querySelector('.ap-head button').onclick=()=>box.close()
+ box.addEventListener('keydown',e=>{if(e.key==='Escape')e.stopPropagation()})
+ if(muted.has(speaker))advance()
+ else paint()
+ document.body.append(box)
+ box.showModal()
+ const timer=setInterval(advance,3300)
+ box.addEventListener('close',()=>{clearInterval(timer);box.remove()},{once:true})
+}
+</script>
+<script>
+const skills=[
+ ['Messblick','Markiert die Messwerte auf den beiden Laufkarten.'],
+ ['Leselupe','Vergrößert Schrift und Messwerte in den Lektionen.'],
+ ['Bewegung','Öffnet die Modellprobe mit markierten Bezugspunkten.'],
+ ['Fokus','Blendet die Kulisse beim Lesen aus und zentriert die Schriftrolle.'],
+ ['Zeitlupe','Halbiert die Abspielgeschwindigkeit der Schulterprobe.'],
+ ['Gegenprobe','Stellt die beiden Läufe in einer Tabelle gegenüber.'],
+ ['Konturen','Zeigt die Ausgangslage am bewegten Schulterblatt.'],
+ ['Maßstab','Stellt die Dauer beider Läufe auf einer gemeinsamen Zeitachse dar.'],
+ ['Phasen','Springt in der Modellprobe direkt zur Mitte des Modellwegs.'],
+ ['Doppelblick','Zeigt Laufgrafik und Vergleichstabelle gleichzeitig.'],
+ ['Satzanfänge','Gibt dir eine Schreibhilfe für den Kraftfall.'],
+ ['Rückfrage','Blendet die Leitfrage im Forum neben der Auswahl ein.'],
+ ['Randnotiz','Öffnet eine kleine Notiz direkt bei der Aufgabe.'],
+ ['Prüfstein','Zeigt vor dem Schreiben drei Fragen zur eigenen Erklärung.'],
+ ['Schreibpult','Übernimmt eine Randnotiz als bearbeitbaren Entwurf für das Logbuch.']
+].map(([name,hint],i)=>({name,hint,parent:i%5===0?null:i-i%5+[0,0,0,1,2][i%5]}))
+const learned=new Set([0,5,10])
+let points=5,selectedSkill=0
+
+</script>
+<style>
+#hud .player{position:absolute;top:17px;left:2vw;display:flex;align-items:center;color:#fff4d5;padding:0;border:0;text-align:left}
+.player svg{width:82px;height:82px;position:relative;z-index:1;filter:drop-shadow(0 3px 4px #0009)}
+.player .identity{margin-left:-17px;border:1px solid #d5ab60;background:linear-gradient(100deg,#152723fa,#0e2426f0);box-shadow:0 3px 15px #101e22b8,inset 0 0 0 3px #142825,inset 0 0 0 4px #aa8c5866;padding:7px 14px 9px 22px;width:202px;font:18px Georgia}
+.player .identity small{display:block;color:#ffdd96;letter-spacing:.13em;text-transform:uppercase;font:700 10px/1.5 "Segoe UI",sans-serif}
+.life{display:block;background:linear-gradient(#ec8e66,#b73a23 35%,#7d1b14 82%,#c65e32);box-shadow:0 0 0 1px #411a0b,0 0 0 2px #c0894d;text-align:center;margin:5px 0 0;font:700 11px/1.4 "Segoe UI",sans-serif;text-shadow:0 1px 3px #290c0c}
+#hud .talk{position:absolute;top:96px;right:2.4vw;background:#142e2ef7;border:1px solid #cfae68;min-height:44px;font:15px Georgia;padding:8px 14px}
+#hud .talk i{color:#ebc57c;font-style:normal;letter-spacing:.08em}
+#hud .bar{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:5px 10px;background:linear-gradient(135deg,#102425fc,#203f39);box-shadow:0 4px 18px #02131599,inset 0 0 0 2px #775732;border:2px solid #f0c77d;border-radius:8px}
+#hud .bar button{position:relative;display:grid;place-items:center;gap:3px;padding:3px 5px;width:88px;border-color:#ad8d5659;font:13px Georgia}
+@media(max-width:850px){.talents .exit{position:absolute}}
+.bar b{display:grid;place-items:center;width:39px;height:39px;font:24px/1 Georgia;color:#ffe4a8;border:3px double #d09f56;border-radius:50%;background:radial-gradient(at 25% 14%,#559f97,#123b42 62%,#091718);box-shadow:0 0 0 1px #20170d,0 2px 6px #000b}
+.bar button:nth-child(2) b{background:radial-gradient(at 25% 14%,#6b8ec2,#223758 62%,#091718)}
+.bar button:nth-child(3) b{background:radial-gradient(at 25% 14%,#bf7047,#702d1e 62%,#381b11)}
+.bar kbd{position:absolute;top:0;left:4px;color:#e3c28d;font:11px Georgia}
+#hud .bar .orb{width:64px;border:none}
+.bar .orb b{background:radial-gradient(circle at 34% 21%,white,transparent 11%),radial-gradient(ellipse at 60% 83%,#97fff5,#0e8b99 37%,#113856 70%);box-shadow:inset 0 0 5px #9efaff,0 1px 12px #63ffff60}
+.bar button:hover b,.bar .orb[aria-pressed=true] b{box-shadow:0 0 14px #ffe4a1}
+#hud .bar .orb[aria-pressed=true]{color:#8ffff3}
+#hud .readout{bottom:111px;padding:3px 12px;background:linear-gradient(90deg,transparent,#112f2adb 10% 90%,transparent);width:max-content}
+#hud .bar .empty{color:#ddc698}
+#hud .sail{bottom:128px}
+#hud .sail .dismiss{color:var(--gold)}
+#hud .player:hover:enabled{box-shadow:none}
+.player:hover svg{filter:drop-shadow(0 0 7px #ffda8a)}
+#hud .bar button:hover{color:#ffdc95}
+#hud .bar button:focus-visible{outline-offset:1px}
+#hud .bar span{overflow-wrap:anywhere;line-height:1.1}
+#hud .bar b{font-style:normal}
+#hud .bar .orb b{color:#c6ffff}
+#hud .bar .orb:hover b{box-shadow:0 0 19px #48f4fc}
+.read .scrollcase.zoomed .copy{font-size:23px}
+.zoomed .run-plate .distance{font-size:30px}
+.stage.concentrate{display:block;padding:28px 5vw}
+.stage.concentrate .scrollcase{margin:66px auto;max-width:780px}
+.stage.concentrate .courier{display:none}
+.read:has(.concentrate) main:before{background:#10241f}
+.kit{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:14px}
+.kit button{background:#234c45;color:#ffefcf;padding:9px 12px;min-height:42px}
+.kit button:hover:enabled{color:white;background:#87512a}
+.kit .clear{color:#59361d;background:none}
+.osteon .kit{margin:10px 0 0}
+.osteon .kit button{font-size:14px}
+.osteon .kit [aria-pressed=true]{background:#8c381d}
+#world.orblight #chart g[mask="url(#mist)"]{opacity:.08}
+@media(min-width:851px) and (max-width:1180px){
+ #hud .player svg{width:58px;height:58px}.player .identity{width:154px;font-size:15px}
+ #hud .bar button{width:66px;font-size:12px}
+ #hud .bar{bottom:114px}
+ #hud .readout{display:none}
+}
+@media(max-width:850px){
+ #hud .player{left:7px;top:7px}
+ #hud .player svg{width:54px;height:54px}
+ .player .identity{width:134px;padding:5px 9px 6px 19px;font-size:14px}
+ .player .identity small{display:none}.life{font-size:10px}
+ #hud .voice{display:none}
+ #hud .talk{top:128px;left:4vw;right:auto;font-size:14px;padding:6px 10px}
+ #hud .bar{bottom:88px;width:min(94%,430px);justify-content:space-between;padding:3px 6px}
+ #hud .bar button{width:27%;padding:2px 0;font-size:12px}
+ #hud .bar .orb{width:17%}
+ #hud .bar b{width:33px;height:33px;font-size:21px}
+ .bar kbd{display:none}
+ #hud .sail{bottom:163px;max-height:46dvh}
+ #hud .readout{font-size:12px;bottom:164px;max-width:92vw}
+}
+@media(max-width:365px){#hud .player svg{width:44px}.player .identity{width:111px;font-size:13px}#hud .event{max-width:45%;font-size:12px}}
+@media(max-height:650px){#hud .bar{bottom:84px;left:12px;transform:none;width:275px;padding:2px}#hud .bar button{font-size:11px;width:65px}#hud .bar b{width:30px;height:30px;font-size:17px}#hud .talk{top:70px}#hud .player{top:4px;left:5px}#hud .player svg{width:43px;height:43px}.player .identity{font-size:13px;width:120px}.player .identity small{display:none}#hud:has(.sail) .bar{display:none}}
+</style>
+<script>
+const equipped=[0,5,10]
+let glow=false,activeHelp=-1,memo='',slow=false
+function inspectSkill(i){
+ selectedSkill=i;render()
+ main.querySelector('[data-star="'+i+'"]').focus({preventScroll:true})
+}
+function toggleSkill(i){
+ const parent=skills[i].parent
+ if(learned.has(i)){
+  learned.delete(i)
+  for(const k of skills.keys())if(skills[k].parent!=null&&!learned.has(skills[k].parent))learned.delete(k)
+ }else if(points&&(parent==null||learned.has(parent))){
+  learned.add(i);equipped[Math.floor(i/5)]=i
+ }
+ points=8-learned.size
+ for(let j=0;j<3;j++)if(!learned.has(equipped[j]))equipped[j]=learned.has(j*5)?j*5:null
+ if(!learned.has(activeHelp))activeHelp=-1
+ if(!learned.has(4))slow=false
+ if(!learned.has(talent*5))talent=-1
+ inspectSkill(i)
+}
+function resetSkills(){
+ learned.clear();equipped.fill(null);points=8;talent=-1;activeHelp=-1;slow=false
+ inspectSkill(0)
+}
+function quick(j){
+ const i=equipped[j]
+ if(i==null){selectedSkill=j*5;openView('talents')}
+ else useSkill(i)
+}
+function useSkill(i){
+ if(!learned.has(i))return
+ selectedSkill=i;activeHelp=i;equipped[Math.floor(i/5)]=i
+ if([2,4,6,8].includes(i)){
+  slow=i===4
+  openView('anatomy')
+  if(i===8)phase()
+  if(i===6){const slider=main.querySelector('#bone-slider');slider.value=100;anatomy.control(slider,'set')}
+  return
+ }
+ talent=i===5?1:i===10?2:i===0?0:-1
+ metric=i===7?'time':'both'
+ if(i===14&&memo.trim()&&!drafts[3]?.endsWith(memo))drafts[3]=[drafts[3],memo].filter(Boolean).join('\n')
+ focusUnit('ch01-l01')
+ visit(i===11?2:i>=10?3:1)
+ if(i===14)main.querySelector('#note').focus()
+}
+function phase(){
+ const slider=main.querySelector('#bone-slider')
+ slider.value=50;anatomy.control(slider,'set')
+}
+function boneTools(){
+ const panel=main.querySelector('.bone-phases')
+ panel.insertAdjacentHTML('afterend',`<div class="kit">${learned.has(4)?`<button aria-pressed="${slow}" onclick="setSpeed(this)">½ Zeitlupe</button>`:''}${learned.has(8)?'<button onclick="phase()">Zwischenbild</button>':''}<button onclick="openView('talents')">Talente</button></div>`)
+}
+function setSpeed(button){
+ slow=!slow;button.setAttribute('aria-pressed',String(slow))
+ const root=button.closest('.osteon')
+ if(root.frame){const play=root.querySelector('.bone-play');anatomy.control(play,'play');anatomy.control(play,'play')}
+}
+function equipLesson(){
+ const article=main.querySelector('article')
+ const mode=activeHelp
+ const kit=document.createElement('div')
+ kit.className='kit'
+ kit.innerHTML='<button onclick="openView(\'talents\')">✦ Talente</button>'
+ if(mode>=0)kit.innerHTML+=`<button class="clear" onclick="activeHelp=-1;talent=-1;metric='both';render()">${skills[mode].name} ×</button>`
+ if(mode===1)article.classList.add('zoomed')
+ if(mode===3){
+  article.parentElement.classList.add('concentrate')
+  kit.insertAdjacentHTML('beforeend',`<button onclick="openView('sources')">Quellen</button>`)
+ }
+ if(mode===11&&current===2)kit.innerHTML+='<div class="aid">Welche Aussage beschreibt nur die heutige Beobachtung? Welche geht schon darüber hinaus?</div>'
+ if(mode===13&&current===3)kit.innerHTML+='<div class="aid">Was ist dokumentiert? Wie wurde die Aufgabe erlebt? Was lässt sich daraus noch nicht schließen?</div>'
+ if(mode===12){
+  kit.innerHTML+=`<textarea aria-label="Randnotiz" placeholder="Randnotiz für den Kraftfall …" oninput="memo=this.value">${escapeText(memo)}</textarea>${learned.has(14)?'<button onclick="useSkill(14)">Ins Schreibpult übernehmen</button>':''}`
+ }
+ if(mode===9&&current===1)main.querySelector('.runs').insertAdjacentHTML('afterend',`<div class="aid"><b>Doppelblick</b><table style="width:100%;text-align:left"><tr><th>Lauf</th><th>Distanz</th><th>Dauer</th></tr><tr><td>A</td><td>10 km</td><td>60 min</td></tr><tr><td>B</td><td>10 km</td><td>60 min</td></tr></table></div>`)
+ if(mode>=0)article.querySelector('h1').after(kit)
+ else article.querySelector('.parts').before(kit)
+}
+function player(){
+ return `<button class="player" aria-label="Spielfigur und Leben" onclick="profile()">
+ <svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="bronze" x2=".28" y2="1"><stop stop-color="#fff1bc"/><stop offset=".36" stop-color="#d89c54"/><stop offset=".67" stop-color="#a55b2e"/><stop offset="1" stop-color="#f8cb7c"/></linearGradient></defs>
+ <circle cx="50" cy="50" r="48" stroke="#57321a" stroke-width="2" fill="url(#bronze)"/><circle cx="50" cy="50" r="44" stroke="#fff1b8" fill="#153b3e"/><circle cx="50" cy="50" r="40" stroke="#e7b36a" fill="none" stroke-width="2" stroke-dasharray="1 4"/>
+ <path d="M25 79Q42 69 37 53L32 44Q31 24 54 23Q68 25 68 42L74 51L68 53L66 64Q65 67 54 65L56 73L69 81Q49 93 25 79Z" fill="#e1ae6d" stroke="#67371b" stroke-width="1.6"/>
+ <path d="M31 57Q16 46 27 30T51 18Q71 18 70 40Q58 35 50 42L50 57L42 61L39 48L37 60Z" fill="#4a2d24" stroke="#e9b46b" stroke-width="2"/>
+ <path d="M25 79L37 67Q46 79 61 74L72 80Q50 96 25 79" fill="#af4225" stroke="#ffc77b" stroke-width="2"/>
+ <path d="M57 43L66 44L60 46M60 57L68 56M49 60L56 65L54 69" fill="#653422" stroke="#74361a"/>
+ <g fill="#eac278" stroke="#523318" stroke-width="1">${Array.from({length:6},(_,i)=>`<path transform="rotate(${i*15-60} 49 51)" d="M26 40Q16 35 22 24Q30 28 26 40M26 40Q26 29 38 29Q35 38 26 40"/>`).join('')}</g></svg>
+ <span class="identity"><small>Asteria · Spielfigur</small>Reisende<span class="life">♥ 100 / 100</span></span></button>
+ <button class="talk" onclick="party()"><i>▂▅▇</i> Sprachchat · Demo</button>
+ <nav class="bar" aria-label="Schnellleiste">${equipped.map((id,j)=>`<button onclick="quick(${j})" title="${talents[j]} · ${id==null?'Talent wählen':skills[id].hint}"><kbd>${j+1}</kbd><b><svg aria-hidden="true" width="100%" viewBox="11 11 78 78"><path d="${icons[id??j*5]}" stroke="currentColor" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></b><span>${id==null?'Wählen':skills[id].name}</span></button>`).join('')}
+ <button class="orb" aria-pressed="${glow}" title="Nebel vorübergehend lichten" onclick="orb(this)"><b>✧</b><span>${glow?'Nebel':'Licht'}</span></button></nav>`
+}
+function profile(){
+ clearCard()
+ const box=document.createElement('section')
+ box.className='sail'
+ box.innerHTML=`<button class="dismiss" onclick="clearCard()" aria-label="Schließen">×</button><div class="kicker">Fiktive Spielfigur</div><strong>Reisende von Asteria</strong><p>Das Leben bleibt immer voll. Ausprobieren kostet nichts.</p><p>${discovered.size} von 12 Regionen erkundet · ${points} Talentpunkte frei</p><p>Die Lichtkugel lässt dich durch den Nebel schauen. Nur Besuche bleiben auf der Karte sichtbar.</p><button onclick="openView('talents')">Talente verteilen</button>`
+ document.querySelector('#hud').append(box);box.querySelector('button').focus()
+}
+function orb(el){
+ glow=!glow;world.classList.toggle('orblight',glow)
+ el.setAttribute('aria-pressed',String(glow));el.querySelector('span').textContent=glow?'Nebel':'Licht'
+ el.title=glow?'Nebel wieder einblenden':'Nebel vorübergehend lichten'
+}
+addEventListener('keydown',e=>{
+ if(view==='map'&&!e.repeat&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!document.querySelector('dialog[open]')&&['1','2','3'].includes(e.key))quick(Number(e.key)-1)
+})
+</script>
+
 <style>
 main:has(>.folio){margin:0 auto;width:min(93vw,1190px);padding:94px 15px 40px;height:100dvh;min-height:460px;box-shadow:none;background:none;position:relative}
 
@@ -753,7 +1081,7 @@ function journal(){
 let week=1, talent=0
 const insights={}, records={}, attempts={}, talents=['Beobachten','Vergleichen','Begründen']
 function support(){
- const modes=current===1?[0,1]:current===3?[2]:[]
+ const modes=(current===1?[0,1]:current===3?[2]:[]).filter(i=>learned.has(5*i))
  if(!modes.length)return ''
  return `<div class="kicker">Talenthilfe · ${modes.includes(talent)?talents[talent]+' aktiv':'frei wählbar'}</div><div class="tools">${modes.map(i=>`<button aria-pressed="${talent===i}" data-aid="${i}" onclick="talent=talent===${i}?-1:${i};render()">${talents[i]}</button>`).join('')}</div>`
 }
@@ -978,7 +1306,7 @@ anatomy.control=(el,action)=>{
  const from=slider.value==='100'?0:+slider.value,start=performance.now()
  function animate(now){
   if(!root.isConnected)return
-  const n=reduce.matches?+slider.value:Math.min(100,from+Math.max(0,now-start)/55)
+  const n=reduce.matches?+slider.value:Math.min(100,from+Math.max(0,now-start)/(slow?110:55))
   root.frame=n<100&&!reduce.matches?requestAnimationFrame(animate):0
   paint(n)
  }
@@ -1166,6 +1494,7 @@ function back(){
  }else openView('map')
 }
 function openView(name){
+ if(name==='map')activeHelp=-1
  stopFlight()
  if(['book','sources'].includes(name)){
   if(view==='read'||view==='week')previous={name:view,y:scrollY,focus:'.localtools button[data-target="'+name+'"]'}
@@ -1226,12 +1555,13 @@ function render(){
  else if(view==='book'||view==='sources')main.innerHTML=journal()
  else if(view==='places')main.innerHTML=wayfinder()
  else if(view==='lesson')main.innerHTML=extended()
- else if(view==='anatomy')main.innerHTML=anatomy()
+ else if(view==='anatomy'){main.innerHTML=anatomy();boneTools()}
  else if(view==='week')main.innerHTML=weekly()
  else{
  main.innerHTML=`<div class="stage">${courier(scene.intro)}<article class="scrollcase"><div class="kicker">Lektion 1 · ${places[current]}</div><h1>${scene.title}</h1><div class="copy">${current===2?(shown[2]?'':'<button onclick="visit(1)">Zum Laufvergleich ↗</button>')+'<details><summary>Originaltext · Heute ist nicht langfristig [S06]</summary>'+text[2]+'</details>':''}${current===3?support():''}${body()}${current===1?support():''}${sectionLinks()}<div class="entry"><div class="kicker">Logbuch · freiwillig</div><label for="note">${scene.prompt}</label><textarea id="note" oninput="drafts[current]=this.value;this.nextElementSibling.disabled=!this.value.trim();this.nextElementSibling.textContent='Notiz eintragen'"></textarea><button onclick="record()" ${drafts[current]?.trim()?'':'disabled'}>${notes[current]&&notes[current]===drafts[current]?.trim()?'Eingetragen ✓':'Notiz eintragen'}</button></div><button class="primary" onclick="openView('map')">← Zur Stadtkarte</button></div></article></div>`
  applyTalent()
- if(step===5)main.querySelector('textarea').value=answer
+ equipLesson()
+ if(step===5)main.querySelector('textarea[aria-label="Deine Antwort"]').value=answer
  document.querySelector('#note').value=drafts[current]||''
  }
  if(focus){

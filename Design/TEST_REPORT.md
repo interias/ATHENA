@@ -163,3 +163,12 @@ bestätigte den korrigierten Distanzhinweis, den Kontrast des aktiven Schalters
 und die sichtbaren Bezugspunkte in der mobilen Schulteransicht. Die Rotation
 ist ein didaktischer Ausschnitt mit frei gewähltem Drehpunkt. Keine fachliche
 Freigabe einer vollständigen Übungsbewegung.
+
+### Asteria · Spielanzeigen und Talentbäume · 16.12.2026
+
+Chromium bei 1440 und 390 Pixeln. Bewegung und Zeitlupe aktiviert, die
+Schulterprobe mit Zeitlupe geöffnet und beide Punkte durch Abwahl des
+Vorgängers zurückerhalten. Gegenprobe über die Leiste, Lichtwechsel und
+Stummschaltung im simulierten Sprachchat ausprobiert. Das getrennte
+Agentenreview bestätigte nach der Korrektur die übereinstimmenden Symbole
+in Leiste und Baum sowie die freie Überschrift in der mobilen Ansicht.
