@@ -36,11 +36,12 @@ services:
       dockerfile: apps/web/Dockerfile
     environment:
       ATHENA_API_ORIGIN: http://api:8000
+      ATHENA_WEB_PORT: "${ATHENA_WEB_PORT:-3000}"
     depends_on:
       api:
         condition: service_healthy
     ports:
-      - "127.0.0.1:3000:3000"
+      - "127.0.0.1:${ATHENA_WEB_PORT:-3000}:3000"
     read_only: true
     tmpfs:
       - /tmp:size=32m,mode=1777

@@ -1,16 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
+import { isLocalRequest } from "../../../lib/localRequest";
 
 const API_ORIGIN = process.env.ATHENA_API_ORIGIN ?? "http://api:8000";
 const ATTEMPTS_PATH = "/v1/attempts";
-const ALLOWED_HOSTS = new Set(["127.0.0.1:3000", "localhost:3000"]);
 const MAX_REQUEST_BYTES = 32_768;
 
 export const dynamic = "force-dynamic";
 
 export async function POST(request: NextRequest) {
-  const host = request.headers.get("host")?.toLowerCase();
-  const origin = request.headers.get("origin");
-  if (!host || !ALLOWED_HOSTS.has(host) || origin !== `http://${host}`) {
+  if (!isLocalRequest(request.headers)) {
     return NextResponse.json({ detail: "Nicht erlaubte Anfragequelle." }, { status: 403 });
   }
 

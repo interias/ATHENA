@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
+import { isLocalRequest } from "../../../../lib/localRequest";
 import { isPublishedLessonId } from "../../../../lib/publishedLessons";
 
 const API_ORIGIN = process.env.ATHENA_API_ORIGIN ?? "http://api:8000";
-const ALLOWED_HOSTS = new Set(["127.0.0.1:3000", "localhost:3000"]);
 const MAX_REQUEST_BYTES = 1_024;
 
 export const dynamic = "force-dynamic";
@@ -16,9 +16,7 @@ export async function PUT(
     return NextResponse.json({ detail: "Lektion nicht gefunden." }, { status: 404 });
   }
 
-  const host = request.headers.get("host")?.toLowerCase();
-  const origin = request.headers.get("origin");
-  if (!host || !ALLOWED_HOSTS.has(host) || origin !== `http://${host}`) {
+  if (!isLocalRequest(request.headers)) {
     return NextResponse.json({ detail: "Nicht erlaubte Anfragequelle." }, { status: 403 });
   }
   const contentType = request.headers.get("content-type")?.toLowerCase();
