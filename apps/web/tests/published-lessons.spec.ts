@@ -6,7 +6,7 @@ const publishedLessons = [
 ] as const;
 
 test("opens both new lessons while planned lesson identities stay inaccessible", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/lesen");
 
   await expect(page.locator('.lesson.available a[href="/lessons/ch01-l01"]')).toBeVisible();
   await expect(page.locator('.lesson.available a[href="/lessons/ch01-l02"]')).toBeVisible();

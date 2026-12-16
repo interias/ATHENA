@@ -1072,7 +1072,7 @@ export function LessonReader({ lessonId }: { lessonId: string }) {
 
         <article className="lesson-reader">
           <nav className="reader-breadcrumb" aria-label="Breadcrumb">
-            <Link href="/">Kapitelübersicht</Link><span aria-hidden="true">›</span><span aria-current="page">Lektion {String(lesson.order).padStart(2, "0")}</span>
+            <Link href="/lesen">Kapitelübersicht</Link><span aria-hidden="true">›</span><span aria-current="page">Lektion {String(lesson.order).padStart(2, "0")}</span>
           </nav>
           <header className="lesson-heading">
             {chapter && <p className="eyebrow">Kapitel {String(chapter.order).padStart(2, "0")} · {chapter.title}</p>}
@@ -1149,7 +1149,7 @@ export function LessonReader({ lessonId }: { lessonId: string }) {
         </aside>
       </div>
       <footer className="lesson-footer">
-        <Link href="/">Zur Kapitelübersicht</Link>
+        <Link href="/lesen">Zur Kapitelübersicht</Link>
         <p>Gelesen, geübt und später erinnert bleiben getrennte Aussagen.</p>
       </footer>
       {visibleSources.length > 0 && <SourcePanel sources={visibleSources} onClose={closeSources} />}

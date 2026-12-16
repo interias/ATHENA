@@ -16,5 +16,10 @@ export default defineConfig([
       ...next.configs["core-web-vitals"].rules,
     },
   },
+  {
+    files: ["public/asteria/*.js"],
+    languageOptions: { sourceType: "script" },
+    rules: { "@typescript-eslint/no-unused-vars": "off", "no-unused-vars": "error" },
+  },
   globalIgnores([".next/**", "next-env.d.ts", "test-results/**"]),
 ]);

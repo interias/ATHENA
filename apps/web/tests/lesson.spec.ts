@@ -19,7 +19,7 @@ function freeTextExercise(page: Page) {
 }
 
 async function openLesson(page: Page) {
-  await page.goto("/");
+  await page.goto("/lesen");
   await page.getByRole("link", { name: "Gleiche Aufgabe, andere Reaktion" }).click();
   await expect(page.getByRole("heading", { name: "Gleiche Aufgabe, andere Reaktion", exact: true })).toBeVisible();
 }

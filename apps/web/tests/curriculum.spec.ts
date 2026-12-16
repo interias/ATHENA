@@ -13,7 +13,7 @@ test("shows the available pilot lesson and planned lessons", async ({ page, base
     if (response.status() >= 400) failedResponses.push(`${response.status()} ${response.url()}`);
   });
 
-  await page.goto("/");
+  await page.goto("/lesen");
 
   await expect(page.getByRole("heading", { name: "Kapitelübersicht" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Training verstehen. Klarer beobachten." })).toBeVisible();
@@ -29,7 +29,7 @@ test("shows the available pilot lesson and planned lessons", async ({ page, base
 
 test("offers a reachable retry state after an API failure", async ({ page }) => {
   await page.route("**/api/curriculum", (route) => route.abort("failed"));
-  await page.goto("/");
+  await page.goto("/lesen");
 
   await expect(page.locator(".error-card")).toContainText("nicht verfügbar");
   const retry = page.getByRole("button", { name: "Erneut versuchen" });
@@ -42,7 +42,7 @@ test("offers a reachable retry state after an API failure", async ({ page }) => 
 
 test("keeps the chapter overview usable at 390 pixels", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/");
+  await page.goto("/lesen");
 
   await expect(page.getByText("Gleiche Aufgabe, andere Reaktion")).toBeVisible();
   const headerLinks = page.locator(".site-header a");

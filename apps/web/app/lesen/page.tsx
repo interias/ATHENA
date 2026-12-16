@@ -1,6 +1,6 @@
 import Image from "next/image";
-import { Curriculum } from "../components/Curriculum";
-import { SiteHeader } from "../components/SiteHeader";
+import { Curriculum } from "../../components/Curriculum";
+import { SiteHeader } from "../../components/SiteHeader";
 
 export default function Home() {
   return (
