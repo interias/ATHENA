@@ -209,3 +209,20 @@ Elf Plätze, Wechsel vom Buch zum Stab, gespeicherte Hand und Ablegen der
 Krone geprüft. Die Inventarvorschau enthält zusätzlich simulierte Siege
 beider Prüfungen. Getrenntes Agentenreview der eigenen SVG-Gegenstände,
 der Markierungen und der Tagesansicht. Mobiles Demosymbol verkleinert.
+
+### Asteria · Illustrationen und Lernenergie · 16.12.2026
+
+Auf Nutzerauftrag mit dem eingebauten Bildwerkzeug erzeugt. Ein transparenter
+Bogen lieferte Ausrüstung, Beutel und Sonnenmedaillon, ein zweiter die drei
+Büsten. Separate Neugenerierung für geschlossene Reisestiefel. Die Offline-Datei
+enthält die Motive als WebP, die Porträts nutzen wählbare Farbflächen.
+Getrenntes Agentenreview aller Gegenstände und Porträtvarianten. Nachsicht
+bestätigte die neuen Stiefel ohne sichtbare Füße und Abstand der Aktmarker
+bei 320 px. Inventarvorschau mit simuliertem Besitz aller 14 Gegenstände.
+
+Chromium bei 1440, 390 und 320 px. Profil und angelegtes Buch aus Testdaten
+des bisherigen Speicherformats geladen. Frisur und Farben geändert, nach
+Neuladen erhalten. Handwechsel und Ablegen geprüft. Falsche Antwort und
+bereits gelöste Aufgabe ließen die Energie bei 100. Neuer Erfolg senkte sie
+auf 90, auch nach Neuladen. Um fünf Minuten zurückgesetzter Zeitanker ergab
+wieder 100. Keine Prüfung auf physischer Hardware.

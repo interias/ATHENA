@@ -64,7 +64,7 @@ einem Raster gleichförmiger Kacheln reicht dafür nicht.
 |---|---|
 | Gespräch und Lektüre | Die Figur steht in der Szene. Ihr Name ist dem Dialog zugeordnet. Der Lesetext hat eine ruhige Fläche mit gut erkennbaren Absätzen. |
 | Logbuch und Quellen | Ein Register wechselt zwischen eigenen Einträgen und Belegen. Blatt und Position sind erkennbar. Leere Seiten erklären, wie ein Eintrag entsteht. |
-| Talente | Im Talentbaum sind Voraussetzungen, Wirkung und Rückgabe der Punkte sichtbar. Dasselbe Symbol ruft die Hilfe über die Schnellleiste auf. Umverteilen bleibt kostenlos. Fehler kosten weder Leben noch Zugang zu Lerninhalten. |
+| Talente | Im Talentbaum sind Voraussetzungen, Wirkung und Rückgabe der Punkte sichtbar. Dasselbe Symbol ruft die Hilfe über die Schnellleiste auf. Umverteilen bleibt kostenlos. Fehler kosten keine Lernenergie. Auch bei null bleibt jede Aufgabe zugänglich. |
 | Wochenquest | Eine freiwillige Aufgabe in der Szene gibt eine konkrete Rückmeldung. Überspringen und Wochenwechsel kosten keine Einträge und sperren keine Inhalte. |
 
 Die Beispiele sind austauschbar. Eine Geschichte, ein einzelner Vergleich

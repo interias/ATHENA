@@ -85,3 +85,17 @@ Ortsaufgabe gibt 10 Gold und ein Erinnerungsstück.
 Gold und Besitz ergeben sich aus diesen Erfolgen. Buch und Wanderstab
 gehören zur Startausstattung. Nur die Belegung der elf Plätze landet unter
 `athena.asteria.gear.v1`. Das Spiel verändert keine Produktdaten.
+
+## Lernenergie und Spielleiste
+
+Auf der Karte öffnen die drei rechten Plätze der unteren Spielleiste
+Beutel, Figur und Tagesquest. Ein Klick auf das Porträt zeigt ebenfalls
+die Figur und erklärt die Energie. Der reine Spielwert startet bei 100.
+Der erste Erfolg pro Ortsaufgabe, jede bestandene Prüfung und die gelöste
+Tagesquest verbrauchen jeweils 10. Fehler, erneutes Aufrufen einer Lösung
+und das Üben mit Karten kosten nichts. Bei null bleibt alles spielbar.
+
+Alle fünf Minuten regenerieren 10 Punkte bis zum Höchstwert. Der Browser
+speichert Wert und Zeitanker in `athena.asteria.energy.v1` und berücksichtigt
+die seitdem verstrichene lokale Zeit auch nach dem Schließen. Bisherige
+Spielstände behalten ihre Schlüssel und starten ohne rückwirkende Kosten.
