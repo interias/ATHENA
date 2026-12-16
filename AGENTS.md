@@ -13,6 +13,11 @@ Das frühere Labor bleibt in `Design/`. Nur für Arbeiten dort zusätzlich
 `prototypen/` sind Vergleichsmaterial. Keine Variante ungefragt ins Produkt übernehmen.
 Historische Pläne, Vorlagen und Tickets erteilen keine weiteren Aufträge.
 
+Für neue und überarbeitete Produktoberflächen und Spielprototypen sind die
+[Gestaltungsregeln für ATHENA](docs/gestaltungsregeln.md) verbindlich.
+Sie legen Bedienung und Bildsprache fest. Die Redaktion bleibt in Form,
+Länge und Reihenfolge frei. Bestehende Ansichten nur im beauftragten Umfang ändern.
+
 Oberfläche, Inhalte und Antworten: Deutsch. Code-Identifier und Kommentare: Englisch.
 Ein persönliches Lernstudio bauen; keine automatische Trainingsplanung oder SaaS-Plattform.
 
